@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -23,7 +24,7 @@ namespace IgniteShared.Globals.Local
             Directory.CreateDirectory(Logger);
         }
 
-        public static readonly string AppData = Path.Combine("E:\\AppDatas\\IgniteDatas");
+        public static readonly string AppData = AppContext.BaseDirectory;//Path.Combine("E:\\AppDatas\\IgniteDatas");
 
         /// <summary>
         /// 用户

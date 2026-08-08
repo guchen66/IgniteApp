@@ -36,11 +36,14 @@ namespace IgniteApp.Shell.Home.Models
         private static void InitializeSV()
         {
             var keys = LoadKeysFromExcel("SV");
-            _svData.Clear();
-
-            foreach (var key in keys)
+            if (keys?.Count() > 0)
             {
-                _svData.TryAdd(key, string.Empty);
+                _svData.Clear();
+
+                foreach (var key in keys)
+                {
+                    _svData.TryAdd(key, string.Empty);
+                }
             }
         }
 
@@ -148,6 +151,10 @@ namespace IgniteApp.Shell.Home.Models
         private static IEnumerable<string> LoadKeysFromExcel(string reportName)
         {
             var excelPath = Path.Combine(IgniteInfoLocation.Framework, $"{reportName}Report.xlsx");
+            if (!File.Exists(excelPath))
+            {
+                return null;
+            }
             var lists = MiniExcelLibs.MiniExcel.Query<ReportData>(excelPath);
             // 只返回Name列，并去重和过滤空值
             return lists

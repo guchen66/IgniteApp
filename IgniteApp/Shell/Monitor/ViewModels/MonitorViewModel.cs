@@ -32,13 +32,11 @@ namespace IgniteApp.Shell.Monitor.ViewModels
         }
 
         public readonly IViewFactory _viewFactory;
-        private readonly INavigateRoute _navigatRoute;
         private readonly IContentAccess _contentAccess;
 
-        public MonitorViewModel(IViewFactory viewFactory, INavigateRoute navigatRoute, IContentAccess contentAccess)
+        public MonitorViewModel(IViewFactory viewFactory, IContentAccess contentAccess)
         {
             _viewFactory = viewFactory;
-            _navigatRoute = navigatRoute;
             _contentAccess = contentAccess;
 
             MonitorMenuList = contentAccess.Default.Empty().AsConfig().SelectAppSection(HandlerName)

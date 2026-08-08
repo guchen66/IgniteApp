@@ -59,22 +59,6 @@ namespace IgniteApp.Shell.Home.ViewModels
                 ViewModelName = kv.Value,
             });
             HomeMenuItems = new BindableCollection<HomeMenuItem>(responseResult);
-
-            DataConfig.InitializeFromExcel();
-            foreach (var item in DataConfig.SVData)
-            {
-                _logger.WriteLocal($"1:{item.Value}");
-            }
-
-            //  var ssssss = dicts.ToTangdaoSortedDictionary(x=>);
-            List<string> plcDatas = new List<string>() { "123", "432", "34.4", "32.1" };
-
-            DataConfig.UpdateSVReportValues(plcDatas);
-
-            foreach (var item in DataConfig.SVData)
-            {
-                _logger.WriteLocal($"2:{item.Value}");
-            }
         }
 
         #endregion

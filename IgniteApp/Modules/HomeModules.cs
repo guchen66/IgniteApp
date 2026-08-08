@@ -43,22 +43,24 @@ namespace IgniteApp.Modules
             //HardawreSetViewModel
             #endregion
 
-            #region--服务接口--
-
+            #region--注册登录接口--
+            Bind<LoginViewModel>().ToSelf().InSingletonScope();
+            Bind<RegisterViewModel>().ToSelf().InSingletonScope();
             #endregion
 
+            #region--服务接口--
             Bind<IViewFactory>().ToAbstractFactory();
+            #endregion
 
-            Bind<INavigateRoute>().To<NavigateRoute>().InSingletonScope();
             Bind<INavigationService>().To<NavigationService<IContainer>>().InSingletonScope();
             Bind<IEventAggregator>().To<EventAggregator>().InSingletonScope();
             Bind<IAutoRun>().To<AutoRun>().InSingletonScope();
             Bind<IElectService>().To<ElectService>().InSingletonScope();
             //  Bind<LoginView>().ToSelf().InSingletonScope();
-            Bind<LoginViewModel>().ToSelf().InSingletonScope();
+
             Bind<AsideViewModel>().ToSelf().InSingletonScope();
             Bind<UserInfoViewModel>().ToSelf().InSingletonScope();
-            Bind<RegisterViewModel>().ToSelf().InSingletonScope();
+
             Bind<IPlcConfigService>().To<PlcConfigService>().InSingletonScope();
             Bind<TempAndHumClient>().ToSelf().InSingletonScope();
             Bind<ITaskController>().To<TaskController>().InSingletonScope();

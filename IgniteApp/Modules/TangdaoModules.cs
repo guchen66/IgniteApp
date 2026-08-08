@@ -87,7 +87,6 @@ namespace IgniteApp.Modules
 
             Bind<IPlcProvider>().To<PlcProvider>();
             //  Bind<IDeviceProvider>().To<DeviceProvider>().InSingletonScope();
-            Bind<IDialogService>().To<DialogService>().InSingletonScope();
             //注册Tangdao事件聚合器
             Bind<IEventAggregator>().To<EventAggregator>().InSingletonScope();
             Bind<ITangdaoProvider>().To<TangdaoProvider>().InSingletonScope();

@@ -30,13 +30,11 @@ namespace IgniteApp.Shell.Maintion.ViewModels
         }
 
         private readonly IViewFactory _viewFactory;
-        private readonly INavigateRoute _navigatRoute;
         private readonly IContentAccess _contentAccess;
 
-        public MaintainViewModel(IViewFactory viewFactory, INavigateRoute navigatRoute, IContentAccess contentAccess)
+        public MaintainViewModel(IViewFactory viewFactory, IContentAccess contentAccess)
         {
             _viewFactory = viewFactory;
-            _navigatRoute = navigatRoute;
             _contentAccess = contentAccess;
             //MaintainMenuList = ReadOnlyMenuItemManager.Create(contentAccess, HandlerName);
             //MaintainMenuList = ReadOnlyMenuItemManager.Create(contentAccess, HandlerName);

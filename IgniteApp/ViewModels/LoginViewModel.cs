@@ -93,11 +93,7 @@ namespace IgniteApp.ViewModels
             UIAmbientContext.SetObject(LoginDto);          //线程上下文传输数据
             if (cacheData)
             {
-                var main = Application.Current.MainWindow;
                 win.DialogResult = true;
-                ///  RequestClose();
-
-                //  win.DialogResult = true;
             }
             else
             {
@@ -185,7 +181,7 @@ namespace IgniteApp.ViewModels
         private void ExecuteRegister()
         {
             _navigationService.NavigateToRegister();
-            RequestClose();
+            // RequestClose();
         }
 
         public void Handle(CloseRegisterEvent closeRegister)

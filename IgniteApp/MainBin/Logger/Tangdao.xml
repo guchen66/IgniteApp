@@ -1,0 +1,290 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ArrayOfLogItem xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <LogItem>
+    <Time>2026-07-28T23:42:19.0567884+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>ConfigureIoC</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>67</Line>
+    <Level>Info</Level>
+    <Message>注册成功</Message>
+    <TypeName>IgniteApp.Bootstrapper</TypeName>
+    <OutputType>File Debug</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-28T23:42:19.766047+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>Log</Caller>
+    <File>TangdaoExceptionHandler.cs</File>
+    <Line>57</Line>
+    <Level>Fatal</Level>
+    <Message>An uncaught exception occurred</Message>
+    <ExceptionMessage>未能找到文件“E:\CSharp Project\ApplyClient\IgniteApp\IgniteApp\MainBin\Framework\SVReport.xlsx”。</ExceptionMessage>
+    <ExceptionStackTrace>   在 System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   在 System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   在 System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share)
+   在 MiniExcelLibs.MiniExcel.&lt;Query&gt;d__24`1.MoveNext()
+   在 System.Linq.Enumerable.WhereSelectEnumerableIterator`2.MoveNext()
+   在 System.Linq.Enumerable.WhereEnumerableIterator`1.MoveNext()
+   在 System.Linq.Enumerable.&lt;DistinctIterator&gt;d__64`1.MoveNext()
+   在 IgniteApp.Shell.Home.Models.DataConfig.InitializeSV() 位置 E:\CSharp Project\ApplyClient\IgniteApp\IgniteApp\Shell\Home\Models\DataConfig.cs:行号 41
+   在 IgniteApp.Shell.Home.Models.DataConfig.InitializeFromExcel() 位置 E:\CSharp Project\ApplyClient\IgniteApp\IgniteApp\Shell\Home\Models\DataConfig.cs:行号 71
+   在 IgniteApp.Shell.Home.ViewModels.HomeViewModel..ctor(IViewFactory viewFactory, IContentAccess contentAccess) 位置 E:\CSharp Project\ApplyClient\IgniteApp\IgniteApp\Shell\Home\ViewModels\HomeViewModel.cs:行号 63
+   在 lambda_method(Closure , IRegistrationContext )
+   在 StyletIoC.Internal.Container.Get(RuntimeTypeHandle typeHandle, String key, Type typeIfAvailable)
+   在 StyletIoC.Internal.Container.Get[T](String key)
+   在 Stylet.Bootstrapper`1.get_RootViewModel()
+   在 Stylet.Bootstrapper`1.Launch()
+   在 Stylet.BootstrapperBase.Start(String[] args)
+   在 System.Windows.Application.OnStartup(StartupEventArgs e)
+   在 System.Windows.Application.&lt;.ctor&gt;b__1_0(Object unused)
+   在 System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   在 System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)</ExceptionStackTrace>
+    <TypeName>IT.Tangdao.Framework.Events.TangdaoExceptionHandler</TypeName>
+    <OutputType>File Debug</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-28T23:44:14.1301336+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>ConfigureIoC</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>68</Line>
+    <Level>Info</Level>
+    <Message>注册成功</Message>
+    <TypeName>IgniteApp.Bootstrapper</TypeName>
+    <OutputType>File Debug</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-28T23:47:10.9352903+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>ConfigureIoC</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>68</Line>
+    <Level>Info</Level>
+    <Message>注册成功</Message>
+    <TypeName>IgniteApp.Bootstrapper</TypeName>
+    <OutputType>File Debug</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-28T23:47:11.6199355+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>Log</Caller>
+    <File>TangdaoExceptionHandler.cs</File>
+    <Line>57</Line>
+    <Level>Fatal</Level>
+    <Message>An uncaught exception occurred</Message>
+    <ExceptionMessage>PLC数据数量与key数量不匹配</ExceptionMessage>
+    <ExceptionStackTrace>   在 IgniteApp.Shell.Home.Models.DataConfig.UpdateSVReportValues(List`1 allDatas) 位置 E:\CSharp Project\ApplyClient\IgniteApp\IgniteApp\Shell\Home\Models\DataConfig.cs:行号 87
+   在 IgniteApp.Shell.Home.ViewModels.HomeViewModel..ctor(IViewFactory viewFactory, IContentAccess contentAccess) 位置 E:\CSharp Project\ApplyClient\IgniteApp\IgniteApp\Shell\Home\ViewModels\HomeViewModel.cs:行号 71
+   在 lambda_method(Closure , IRegistrationContext )
+   在 StyletIoC.Internal.Container.Get(RuntimeTypeHandle typeHandle, String key, Type typeIfAvailable)
+   在 StyletIoC.Internal.Container.Get[T](String key)
+   在 Stylet.Bootstrapper`1.get_RootViewModel()
+   在 Stylet.Bootstrapper`1.Launch()
+   在 Stylet.BootstrapperBase.Start(String[] args)
+   在 System.Windows.Application.OnStartup(StartupEventArgs e)
+   在 System.Windows.Application.&lt;.ctor&gt;b__1_0(Object unused)
+   在 System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   在 System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)</ExceptionStackTrace>
+    <TypeName>IT.Tangdao.Framework.Events.TangdaoExceptionHandler</TypeName>
+    <OutputType>File Debug</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-28T23:48:29.4091209+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>ConfigureIoC</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>68</Line>
+    <Level>Info</Level>
+    <Message>注册成功</Message>
+    <TypeName>IgniteApp.Bootstrapper</TypeName>
+    <OutputType>File Debug</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-28T23:49:32.6515213+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>ConfigureIoC</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>68</Line>
+    <Level>Info</Level>
+    <Message>注册成功</Message>
+    <TypeName>IgniteApp.Bootstrapper</TypeName>
+    <OutputType>File Debug</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-28T23:49:59.0317415+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>ConfigureIoC</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>68</Line>
+    <Level>Info</Level>
+    <Message>注册成功</Message>
+    <TypeName>IgniteApp.Bootstrapper</TypeName>
+    <OutputType>File Debug</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-29T00:07:34.7128816+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>ConfigureIoC</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>68</Line>
+    <Level>Info</Level>
+    <Message>注册成功</Message>
+    <TypeName>IgniteApp.Bootstrapper</TypeName>
+    <OutputType>File Debug</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-29T00:08:01.9442874+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>ConfigureIoC</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>68</Line>
+    <Level>Info</Level>
+    <Message>注册成功</Message>
+    <TypeName>IgniteApp.Bootstrapper</TypeName>
+    <OutputType>File Debug</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-29T00:08:31.086275+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>ConfigureIoC</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>68</Line>
+    <Level>Info</Level>
+    <Message>注册成功</Message>
+    <TypeName>IgniteApp.Bootstrapper</TypeName>
+    <OutputType>File Debug</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-29T00:09:00.0686453+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>ConfigureIoC</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>68</Line>
+    <Level>Info</Level>
+    <Message>注册成功</Message>
+    <TypeName>IgniteApp.Bootstrapper</TypeName>
+    <OutputType>File Debug</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-29T00:09:59.8406158+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>ConfigureIoC</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>68</Line>
+    <Level>Info</Level>
+    <Message>注册成功</Message>
+    <TypeName>IgniteApp.Bootstrapper</TypeName>
+    <OutputType>File Debug</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-29T00:11:47.3711812+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>ConfigureIoC</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>68</Line>
+    <Level>Info</Level>
+    <Message>注册成功</Message>
+    <TypeName>IgniteApp.Bootstrapper</TypeName>
+    <OutputType>File Debug</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-29T00:12:15.2337894+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>ConfigureIoC</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>68</Line>
+    <Level>Info</Level>
+    <Message>注册成功</Message>
+    <TypeName>IgniteApp.Bootstrapper</TypeName>
+    <OutputType>File Debug</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-29T21:36:02.8861402+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>ConfigureIoC</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>68</Line>
+    <Level>Info</Level>
+    <Message>注册成功</Message>
+    <TypeName>IgniteApp.Bootstrapper</TypeName>
+    <OutputType>File Debug</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-29T21:36:21.9410121+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>ConfigureIoC</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>68</Line>
+    <Level>Info</Level>
+    <Message>注册成功</Message>
+    <TypeName>IgniteApp.Bootstrapper</TypeName>
+    <OutputType>File Debug</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-08-08T22:14:57.7042032+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>ConfigureIoC</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>68</Line>
+    <Level>Info</Level>
+    <Message>注册成功</Message>
+    <TypeName>IgniteApp.Bootstrapper</TypeName>
+    <OutputType>File Debug</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-08-08T22:17:40.9786402+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>ConfigureIoC</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>68</Line>
+    <Level>Info</Level>
+    <Message>注册成功</Message>
+    <TypeName>IgniteApp.Bootstrapper</TypeName>
+    <OutputType>File Debug</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-08-08T22:18:38.142785+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>ConfigureIoC</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>68</Line>
+    <Level>Info</Level>
+    <Message>注册成功</Message>
+    <TypeName>IgniteApp.Bootstrapper</TypeName>
+    <OutputType>File Debug</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-08-08T22:22:06.5014718+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>ConfigureIoC</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>68</Line>
+    <Level>Info</Level>
+    <Message>注册成功</Message>
+    <TypeName>IgniteApp.Bootstrapper</TypeName>
+    <OutputType>File Debug</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-08-08T22:49:46.9614904+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>ConfigureIoC</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>68</Line>
+    <Level>Info</Level>
+    <Message>注册成功</Message>
+    <TypeName>IgniteApp.Bootstrapper</TypeName>
+    <OutputType>File Debug</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-08-08T22:57:23.699465+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>ConfigureIoC</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>68</Line>
+    <Level>Info</Level>
+    <Message>注册成功</Message>
+    <TypeName>IgniteApp.Bootstrapper</TypeName>
+    <OutputType>File Debug</OutputType>
+  </LogItem>
+</ArrayOfLogItem>

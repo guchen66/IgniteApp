@@ -9,13 +9,13 @@ namespace IgniteApp.Bases
         public IViewFactory ViewFactoryService;
 
         // private readonly IContentAccess Read;
-        public readonly INavigateRoute NavigatRouteService;
+        //  public readonly INavigateRoute NavigatRouteService;
 
         //public string HandlerName { get; set; }
 
         public NavigatViewModel()
         {
-            NavigatRouteService = ServiceLocator.GetService<INavigateRoute>();
+            //  NavigatRouteService = ServiceLocator.GetService<INavigateRoute>();
         }
 
         public void DoNavigateToView1(ref IScreen screen)

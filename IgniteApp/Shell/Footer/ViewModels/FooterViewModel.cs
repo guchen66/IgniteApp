@@ -66,17 +66,15 @@ namespace IgniteApp.Shell.Footer.ViewModels
         #region--ctor--
         private IWindowManager _windowManager;
         private readonly System.Timers.Timer _statusTimer;
-        private IDialogService _dialogService;
         private IContentAccess _contentAccess;
         private readonly ITangdaoSocket _tangdaoSocket;
         private readonly IActionTable _actionTable;
         private readonly ITangdaoPublisher _tangdaoPublisher;
 
-        public FooterViewModel(IWindowManager windowManager, IDialogService dialogService, Func<TTForgeViewModel> viewModelFactory, IContentAccess contentAccess, IActionTable actionTable, ITangdaoPublisher tangdaoPublisher)
+        public FooterViewModel(IWindowManager windowManager, Func<TTForgeViewModel> viewModelFactory, IContentAccess contentAccess, IActionTable actionTable, ITangdaoPublisher tangdaoPublisher)
         {
             // _plcProvider = plcProvider;
             _windowManager = windowManager;
-            _dialogService = dialogService;
             _viewModelFactory = viewModelFactory;
             _contentAccess = contentAccess;
             // _tangdaoSocket = tangdaoSocket;

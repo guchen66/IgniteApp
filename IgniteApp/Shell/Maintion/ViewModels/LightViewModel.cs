@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace IgniteApp.Shell.Maintion.ViewModels
 {
-    public class LightViewModel : BaseDeviceViewModel, INavigateEntry
+    public class LightViewModel : BaseDeviceViewModel
     {
         private double _progress;
 

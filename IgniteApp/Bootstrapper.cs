@@ -3,6 +3,7 @@ using IgniteApp.Assets.Themes;
 using IgniteApp.Common;
 using IgniteApp.Dialogs.ViewModels;
 using IgniteApp.Modules;
+using IgniteApp.Shell.Home.Models;
 using IgniteApp.Shell.Maintion.ViewModels;
 using IgniteApp.ViewModels;
 using IgniteApp.Views;
@@ -44,8 +45,6 @@ namespace IgniteApp
 
         protected override void ConfigureIoC(IStyletIoCBuilder builder)
         {
-            // LogPathConfig.SetRoot($@"{IgniteInfoLocation.Logger}");
-
             LogEntry logEntry = new LogEntry()
             {
                 SaveDir = IgniteInfoLocation.Logger
@@ -59,19 +58,18 @@ namespace IgniteApp
             builder.AddModule(new AutoModules());
             // 只有真正需要全局唯一的对象才注册为单例
             builder.Bind<AlarmPopupViewModel>().ToSelf().InSingletonScope();
-            //  builder.Bind<LoginView>().ToSelf().InSingletonScope();
-            //string connUri = "tcp://127.0.0.1:8970";
-            //var uri = new TangdaoUri(connUri);
-            // TCP = new TcpTangdaoSocket(NetMode.Client, uri);//我是客户端，我要连接的服务端是connUri
 
-            //  builder.Bind<ITangdaoSocket>().ToInstance(TCP);
-
+            TangdaoConnectService.AddConnect(new ConnectionConfig()
+            {
+                IP = "127.0.0.1",
+                Port = 502,
+                ConnectionType = ConnectionType.Tcp
+            });
             Logger.Info($"注册成功");
         }
 
         protected override void Configure()
         {
-            Logger.WriteLocal($"{Container.GetHashCode()}");
             ServiceLocator.Init(Container);
             // 配置雪花Id算法机器码
             YitIdHelper.SetIdGenerator(new IdGeneratorOptions
@@ -79,6 +77,12 @@ namespace IgniteApp
                 WorkerId = 1,// 取值范围0~63,默认1
                 // DataCenterId=1,//数据中心Id
             });
+            Logger.WriteLocal($"{Container.GetHashCode()}");
+            // 启动监控服务
+            var monitorService = Container.Get<IFileMonitor>();
+            monitorService.FileChanged += OnFileChanged;
+            monitorService.StartMonitoring();
+            DataConfig.InitializeFromExcel();
         }
 
         public override Window GetActiveWindow()
@@ -89,7 +93,7 @@ namespace IgniteApp
         protected override void DisplayRootView(object rootViewModel)
         {
             var loginViewModel = Container.Get<LoginViewModel>();
-            var count = Application.Current.Windows.Count;
+            //var boot = Container.Get<BootStrapViewModel>();
             var result = Container.Get<IWindowManager>().ShowDialog(loginViewModel);
 
             if (result == false)
@@ -98,22 +102,13 @@ namespace IgniteApp
             }
             else
             {
-                var s1 = System.Windows.Application.Current.MainWindow;
-                count = Application.Current.Windows.Count;
                 base.DisplayRootView(rootViewModel);
-                var s2 = System.Windows.Application.Current.MainWindow;
             }
         }
 
         protected override async void OnLaunch()
         {
-            base.OnLaunch();
-
-            Logger.WriteLocal($"{Container.GetHashCode()}");
-            // 启动监控服务
-            var monitorService = Container.Get<IFileMonitor>();
-            monitorService.FileChanged += OnFileChanged;
-            monitorService.StartMonitoring();
+           
         }
 
         private void OnFileChanged(object sender, DaoFileChangedEventArgs e)
@@ -131,7 +126,7 @@ namespace IgniteApp
             //非UI线程未捕获异常处理事件(例如自己创建的一个子线程)
             AppDomain.CurrentDomain.UnhandledException += handler.CurrentDomain_UnhandledException;
 
-            AppDomain.CurrentDomain.FirstChanceException += CurrentDomain_FirstChanceException;
+            // AppDomain.CurrentDomain.FirstChanceException += CurrentDomain_FirstChanceException;
         }
 
         private static int count = 1;

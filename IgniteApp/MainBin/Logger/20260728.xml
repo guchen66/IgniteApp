@@ -1,0 +1,214 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ArrayOfLogItem xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <LogItem>
+    <Time>2026-07-28T23:42:18.8923145+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>Load</Caller>
+    <File>HomeModules.cs</File>
+    <Line>74</Line>
+    <Level>Info</Level>
+    <Message>已加载程序集：mscorlib, IgniteApp, PresentationFramework, WindowsBase, System.Core, System, PresentationCore, System.Xaml, Microsoft.VisualStudio.Debugger.Runtime.Desktop, System.Configuration, System.Xml, Stylet, IT.Tangdao.Framework, mscorlib.resources, HandyControl, System.Windows.Controls.Ribbon, PresentationFramework.Aero2, IgniteAdmin, Newtonsoft.Json, System.Numerics, System.Runtime.Serialization, System.Data, IgniteShared, IT.Tangdao.Bridge, IgniteDevices</Message>
+    <TypeName>IT.Tangdao.Framework.Abstractions.Loggers.TangdaoLogger</TypeName>
+    <OutputType>None</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-28T23:42:19.1489401+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>Configure</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>72</Line>
+    <Level>Info</Level>
+    <Message>6011995</Message>
+    <TypeName>IT.Tangdao.Framework.Abstractions.Loggers.TangdaoLogger</TypeName>
+    <OutputType>None</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-28T23:44:13.9712593+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>Load</Caller>
+    <File>HomeModules.cs</File>
+    <Line>74</Line>
+    <Level>Info</Level>
+    <Message>已加载程序集：mscorlib, IgniteApp, PresentationFramework, WindowsBase, System.Core, System, PresentationCore, System.Xaml, Microsoft.VisualStudio.Debugger.Runtime.Desktop, System.Configuration, System.Xml, Stylet, IT.Tangdao.Framework, mscorlib.resources, HandyControl, System.Windows.Controls.Ribbon, PresentationFramework.Aero2, IgniteAdmin, Newtonsoft.Json, System.Numerics, System.Runtime.Serialization, System.Data, IgniteShared, IT.Tangdao.Bridge, IgniteDevices</Message>
+    <TypeName>IT.Tangdao.Framework.Abstractions.Loggers.TangdaoLogger</TypeName>
+    <OutputType>None</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-28T23:44:14.2066974+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>Configure</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>73</Line>
+    <Level>Info</Level>
+    <Message>17209562</Message>
+    <TypeName>IT.Tangdao.Framework.Abstractions.Loggers.TangdaoLogger</TypeName>
+    <OutputType>None</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-28T23:47:10.6930797+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>Load</Caller>
+    <File>HomeModules.cs</File>
+    <Line>74</Line>
+    <Level>Info</Level>
+    <Message>已加载程序集：mscorlib, IgniteApp, PresentationFramework, WindowsBase, System.Core, System, PresentationCore, System.Xaml, Microsoft.VisualStudio.Debugger.Runtime.Desktop, System.Configuration, System.Xml, Stylet, IT.Tangdao.Framework, mscorlib.resources, HandyControl, System.Windows.Controls.Ribbon, PresentationFramework.Aero2, IgniteAdmin, Newtonsoft.Json, System.Numerics, System.Runtime.Serialization, System.Data, IgniteShared, IT.Tangdao.Bridge, IgniteDevices</Message>
+    <TypeName>IT.Tangdao.Framework.Abstractions.Loggers.TangdaoLogger</TypeName>
+    <OutputType>None</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-28T23:47:11.0215012+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>Configure</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>73</Line>
+    <Level>Info</Level>
+    <Message>51797270</Message>
+    <TypeName>IT.Tangdao.Framework.Abstractions.Loggers.TangdaoLogger</TypeName>
+    <OutputType>None</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-28T23:48:29.1420165+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>Load</Caller>
+    <File>HomeModules.cs</File>
+    <Line>74</Line>
+    <Level>Info</Level>
+    <Message>已加载程序集：mscorlib, IgniteApp, PresentationFramework, WindowsBase, System.Core, System, PresentationCore, System.Xaml, Microsoft.VisualStudio.Debugger.Runtime.Desktop, System.Configuration, System.Xml, Stylet, IT.Tangdao.Framework, mscorlib.resources, HandyControl, System.Windows.Controls.Ribbon, PresentationFramework.Aero2, IgniteAdmin, Newtonsoft.Json, System.Numerics, System.Runtime.Serialization, System.Data, IgniteShared, IT.Tangdao.Bridge, IgniteDevices</Message>
+    <TypeName>IT.Tangdao.Framework.Abstractions.Loggers.TangdaoLogger</TypeName>
+    <OutputType>None</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-28T23:48:29.4976538+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>Configure</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>73</Line>
+    <Level>Info</Level>
+    <Message>34829302</Message>
+    <TypeName>IT.Tangdao.Framework.Abstractions.Loggers.TangdaoLogger</TypeName>
+    <OutputType>None</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-28T23:48:30.2822645+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>OnActivate</Caller>
+    <File>LoginViewModel.cs</File>
+    <Line>177</Line>
+    <Level>Info</Level>
+    <Message>System.IO.FileNotFoundException: 未能找到文件“E:\CSharp Project\ApplyClient\IgniteApp\IgniteApp\MainBin\Cache\LoginInfo.xml”。
+文件名:“E:\CSharp Project\ApplyClient\IgniteApp\IgniteApp\MainBin\Cache\LoginInfo.xml”
+   在 System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   在 System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   在 System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share, Int32 bufferSize, FileOptions options, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   在 System.IO.StreamReader..ctor(String path, Encoding encoding, Boolean detectEncodingFromByteOrderMarks, Int32 bufferSize, Boolean checkHost)
+   在 System.IO.File.InternalReadAllText(String path, Encoding encoding, Boolean checkHost)
+   在 IT.Tangdao.Framework.Abstractions.FileAccessor.ContentBuilder.Read(String path, DaoFileType t) 位置 E:\CSharp Project\自定义Nuget\IT.Tangdao.Framework\IT.Tangdao.Framework\Abstractions\FileAccessor\ContentBuilder.cs:行号 37
+   在 IgniteApp.ViewModels.LoginViewModel.OnActivate() 位置 E:\CSharp Project\ApplyClient\IgniteApp\IgniteApp\ViewModels\LoginViewModel.cs:行号 166</Message>
+    <TypeName>IT.Tangdao.Framework.Abstractions.Loggers.TangdaoLogger</TypeName>
+    <OutputType>None</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-28T23:48:35.2489321+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>OnLaunch</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>109</Line>
+    <Level>Info</Level>
+    <Message>34829302</Message>
+    <TypeName>IT.Tangdao.Framework.Abstractions.Loggers.TangdaoLogger</TypeName>
+    <OutputType>None</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-28T23:49:32.4814287+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>Load</Caller>
+    <File>HomeModules.cs</File>
+    <Line>74</Line>
+    <Level>Info</Level>
+    <Message>已加载程序集：mscorlib, IgniteApp, PresentationFramework, WindowsBase, System.Core, System, PresentationCore, System.Xaml, Microsoft.VisualStudio.Debugger.Runtime.Desktop, System.Configuration, System.Xml, Stylet, IT.Tangdao.Framework, mscorlib.resources, HandyControl, System.Windows.Controls.Ribbon, PresentationFramework.Aero2, IgniteAdmin, Newtonsoft.Json, System.Numerics, System.Runtime.Serialization, System.Data, IgniteShared, IT.Tangdao.Bridge, IgniteDevices</Message>
+    <TypeName>IT.Tangdao.Framework.Abstractions.Loggers.TangdaoLogger</TypeName>
+    <OutputType>None</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-28T23:49:32.7507558+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>Configure</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>73</Line>
+    <Level>Info</Level>
+    <Message>9369539</Message>
+    <TypeName>IT.Tangdao.Framework.Abstractions.Loggers.TangdaoLogger</TypeName>
+    <OutputType>None</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-28T23:49:33.5326221+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>OnActivate</Caller>
+    <File>LoginViewModel.cs</File>
+    <Line>177</Line>
+    <Level>Info</Level>
+    <Message>System.IO.FileNotFoundException: 未能找到文件“E:\CSharp Project\ApplyClient\IgniteApp\IgniteApp\MainBin\Cache\LoginInfo.xml”。
+文件名:“E:\CSharp Project\ApplyClient\IgniteApp\IgniteApp\MainBin\Cache\LoginInfo.xml”
+   在 System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   在 System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   在 System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share, Int32 bufferSize, FileOptions options, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   在 System.IO.StreamReader..ctor(String path, Encoding encoding, Boolean detectEncodingFromByteOrderMarks, Int32 bufferSize, Boolean checkHost)
+   在 System.IO.File.InternalReadAllText(String path, Encoding encoding, Boolean checkHost)
+   在 IT.Tangdao.Framework.Abstractions.FileAccessor.ContentBuilder.Read(String path, DaoFileType t) 位置 E:\CSharp Project\自定义Nuget\IT.Tangdao.Framework\IT.Tangdao.Framework\Abstractions\FileAccessor\ContentBuilder.cs:行号 37
+   在 IgniteApp.ViewModels.LoginViewModel.OnActivate() 位置 E:\CSharp Project\ApplyClient\IgniteApp\IgniteApp\ViewModels\LoginViewModel.cs:行号 166</Message>
+    <TypeName>IT.Tangdao.Framework.Abstractions.Loggers.TangdaoLogger</TypeName>
+    <OutputType>None</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-28T23:49:45.9516105+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>OnLaunch</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>109</Line>
+    <Level>Info</Level>
+    <Message>9369539</Message>
+    <TypeName>IT.Tangdao.Framework.Abstractions.Loggers.TangdaoLogger</TypeName>
+    <OutputType>None</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-28T23:49:58.8414616+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>Load</Caller>
+    <File>HomeModules.cs</File>
+    <Line>74</Line>
+    <Level>Info</Level>
+    <Message>已加载程序集：mscorlib, IgniteApp, PresentationFramework, WindowsBase, System.Core, System, PresentationCore, System.Xaml, Microsoft.VisualStudio.Debugger.Runtime.Desktop, System.Configuration, System.Xml, Stylet, IT.Tangdao.Framework, mscorlib.resources, HandyControl, System.Windows.Controls.Ribbon, PresentationFramework.Aero2, IgniteAdmin, Newtonsoft.Json, System.Numerics, System.Runtime.Serialization, System.Data, IgniteShared, IT.Tangdao.Bridge, IgniteDevices</Message>
+    <TypeName>IT.Tangdao.Framework.Abstractions.Loggers.TangdaoLogger</TypeName>
+    <OutputType>None</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-28T23:49:59.1127954+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>Configure</Caller>
+    <File>Bootstrapper.cs</File>
+    <Line>73</Line>
+    <Level>Info</Level>
+    <Message>1832323</Message>
+    <TypeName>IT.Tangdao.Framework.Abstractions.Loggers.TangdaoLogger</TypeName>
+    <OutputType>None</OutputType>
+  </LogItem>
+  <LogItem>
+    <Time>2026-07-28T23:49:59.8904142+08:00</Time>
+    <ThreadId>1</ThreadId>
+    <Caller>OnActivate</Caller>
+    <File>LoginViewModel.cs</File>
+    <Line>177</Line>
+    <Level>Info</Level>
+    <Message>System.IO.FileNotFoundException: 未能找到文件“E:\CSharp Project\ApplyClient\IgniteApp\IgniteApp\MainBin\Cache\LoginInfo.xml”。
+文件名:“E:\CSharp Project\ApplyClient\IgniteApp\IgniteApp\MainBin\Cache\LoginInfo.xml”
+   在 System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   在 System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   在 System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share, Int32 bufferSize, FileOptions options, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   在 System.IO.StreamReader..ctor(String path, Encoding encoding, Boolean detectEncodingFromByteOrderMarks, Int32 bufferSize, Boolean checkHost)
+   在 System.IO.File.InternalReadAllText(String path, Encoding encoding, Boolean checkHost)
+   在 IT.Tangdao.Framework.Abstractions.FileAccessor.ContentBuilder.Read(String path, DaoFileType t) 位置 E:\CSharp Project\自定义Nuget\IT.Tangdao.Framework\IT.Tangdao.Framework\Abstractions\FileAccessor\ContentBuilder.cs:行号 37
+   在 IgniteApp.ViewModels.LoginViewModel.OnActivate() 位置 E:\CSharp Project\ApplyClient\IgniteApp\IgniteApp\ViewModels\LoginViewModel.cs:行号 166</Message>
+    <TypeName>IT.Tangdao.Framework.Abstractions.Loggers.TangdaoLogger</TypeName>
+    <OutputType>None</OutputType>
+  </LogItem>
+</ArrayOfLogItem>
