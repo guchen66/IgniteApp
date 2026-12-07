@@ -91,3 +91,6 @@ _ReSharper.*
 
 # Azure Functions
 local.settings.json
+
+# >>> 运行输出目录（不纳入版本管理）<<<
+**/MainBin/
