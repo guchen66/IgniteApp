@@ -1,0 +1,39 @@
+2026-12-07 20:19:21.194 [1] INFO IgniteApp.Bootstrapper
+程序启动成功
+
+2026-12-07 20:19:21.815 [1] INFO IgniteShared.Globals.Local.LoggerRecord
+1094
+
+2026-12-07 20:19:25.908 [1] INFO IgniteShared.Globals.Local.LoggerRecord
+142
+
+2026-12-07 20:19:26.480 [1] INFO IgniteShared.Globals.Local.LoggerRecord
+153
+
+2026-12-07 21:03:39.127 [1] INFO IgniteApp.Bootstrapper
+程序启动成功
+
+2026-12-07 21:03:39.715 [1] INFO IgniteShared.Globals.Local.LoggerRecord
+1100
+
+2026-12-07 21:03:53.014 [1] INFO IgniteShared.Globals.Local.LoggerRecord
+565
+
+2026-12-07 21:03:55.757 [1] INFO IgniteShared.Globals.Local.LoggerRecord
+591
+
+2026-12-07 21:04:16.468 [1] INFO IgniteShared.Globals.Local.LoggerRecord
+647
+
+2026-12-07 21:04:20.260 [1] INFO IgniteShared.Globals.Local.LoggerRecord
+266
+
+2026-12-08 00:05:28.494 [1] INFO IgniteApp.Bootstrapper
+程序启动成功
+
+2026-12-08 00:10:12.481 [1] INFO IgniteApp.Bootstrapper
+程序启动成功
+
+2026-12-08 00:12:57.416 [1] INFO IgniteApp.Bootstrapper
+程序启动成功
+

@@ -11,7 +11,7 @@ namespace IgniteAdmin.Providers
             _config = new MapperConfiguration(configure =>
             {
                 // 使用显式类型转换来调用正确的Get方法
-                configure.ConstructServicesUsing(type => (object)container.Get(type));
+                configure.ConstructServicesUsing(type => container.Get(type));
                 configure.AddMaps("IgniteAdmin");
             });
         }

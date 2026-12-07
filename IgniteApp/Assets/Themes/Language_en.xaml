@@ -1,0 +1,16 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="Login">Login</sys:String>
+    <sys:String x:Key="Cancel">Cancel</sys:String>
+    <sys:String x:Key="Save">Save</sys:String>
+
+    <!--Aside-->
+    <sys:String x:Key="Auto">Auto</sys:String>
+    <sys:String x:Key="SemiAuto">SemiAuto</sys:String>
+    <sys:String x:Key="Manual">Manual</sys:String>
+    <sys:String x:Key="Init">Init</sys:String>
+    <sys:String x:Key="Start">Start</sys:String>
+    <sys:String x:Key="Pause">Pause</sys:String>
+    <sys:String x:Key="Stop">Pause</sys:String>
+    <sys:String x:Key="Administrator">Administrator</sys:String>
+</ResourceDictionary>

@@ -6,7 +6,10 @@ using IgniteApp.Shell.Footer.ViewModels;
 using IgniteApp.Shell.Home.ViewModels;
 using IgniteApp.Shell.Maintion.Models;
 using IgniteApp.Shell.Maintion.ViewModels;
+using IgniteApp.Shell.Monitor.ViewModels;
 using IgniteApp.Shell.ProcessParame.Services;
+using IgniteApp.Shell.ProcessParame.ViewModels;
+using IgniteApp.Shell.Recipe.ViewModels;
 using IgniteApp.Shell.Set.ViewModels;
 using IgniteApp.ViewModels;
 using IgniteApp.Views;
@@ -40,12 +43,20 @@ namespace IgniteApp.Modules
             Bind<HardawreSetViewModel>().ToSelf().InSingletonScope();
             Bind<DefaultViewModel>().ToSelf().InSingletonScope();
             Bind<TempAndHumViewModel>().ToSelf().InSingletonScope();
+            Bind<SetViewModel>().ToSelf().InSingletonScope();
             //HardawreSetViewModel
             #endregion
 
-            #region--注册登录接口--
+            #region--注册界面--
             Bind<LoginViewModel>().ToSelf().InSingletonScope();
             Bind<RegisterViewModel>().ToSelf().InSingletonScope();
+            Bind<MainViewModel>().ToSelf().InSingletonScope();
+            // 导航容器类（继承 NavigatViewModel，各持有独立的 HandlerName + _screenCache）
+            Bind<HomeViewModel>().ToSelf().InSingletonScope();
+            Bind<MaintainViewModel>().ToSelf().InSingletonScope();
+            Bind<MonitorViewModel>().ToSelf().InSingletonScope();
+            Bind<RecipeViewModel>().ToSelf().InSingletonScope();
+            Bind<ParameBaseViewModel>().ToSelf().InSingletonScope();
             #endregion
 
             #region--服务接口--
@@ -56,9 +67,9 @@ namespace IgniteApp.Modules
             Bind<IEventAggregator>().To<EventAggregator>().InSingletonScope();
             Bind<IAutoRun>().To<AutoRun>().InSingletonScope();
             Bind<IElectService>().To<ElectService>().InSingletonScope();
-            //  Bind<LoginView>().ToSelf().InSingletonScope();
+            
 
-            Bind<AsideViewModel>().ToSelf().InSingletonScope();
+            //Bind<AsideViewModel>().ToSelf().InSingletonScope();
             Bind<UserInfoViewModel>().ToSelf().InSingletonScope();
 
             Bind<IPlcConfigService>().To<PlcConfigService>().InSingletonScope();
@@ -73,7 +84,7 @@ namespace IgniteApp.Modules
             var loaded = AppDomain.CurrentDomain.GetAssemblies()
                       .Select(a => a.GetName().Name)
                       .ToList();
-            Logger.WriteLocal($"已加载程序集：{string.Join(", ", loaded)}");
+
             //  Assembly assembly= Assembly.GetExecutingAssembly();
             // Assembly.Load("IgniteAdmin");
             Bind<WorkstationBase>().ToAllImplementations(true, Assembly.Load("IgniteAdmin"));

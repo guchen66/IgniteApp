@@ -17,7 +17,6 @@ namespace IgniteApp.Shell.Recipe.ViewModels
         #region--字段--
 
         private readonly IRecipeRepository db;
-        public IViewFactory _viewFactory;
         public IWindowManager _windowManager;
         #endregion
 
@@ -80,10 +79,9 @@ namespace IgniteApp.Shell.Recipe.ViewModels
 
         #region--.ctor--
 
-        public RecipeViewModel(IRecipeRepository db, IViewFactory viewFactory, IWindowManager windowManager)
+        public RecipeViewModel(IRecipeRepository db, IViewFactory viewFactory, IWindowManager windowManager): base(viewFactory)
         {
             this.db = db;
-            _viewFactory = viewFactory;
             _windowManager = windowManager;
             //字典转列表
             var lists = db.GetRecipes().ToObservableCollection();

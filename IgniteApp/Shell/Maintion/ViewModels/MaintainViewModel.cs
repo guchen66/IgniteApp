@@ -1,18 +1,16 @@
-﻿using IgniteApp.Bases;
+using IgniteApp.Bases;
 using IgniteApp.Interfaces;
+using IgniteShared.Attributes;
 using IT.Tangdao.Framework.Abstractions;
 using IT.Tangdao.Framework.Abstractions.FileAccessor;
-using IT.Tangdao.Framework.Extensions;
-using IT.Tangdao.Framework.Infrastructure;
 using Stylet;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace IgniteApp.Shell.Maintion.ViewModels
 {
-    public class MaintainViewModel : NavigatViewModel, IAppConfigProvider
+    [ConfigSection("MaintainMenu")]
+    public class MaintainViewModel : NavigatViewModel
     {
-        public string HandlerName { get; set; } = "MaintainMenu";
         private IReadOnlyCollection<ITangdaoMenuItem> _maintainMenuList;
 
         public IReadOnlyCollection<ITangdaoMenuItem> MaintainMenuList
@@ -29,37 +27,11 @@ namespace IgniteApp.Shell.Maintion.ViewModels
             set => SetAndNotify(ref _selectedIndex, value);
         }
 
-        private readonly IViewFactory _viewFactory;
-        private readonly IContentAccess _contentAccess;
-
-        public MaintainViewModel(IViewFactory viewFactory, IContentAccess contentAccess)
+        public MaintainViewModel(IViewFactory viewFactory): base(viewFactory)
         {
-            _viewFactory = viewFactory;
-            _contentAccess = contentAccess;
-            //MaintainMenuList = ReadOnlyMenuItemManager.Create(contentAccess, HandlerName);
-            //MaintainMenuList = ReadOnlyMenuItemManager.Create(contentAccess, HandlerName);
-            MaintainMenuList = contentAccess.Default.Empty().AsConfig().SelectAppSection(HandlerName).ToList(kv => new TangdaoMenuItem { MenuName = kv.Value }).ToObservableCollection();
-            this.BindAndInvoke(viewModel => viewModel.SelectedIndex, (obj, args) => DoNavigateToView());
-        }
+            MaintainMenuList = LoadMenuFromConfig(HandlerName);
 
-        private void DoNavigateToView()
-        {
-            switch (SelectedIndex)
-            {
-                case 0: ActivateItem(ResistiveViewModel ?? (ResistiveViewModel = _viewFactory.ResistiveViewModel())); break;
-                case 1: ActivateItem(PressureViewModel ?? (PressureViewModel = _viewFactory.PressureViewModel())); break;
-                case 2: ActivateItem(ElectViewModel ?? (ElectViewModel = _viewFactory.ElectViewModel())); break;
-                case 3: ActivateItem(LightViewModel ?? (LightViewModel = _viewFactory.LightViewModel())); break;
-                case 4: ActivateItem(TempAndHumViewModel ?? (TempAndHumViewModel = _viewFactory.TempAndHumViewModel())); break;
-                default:
-                    break;
-            }
+            this.BindAndInvoke(vm => vm.SelectedIndex, (o, a) => NavigateByMenuIndex(SelectedIndex, MaintainMenuList));
         }
-
-        public ResistiveViewModel ResistiveViewModel;
-        public PressureViewModel PressureViewModel;
-        public LightViewModel LightViewModel;
-        public ElectViewModel ElectViewModel;
-        public TempAndHumViewModel TempAndHumViewModel;
     }
 }

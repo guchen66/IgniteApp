@@ -2,22 +2,25 @@
     x:Class="IgniteApp.Shell.Monitor.Views.PlcMonView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:attach="clr-namespace:IgniteApp.Behaviors"
+    xmlns:convert="clr-namespace:IT.Tangdao.Framework.Converters.Wpf;assembly=IT.Tangdao.Framework"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:daoMarkup="clr-namespace:IT.Tangdao.Framework.Markup;assembly=IT.Tangdao.Framework"
     xmlns:local="clr-namespace:IgniteApp.Shell.Monitor.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:s="https://github.com/canton7/Stylet"
     xmlns:shared="clr-namespace:IgniteShared.Enums;assembly=IgniteShared"
-    xmlns:attach="clr-namespace:IgniteApp.Behaviors"
     d:DesignHeight="450"
     d:DesignWidth="800"
+    Loaded="{s:Action Loaded}"
     mc:Ignorable="d">
     <UserControl.Resources>
         <daoMarkup:EnumBindSource x:Key="plcType" EnumType="{x:Type shared:PlcType}" />
+        <convert:BoolToColorConverter x:Key="boolToColor" />
     </UserControl.Resources>
 
     <TabControl>
-        <TabItem Header="PLC连接">
+        <TabItem Header="PLC连接" Width="300">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="auto" />
@@ -111,10 +114,11 @@
                     </DataGrid.Columns>
                 </DataGrid>
                 <StackPanel Grid.Row="2" Orientation="Horizontal">
-                    <Button Command="{s:Action AutoTriggerAlarm}" Content="触发报警" />
-                    <Button Command="{s:Action AutoTriggerAlarm2}" Content="触发报警" />
-                    <Button Command="{s:Action AutoTriggerAlarm3}" Content="触发报警" />
-                    <Button Command="{s:Action SolvedAlarm}" Content="清除报警" />
+                    <Button Command="{s:Action SendAsync}" Content="发数据" Margin="5"/>
+                    <Button Command="{s:Action AutoTriggerAlarm}" Content="触发报警" Margin="5"/>
+                    <Button Command="{s:Action AutoTriggerAlarm2}" Content="触发报警" Margin="5"/>
+                    <Button Command="{s:Action AutoTriggerAlarm3}" Content="触发报警" Margin="5"/>
+                    <Button Command="{s:Action SolvedAlarm}" Content="清除报警" Margin="5"/>
                 </StackPanel>
             </Grid>
         </TabItem>
@@ -148,7 +152,74 @@
                             RadiusY="25" />
                     </Image.Clip>
                 </Image>
-                <Button Grid.Row="1" Content="导出" Command="{s:Action Export}" />
+                <Button
+                    Grid.Row="1"
+                    Command="{s:Action Export}"
+                    Content="导出" />
+            </Grid>
+        </TabItem>
+
+
+        <TabItem Header="安全门界面">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="50" />
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal">
+                    <Button
+                        x:Name="door1"
+                        Width="100"
+                        Margin="5"
+                        Background="{Binding SafeDoor1Status, Converter={StaticResource boolToColor}}"
+                        Command="{s:Action SwitchDoorStatus}"
+                        CommandParameter="{Binding ElementName=door1, Path=Name}"
+                        Content="安全门1" />
+                    <Button
+                        x:Name="door2"
+                        Width="100"
+                        Margin="5"
+                        Background="{Binding SafeDoor2Status, Converter={StaticResource boolToColor}}"
+                        Command="{s:Action SwitchDoorStatus}"
+                        CommandParameter="{Binding ElementName=door2, Path=Name}"
+                        Content="安全门2" />
+                    <Button
+                        x:Name="door3"
+                        Width="100"
+                        Margin="5"
+                        Background="{Binding SafeDoor3Status, Converter={StaticResource boolToColor}}"
+                        Command="{s:Action SwitchDoorStatus}"
+                        CommandParameter="{Binding ElementName=door3, Path=Name}"
+                        Content="安全门3" />
+                    <Button
+                        x:Name="door4"
+                        Width="100"
+                        Margin="5"
+                        Background="{Binding SafeDoor4Status, Converter={StaticResource boolToColor}}"
+                        Command="{s:Action SwitchDoorStatus}"
+                        CommandParameter="{Binding ElementName=door4, Path=Name}"
+                        Content="安全门4" />
+                    <Button
+                        x:Name="door5"
+                        Width="100"
+                        Margin="5"
+                        Background="{Binding SafeDoor5Status, Converter={StaticResource boolToColor}}"
+                        Command="{s:Action SwitchDoorStatus}"
+                        CommandParameter="{Binding ElementName=door5, Path=Name}"
+                        Content="安全门5" />
+                    <Button
+                        x:Name="door6"
+                        Width="100"
+                        Margin="5"
+                        Background="{Binding SafeDoor6Status, Converter={StaticResource boolToColor}}"
+                        Command="{s:Action SwitchDoorStatus}"
+                        CommandParameter="{Binding ElementName=door6, Path=Name}"
+                        Content="安全门6" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="1">
+                    <Button Command="{s:Action AllOpenDoor}" Content="安全门全部打开" />
+                </StackPanel>
             </Grid>
         </TabItem>
     </TabControl>

@@ -6,11 +6,13 @@ using IgniteApp.Shell.Maintion.ViewModels;
 using IgniteApp.Shell.ProcessParame.ViewModels;
 using IgniteApp.ViewModels;
 using IgniteShared.Globals.Local;
+using IT.Tangdao.Bridge.Sockets;
 using IT.Tangdao.Framework;
 using IT.Tangdao.Framework.Abstractions;
 using IT.Tangdao.Framework.Abstractions.FileAccessor;
-using IT.Tangdao.Framework.Abstractions.Navigation;
 using IT.Tangdao.Framework.Abstractions.Messaging;
+using IT.Tangdao.Framework.Abstractions.Navigation;
+using IT.Tangdao.Framework.Collections;
 using IT.Tangdao.Framework.Commands;
 using IT.Tangdao.Framework.Configurations;
 using IT.Tangdao.Framework.Enums;
@@ -21,7 +23,6 @@ using StyletIoC.Creation;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using IT.Tangdao.Framework.Collections;
 
 namespace IgniteApp.Modules
 {
@@ -100,6 +101,18 @@ namespace IgniteApp.Modules
                                                                        // 获取事件分发器和所有事件处理器
                                                                        // var dispatcher = ServerLocator.Current.Resolve<TangdaoEventDispatcher>();
                                                                        // var handlers = ServerLocator.Current.Resolve<ITangdaoHandler>();
+
+            Bind<ITangdaoSocket>().To<TcpTangdaoSocket>().InSingletonScope();
+
+            LogEntry logEntry = new LogEntry()
+            {
+                SaveDir = IgniteInfoLocation.Logger,
+                LogFormat = LogFormat.Txt,
+                NickName="Ignite",
+                
+            };
+
+            LogEnsureConfig.Load(logEntry);
         }
 
         private ObserverBuilder GetNoticeMediator(IRegistrationContext context)

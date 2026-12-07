@@ -65,6 +65,14 @@ namespace IgniteApp.Shell.Set.ViewModels
         private BindableCollection<ProcessItem> GetLocalData()
         {
             var foldPath = Path.Combine(IgniteInfoLocation.Recipe, "ProcessItem.xml");
+            if (!File.Exists(foldPath))
+            {
+                using (File.Create(foldPath))
+                {
+
+                }
+               
+            }
             var result = _contentAccess.Default.Read(foldPath).AsXml().SelectNodes<ProcessItem>();
             if (result.IsSuccess)
             {
@@ -74,7 +82,7 @@ namespace IgniteApp.Shell.Set.ViewModels
             else
             {
                 var faker = new TangdaoDataFaker<ProcessItem>();
-                ProcessItems = new BindableCollection<ProcessItem>(faker.Build(20));
+                ProcessItems = new BindableCollection<ProcessItem>(faker.Build(3));
                 return ProcessItems;
             }
         }

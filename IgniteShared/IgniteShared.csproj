@@ -109,6 +109,7 @@
     <Reference Include="PresentationFramework" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Attributes\ConfigSectionAttribute.cs" />
     <Compile Include="Attributes\SugarTableAttribute.cs" />
     <Compile Include="Delegates\RoleSelector.cs" />
     <Compile Include="Dtos\DataBase.cs" />
@@ -137,6 +138,7 @@
     <Compile Include="Globals\Common\Works\ProductionLine.cs" />
     <Compile Include="Globals\Common\Works\WaferMessage.cs" />
     <Compile Include="Globals\Local\IgniteInfoLocation.cs" />
+    <Compile Include="Globals\Local\LoggerRecord.cs" />
     <Compile Include="Globals\System\SysLoginInfo.cs" />
     <Compile Include="Globals\System\SysPlcInfo.cs" />
     <Compile Include="Globals\System\SysProcessInfo.cs" />
@@ -162,6 +164,9 @@
     </EmbeddedResource>
     <None Include="App.config" />
     <None Include="Configures\appsetting.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Configures\connection.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Include="Db\demo.db">

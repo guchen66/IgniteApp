@@ -196,6 +196,7 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Assets\Themes\ComboboxOptions.cs" />
+    <Compile Include="Assets\Themes\LanguageProvider.cs" />
     <Compile Include="Bases\BaseDeviceViewModel.cs" />
     <Compile Include="Bases\BindViewMide.cs" />
     <Compile Include="Bases\NavigatViewModel.cs" />
@@ -286,9 +287,9 @@
     <Compile Include="Extensions\IDialogProvider.cs" />
     <Compile Include="Extensions\StyleIocExtensions.cs" />
     <Compile Include="Extensions\WindowManagerExtensions.cs" />
+    <Compile Include="Infrastructure\ServiceLocator.cs" />
     <Compile Include="Interfaces\IAppConfigProvider.cs" />
     <Compile Include="Interfaces\INavigationService.cs" />
-    <Compile Include="Interfaces\Ioc.cs" />
     <Compile Include="Interfaces\IViewFactory.cs" />
     <Compile Include="Interfaces\SystemSetViewFactory.cs" />
     <Compile Include="Modules\AutoModules.cs" />
@@ -542,12 +543,6 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <None Include="Configure\appsetting.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Include="Configure\connection.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>PublicSettingsSingleFileGenerator</Generator>
@@ -610,6 +605,14 @@
     <Page Include="Assets\Styles\UserInfoListViewStyle.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Assets\Themes\Language_en.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Assets\Themes\Language_zh.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="Dialogs\Views\AddRecipeView.xaml">
       <SubType>Designer</SubType>
@@ -887,6 +890,11 @@
     <Resource Include="Assets\Images\3.png" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Assets\Images\*.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
     <Analyzer Include="..\packages\Roslynator.Analyzers.4.15.0\analyzers\dotnet\roslyn4.7\cs\Roslynator.CSharp.Analyzers.CodeFixes.dll" />
     <Analyzer Include="..\packages\Roslynator.Analyzers.4.15.0\analyzers\dotnet\roslyn4.7\cs\Roslynator_Analyzers_Roslynator.Common.dll" />
     <Analyzer Include="..\packages\Roslynator.Analyzers.4.15.0\analyzers\dotnet\roslyn4.7\cs\Roslynator_Analyzers_Roslynator.Core.dll" />
@@ -898,9 +906,7 @@
   <ItemGroup>
     <Resource Include="favicon.ico" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Infrastructure\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>

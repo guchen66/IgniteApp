@@ -5,17 +5,75 @@ using IgniteDevices.PLC;
 using IgniteDevices.PLC.Services;
 using IgniteShared.Enums;
 using IgniteShared.Globals.Local;
+using IT.Tangdao.Bridge.Sockets;
 using IT.Tangdao.Framework.Extensions;
 using IT.Tangdao.Framework.Paths;
 using Stylet;
 using System;
 using System.IO;
+using System.Threading.Tasks;
 using System.Windows.Media.Imaging;
 
 namespace IgniteApp.Shell.Monitor.ViewModels
 {
     public class PlcMonViewModel : ViewModelBase
     {
+
+
+        #region 安全门状态
+
+        private bool _safeDoor1Status;
+
+        public bool SafeDoor1Status
+        {
+            get => _safeDoor1Status;
+            set => SetAndNotify(ref _safeDoor1Status, value);
+        }
+        private bool _safeDoor2Status;
+
+        public bool SafeDoor2Status
+        {
+            get => _safeDoor2Status;
+            set => SetAndNotify(ref _safeDoor2Status, value);
+        }
+
+        private bool _safeDoor3Status;
+
+        public bool SafeDoor3Status
+        {
+            get => _safeDoor3Status;
+            set => SetAndNotify(ref _safeDoor3Status, value);
+        }
+
+        private bool _safeDoor4Status;
+
+        public bool SafeDoor4Status
+        {
+            get => _safeDoor4Status;
+            set => SetAndNotify(ref _safeDoor4Status, value);
+        }
+
+        private bool _safeDoor5Status;
+
+        public bool SafeDoor5Status
+        {
+            get => _safeDoor5Status;
+            set => SetAndNotify(ref _safeDoor5Status, value);
+        }
+
+        private bool _safeDoor6Status;
+
+        public bool SafeDoor6Status
+        {
+            get => _safeDoor6Status;
+            set => SetAndNotify(ref _safeDoor6Status, value);
+        }
+
+       
+
+        #endregion
+
+
         private string _selectedItem;
 
         public string SelectedItem
@@ -56,20 +114,25 @@ namespace IgniteApp.Shell.Monitor.ViewModels
             set => SetAndNotify(ref _plcMonItems, value);
         }
 
-        private IPlcCommunicator _plcCommunicator;
+
         private IEventAggregator _eventAggregator;
         private IWindowManager _windowManager;
         private AlarmPopupManager _alarmPopupManager;
-
-        public PlcMonViewModel(IPlcCommunicator plcCommunicator, IEventAggregator eventAggregator, AlarmPopupManager alarmPopupManager)
+        private ITangdaoSocket _tangdaoSocket;
+        public PlcMonViewModel(IEventAggregator eventAggregator, ITangdaoSocket tangdaoSocket,  AlarmPopupManager alarmPopupManager)
         {
-            _plcCommunicator = plcCommunicator;
             _eventAggregator = eventAggregator;
+            _tangdaoSocket = tangdaoSocket;
             _alarmPopupManager = alarmPopupManager;
-            this.BindAndInvoke(viewModel => viewModel.SelectedIndex, (obj, sender) => SelectOpenPlcList());
+            // this.BindAndInvoke(viewModel => viewModel.SelectedIndex, (obj, sender) => SelectOpenPlcList());
+
+            var s1=Path.Combine("Assets", "Images", "Light.png");
             var imagePath = TangdaoPath.Solution().Combine("Assets", "Images", "Light.png").Build();
             var allImagePath = TangdaoPath.Solution().Combine("Assets", "Images").Build().EnumerateFiles("*.png");
-            Image = new BitmapImage(new Uri(imagePath.Value));
+           // Image = new BitmapImage(new Uri(s1,UriKind.Relative));
+            // 必须显式指定 UriKind.Relative，否则会当成绝对路径解析而报错
+            Image = new BitmapImage(new Uri("/Assets/Images/Light.png", UriKind.Relative));
+
         }
 
         public void Export()
@@ -150,28 +213,139 @@ namespace IgniteApp.Shell.Monitor.ViewModels
 
         public void GetData()
         {
-            if (_plcCommunicator == null)
-            {
-                ReceiveData = "读取失败";
-            }
-            else
-            {
-                var data = _plcCommunicator.ReadSingleRegister(1);
+            //if (_plcCommunicator == null)
+            //{
+            //    ReceiveData = "读取失败";
+            //}
+            //else
+            //{
+            //    var data = _plcCommunicator.ReadSingleRegister(1);
 
-                ReceiveData = data.Data.ToString();
-                string hex = data.Data.ToString("X4"); // "3039" (16进制)
-                string padded = data.Data.ToString("D6"); // "012345" (补零)
+            //    ReceiveData = data.Data.ToString();
+            //    string hex = data.Data.ToString("X4"); // "3039" (16进制)
+            //    string padded = data.Data.ToString("D6"); // "012345" (补零)
 
-                if (data.Data > 23)
+            //    if (data.Data > 23)
+            //    {
+            //        OmronManager.AlarmChenged?.Invoke("模拟报警_温度过高");
+            //    }
+            //}
+        }
+        public async Task SendAsync()
+        {
+            try
+            {
+                await _tangdaoSocket.SendAsync("123");
+               
+                PlcMonItems = new BindableCollection<PlcMonItem>()
                 {
-                    OmronManager.AlarmChenged?.Invoke("模拟报警_温度过高");
-                }
+                    new PlcMonItem(){ Id=1,Name=$"{ _tangdaoSocket.IsConnected}",},
+                   
+                };
+
             }
+            catch (Exception)
+            {
+
+               
+            }
+          
         }
 
         public void SolvedAlarm()
         {
             _alarmPopupManager.CloseAlarmPopup();
+        }
+
+        public void Loaded()
+        {
+            SafeDoor1Status = OmronManager.PLC.SafeDoor1;
+            SafeDoor2Status = OmronManager.PLC.SafeDoor2;
+            SafeDoor3Status = OmronManager.PLC.SafeDoor3;
+            SafeDoor4Status = OmronManager.PLC.SafeDoor4;
+            SafeDoor5Status = OmronManager.PLC.SafeDoor5;
+            SafeDoor6Status = OmronManager.PLC.SafeDoor6;
+        }
+
+        public void Notify()
+        {
+            NotifyOfPropertyChange(nameof(SafeDoor1Status));
+            NotifyOfPropertyChange(nameof(SafeDoor2Status));
+            NotifyOfPropertyChange(nameof(SafeDoor3Status));
+            NotifyOfPropertyChange(nameof(SafeDoor4Status));
+            NotifyOfPropertyChange(nameof(SafeDoor5Status));
+            NotifyOfPropertyChange(nameof(SafeDoor6Status));
+        }
+        public void SwitchDoorStatus(string currentName)
+        {
+            switch (currentName)
+            {
+                case "door1":
+                    OmronManager.PLC.SafeDoor1 = !OmronManager.PLC.SafeDoor1;
+                    SafeDoor1Status = OmronManager.PLC.SafeDoor1;
+                    break;
+
+                case "door2":
+                    OmronManager.PLC.SafeDoor2 = !OmronManager.PLC.SafeDoor2;
+                    SafeDoor2Status = OmronManager.PLC.SafeDoor2;
+                    break;
+
+                case "door3":
+                    OmronManager.PLC.SafeDoor3 = !OmronManager.PLC.SafeDoor3;
+                    SafeDoor3Status = OmronManager.PLC.SafeDoor3;
+                    break;
+
+                case "door4":
+                    OmronManager.PLC.SafeDoor4 = !OmronManager.PLC.SafeDoor4;
+                    SafeDoor4Status = OmronManager.PLC.SafeDoor4;
+                    break;
+
+                case "door5":
+                    OmronManager.PLC.SafeDoor5 = !OmronManager.PLC.SafeDoor5;
+                    SafeDoor5Status = OmronManager.PLC.SafeDoor5;
+                    break;
+
+                case "door6":
+                    OmronManager.PLC.SafeDoor6 = !OmronManager.PLC.SafeDoor6;
+                    SafeDoor6Status = OmronManager.PLC.SafeDoor6;
+                    break;
+            }
+        }
+
+        public void AllOpenDoor()
+        {
+            //伪代码，模拟向PLC写入数据
+            OmronManager.PLC.SafeDoor1 = true;
+            OmronManager.PLC.SafeDoor2=true;
+            OmronManager.PLC.SafeDoor3 = true;
+            OmronManager.PLC.SafeDoor4 = true;
+            OmronManager.PLC.SafeDoor5 = true;
+            OmronManager.PLC.SafeDoor6 = true;
+            SafeDoor1Status = OmronManager.PLC.SafeDoor1;
+            SafeDoor2Status = OmronManager.PLC.SafeDoor2;
+            SafeDoor3Status = OmronManager.PLC.SafeDoor3;
+            SafeDoor4Status = OmronManager.PLC.SafeDoor4;
+            SafeDoor5Status = OmronManager.PLC.SafeDoor5;
+            SafeDoor6Status = OmronManager.PLC.SafeDoor6;
+            //Notify();
+        }
+
+        public void AllCloseDoor()
+        {
+            //伪代码，模拟向PLC写入数据
+            OmronManager.PLC.SafeDoor1 = false;
+            OmronManager.PLC.SafeDoor2 = false;
+            OmronManager.PLC.SafeDoor3 = false;
+            OmronManager.PLC.SafeDoor4 = false;
+            OmronManager.PLC.SafeDoor5 = false;
+            OmronManager.PLC.SafeDoor6 = false;
+            SafeDoor1Status = OmronManager.PLC.SafeDoor1;
+            SafeDoor2Status = OmronManager.PLC.SafeDoor2;
+            SafeDoor3Status = OmronManager.PLC.SafeDoor3;
+            SafeDoor4Status = OmronManager.PLC.SafeDoor4;
+            SafeDoor5Status = OmronManager.PLC.SafeDoor5;
+            SafeDoor6Status = OmronManager.PLC.SafeDoor6;
+            //Notify();
         }
     }
 }

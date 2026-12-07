@@ -86,7 +86,8 @@ namespace IgniteApp.ViewModels
                 Password = Password,
                 IsAdmin = isAdmin,
                 Role = roleSelector,
-                IP = "  "
+                IP = "  ",
+                LoginTime = DateTime.Now
             };
 
             UserManager.SaveUserInfo(loginDto);

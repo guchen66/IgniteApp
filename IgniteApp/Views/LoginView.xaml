@@ -106,18 +106,8 @@
                         Background="{StaticResource OceanBlueBrush}"
                         Command="{s:Action ExecuteLogin}"
                         CommandParameter="{daoMarkup:GetWindow}"
-                        Content="登录"
+                        Content="{DynamicResource Login}"
                         IsDefault="True" />
-                    <!--<Button
-                        Width="100"
-                        Height="30"
-                        Margin="40,20,20,-100"
-                        HorizontalAlignment="Center"
-                        Background="{StaticResource OceanBlueBrush}"
-                        Command="{Binding LoginCommand}"
-                        CommandParameter="{daoMarkup:GetWindow}"
-                        Content="登录"
-                        IsDefault="True" />-->
                     <Button
                         Width="100"
                         Height="30"
@@ -125,7 +115,7 @@
                         HorizontalAlignment="Center"
                         Background="{StaticResource OceanBlueBrush}"
                         Command="{s:Action ExecuteCancel}"
-                        Content="取消"
+                        Content="{DynamicResource Cancel}"
                         IsCancel="True" />
                 </StackPanel>
             </StackPanel>

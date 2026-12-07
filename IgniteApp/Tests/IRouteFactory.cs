@@ -143,4 +143,13 @@ namespace IgniteApp.Tests
     public class Test2PageViewModel
     {
     }
+
+    public class BBB
+    {
+
+    }
+    public class AAA<T>:BBB
+    {
+
+    }
 }

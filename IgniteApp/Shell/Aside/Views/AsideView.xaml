@@ -11,7 +11,6 @@
     xmlns:manager="clr-namespace:IgniteAdmin.Managers.Home;assembly=IgniteAdmin"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:s="https://github.com/canton7/Stylet"
-
     xmlns:user="clr-namespace:IgniteShared.Globals.System;assembly=IgniteShared"
     d:DesignHeight="850"
     d:DesignWidth="300"
@@ -66,7 +65,7 @@
                         Height="10"
                         Margin="0,0,5,0"
                         Fill="{Binding ProcessStatus, Converter={StaticResource ProcessColor},ConverterParameter={x:Static enum:ProcessStatus.Auto}}" />
-                    <TextBlock Text="自动" />
+                    <TextBlock Text="{DynamicResource Auto}" />
                 </StackPanel>
             </Button>
             <Button
@@ -80,7 +79,7 @@
                         Height="10"
                         Margin="0,0,5,0"
                         Fill="{Binding ProcessStatus, Converter={StaticResource ProcessColor},ConverterParameter={x:Static enum:ProcessStatus.SemiAuto}}" />
-                    <TextBlock Text="半自动" />
+                    <TextBlock Text="{DynamicResource SemiAuto}" />
                 </StackPanel>
             </Button>
             <Button
@@ -94,7 +93,7 @@
                         Height="10"
                         Margin="0,0,5,0"
                         Fill="{Binding ProcessStatus, Converter={StaticResource ProcessColor},ConverterParameter={x:Static enum:ProcessStatus.Manual}}" />
-                    <TextBlock Text="手动" />
+                    <TextBlock Text="{DynamicResource Manual}" />
                 </StackPanel>
             </Button>
             <Button
@@ -102,7 +101,7 @@
                 Height="40"
                 Margin="10"
                 Command="{s:Action ExecuteInit}"
-                Content="初始化"
+                Content="{DynamicResource Init}"
                 IsEnabled="{Binding CurrentStatus, Converter={StaticResource StatusConverter}, ConverterParameter=Init}" />
 
             <Button
@@ -110,7 +109,7 @@
                 Height="40"
                 Margin="10"
                 Command="{s:Action ExecuteStart}"
-                Content="开始"
+                Content="{DynamicResource Start}"
                 IsEnabled="{Binding CurrentStatus, Converter={StaticResource StatusConverter}, ConverterParameter=Start}" />
 
             <Button
@@ -118,7 +117,7 @@
                 Height="40"
                 Margin="10"
                 Command="{s:Action ExecutePause}"
-                Content="暂停"
+                Content="{DynamicResource Pause}"
                 IsEnabled="{Binding CurrentStatus, Converter={StaticResource StatusConverter}, ConverterParameter=Pause}" />
 
             <Button
@@ -126,7 +125,7 @@
                 Height="40"
                 Margin="10"
                 Command="{s:Action ExecuteStop}"
-                Content="停止"
+                Content="{DynamicResource Stop}"
                 IsEnabled="{Binding CurrentStatus, Converter={StaticResource StatusConverter}, ConverterParameter=Stop}" />
         </StackPanel>
         <StackPanel

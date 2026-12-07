@@ -6,6 +6,7 @@
     xmlns:local="clr-namespace:IgniteApp.Shell.Set.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="clr-namespace:IgniteApp.Shell.Set.ViewModels"
+    xmlns:s="https://github.com/canton7/Stylet"
     d:DesignHeight="450"
     d:DesignWidth="800"
     mc:Ignorable="d">
@@ -59,6 +60,9 @@
             </Grid>
         </Grid>
         <Separator Grid.Row="1" />
+        <Grid Grid.Row="2">
+            <Button Content="{DynamicResource Save}" Command="{Binding SaveCommand}"/>
+        </Grid>
         <!--<Grid Grid.Row="2">
             <Grid.RowDefinitions>
                 <RowDefinition/>

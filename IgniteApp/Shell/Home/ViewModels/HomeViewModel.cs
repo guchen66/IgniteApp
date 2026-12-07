@@ -2,23 +2,27 @@
 using IgniteApp.Common;
 using IgniteApp.Interfaces;
 using IgniteApp.Shell.Home.Models;
+using IgniteShared.Attributes;
+using IgniteShared.Globals.Local;
 using IT.Tangdao.Framework.Abstractions.FileAccessor;
+using IT.Tangdao.Framework.Abstractions.Loggers;
+using IT.Tangdao.Framework.Common;
 using IT.Tangdao.Framework.Extensions;
 using Stylet;
-using System.Collections;
+using Stylet.Logging;
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Windows.Documents;
-using IT.Tangdao.Framework.Abstractions.Loggers;
-using Stylet.Logging;
-using System.ComponentModel;
 using static System.Collections.Specialized.BitVector32;
-using System.IO;
-using IT.Tangdao.Framework.Common;
 
 namespace IgniteApp.Shell.Home.ViewModels
 {
+    [ConfigSection("Tangdao")]
     public class HomeViewModel : NavigatViewModel
     {
         #region--属性--
@@ -38,21 +42,15 @@ namespace IgniteApp.Shell.Home.ViewModels
             set => SetAndNotify(ref _defaultScreen, value);
         }
 
-        private readonly IViewFactory _viewFactory;
-        private readonly IContentAccess _contentAccess;
-
         private ITangdaoLogger _logger = TangdaoLogger.Get(typeof(HomeViewModel));
         #endregion
 
         #region--.ctor--
 
-        public HomeViewModel(IViewFactory viewFactory, IContentAccess contentAccess)
+        public HomeViewModel(IViewFactory viewFactory): base(viewFactory)
         {
-            _viewFactory = viewFactory;
-            _contentAccess = contentAccess;
-
             var path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory + "unity.config");
-            var responseResult = contentAccess.Default.Read(path).AsConfig().SelectSection("Tangdao")
+            var responseResult = _contentAccess.Default.Read(path).AsConfig().SelectSection("Tangdao")
             .ToList(kv => new HomeMenuItem()
             {
                 Title = kv.Key,
@@ -65,6 +63,25 @@ namespace IgniteApp.Shell.Home.ViewModels
 
         #region--方法--
 
+        /// <summary>
+        /// 重写 ActivateItem：确保 HomeViewModel 自身先被 Activate，
+        /// 否则 ChangeActiveItem 内会因 this.IsActive=False 对子页走 TryDeactivate 而非 TryActivate，
+        /// 导致子页 ScreenState 永远是 Deactivated，OnDeactivate 被状态去重跳过
+        /// </summary>
+        //public override void ActivateItem(IScreen item)
+        //{
+        //    if (!this.IsActive)
+        //    {
+        //        ((Stylet.IScreenState)this).Activate();
+        //    }
+        //    base.ActivateItem(item);
+        //}
+
+        protected override void OnViewLoaded()
+        {
+
+            ScreenExtensions.TryActivate(this);
+        }
         /// <summary>
         /// 导航到具体页面
         /// </summary>
@@ -91,6 +108,17 @@ namespace IgniteApp.Shell.Home.ViewModels
 
         public void PlcData_Changed(object sender, PropertyChangedEventArgs e)
         {
+            Execute.OnUIThread(() => { });
+
+
+        }
+        protected override void OnDeactivate()
+        {
+            base.OnDeactivate();
+        }
+        protected override void OnClose()
+        {
+            base.OnClose();
         }
     }
 }

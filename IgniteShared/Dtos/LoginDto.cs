@@ -1,5 +1,8 @@
 ﻿using IgniteShared.Enums;
+using IT.Tangdao.Framework.Attributes;
 using IT.Tangdao.Framework.Mvvm;
+using System;
+using System.Xml.Serialization;
 
 namespace IgniteShared.Dtos
 {
@@ -52,5 +55,15 @@ namespace IgniteShared.Dtos
 
         public RoleType Role { get; set; }
         public string IP { get; set; }
+
+        /// <summary>
+        /// 登录时间（DateTime 类型，不参与 XML 序列化）
+        /// </summary>
+        //[TangdaoTime("yyyy-MM-dd HH:mm:ss")]
+        //public DateTime LoginTime { get; set; }
+
+        [TangdaoTime("yyyy/MM/dd HH:mm:ss")]
+        public DateTime LoginTime { get; set; }
+
     }
 }

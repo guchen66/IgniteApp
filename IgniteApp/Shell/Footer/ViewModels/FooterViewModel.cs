@@ -77,7 +77,7 @@ namespace IgniteApp.Shell.Footer.ViewModels
             _windowManager = windowManager;
             _viewModelFactory = viewModelFactory;
             _contentAccess = contentAccess;
-            // _tangdaoSocket = tangdaoSocket;
+
             _actionTable = actionTable;
             _tangdaoPublisher = tangdaoPublisher;
             // TTForgeViewModel = tTForgeViewModel;
@@ -228,19 +228,7 @@ namespace IgniteApp.Shell.Footer.ViewModels
             var s = TestViewModel.View;
         }
 
-        private Window GetWindowFromViewModel(object viewModel)
-        {
-            // 通过Application.Current.Windows查找对应的窗口
-            foreach (Window window in System.Windows.Application.Current.Windows)
-            {
-                if (window.DataContext == viewModel)
-                {
-                    return window;
-                }
-            }
 
-            return null;
-        }
 
         public void OpenEQP()
         {

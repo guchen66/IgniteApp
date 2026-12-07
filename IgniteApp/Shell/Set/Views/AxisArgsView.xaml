@@ -21,24 +21,56 @@
                         <RowDefinition Height="auto" />
                     </Grid.RowDefinitions>
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="速度1" Margin="80 0 0 0" />
-                        <TextBlock Text="速度2" Margin="80 0 0 0" />
-                        <TextBlock Text="速度3" Margin="80 0 0 0" />
-                        <TextBlock Text="速度4" Margin="80 0 0 0" />
+                        <TextBlock Margin="80,0,0,0" Text="速度1" />
+                        <TextBlock Margin="80,0,0,0" Text="速度2" />
+                        <TextBlock Margin="80,0,0,0" Text="速度3" />
+                        <TextBlock Margin="80,0,0,0" Text="速度4" />
                     </StackPanel>
-                    <WrapPanel Margin="5" Grid.Row="1">
-                        <TextBlock Text="Min" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Center" />
-                        <TextBox Text="{Binding AxisMinValue}" Width="100" Margin="10 0 0 0" />
-                        <TextBox Text="{Binding AxisMinValue}" Width="100" Margin="10 0 0 0" />
-                        <TextBox Text="{Binding AxisMinValue}" Width="100" Margin="10 0 0 0" />
-                        <TextBox Text="{Binding AxisMinValue}" Width="100" Margin="10 0 0 0" />
+                    <WrapPanel Grid.Row="1" Margin="5">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontWeight="Bold"
+                            Text="Min" />
+                        <TextBox
+                            Width="100"
+                            Margin="10,0,0,0"
+                            Text="{Binding AxisMinValue}" />
+                        <TextBox
+                            Width="100"
+                            Margin="10,0,0,0"
+                            Text="{Binding AxisMinValue}" />
+                        <TextBox
+                            Width="100"
+                            Margin="10,0,0,0"
+                            Text="{Binding AxisMinValue}" />
+                        <TextBox
+                            Width="100"
+                            Margin="10,0,0,0"
+                            Text="{Binding AxisMinValue}" />
                     </WrapPanel>
                     <WrapPanel Grid.Row="2" Margin="5">
-                        <TextBlock Text="Max" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Center" />
-                        <TextBox Text="{Binding AxisMaxValue}" Width="100" Margin="10 0 0 0" />
-                        <TextBox Text="{Binding AxisMaxValue}" Width="100" Margin="10 0 0 0" />
-                        <TextBox Text="{Binding AxisMaxValue}" Width="100" Margin="10 0 0 0" />
-                        <TextBox Text="{Binding AxisMaxValue}" Width="100" Margin="10 0 0 0" />
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontWeight="Bold"
+                            Text="Max" />
+                        <TextBox
+                            Width="100"
+                            Margin="10,0,0,0"
+                            Text="{Binding AxisMaxValue}" />
+                        <TextBox
+                            Width="100"
+                            Margin="10,0,0,0"
+                            Text="{Binding AxisMaxValue}" />
+                        <TextBox
+                            Width="100"
+                            Margin="10,0,0,0"
+                            Text="{Binding AxisMaxValue}" />
+                        <TextBox
+                            Width="100"
+                            Margin="10,0,0,0"
+                            Text="{Binding AxisMaxValue}" />
                     </WrapPanel>
                 </Grid>
             </GroupBox>
@@ -51,7 +83,8 @@
         </Grid.ColumnDefinitions>
         <ListBox
             Width="100"
-            VerticalAlignment="Stretch" HorizontalAlignment="Center"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Stretch"
             IsSynchronizedWithCurrentItem="True"
             ItemsSource="{Binding Source={StaticResource MyAxis}}"
             ScrollViewer.VerticalScrollBarVisibility="Disabled"
@@ -59,14 +92,17 @@
             SelectionMode="Single">
             <ListBox.ItemTemplate>
                 <DataTemplate>
-                    <TextBlock Margin="10" Text="{Binding AxisName}" FontSize="16" />
+                    <TextBlock
+                        Margin="10"
+                        FontSize="16"
+                        Text="{Binding AxisName}" />
                 </DataTemplate>
             </ListBox.ItemTemplate>
             <ListBox.ItemContainerStyle>
                 <Style TargetType="ListBoxItem">
                     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
                     <Setter Property="VerticalAlignment" Value="Stretch" />
-                    <!-- 注意这里是VerticalContentAlignment -->
+                    <!--  注意这里是VerticalContentAlignment  -->
                     <Setter Property="BorderThickness" Value="0" />
                     <Setter Property="Background" Value="Transparent" />
                     <Setter Property="Template">

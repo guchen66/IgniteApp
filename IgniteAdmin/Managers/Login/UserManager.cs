@@ -75,6 +75,10 @@ namespace IgniteAdmin.Managers.Login
                 IP.InnerText = loginDto.IP;
                 Login.AppendChild(IP);
 
+                XmlElement LoginTime = xmlDocument.CreateElement("LoginTime");
+                LoginTime.InnerText = loginDto.LoginTime.ToString("yyyy-MM-dd HH:mm:ss");
+                Login.AppendChild(LoginTime);
+
                 userElement.AppendChild(Login);
             }
             xmlDocument.Save(filePath);
@@ -90,6 +94,33 @@ namespace IgniteAdmin.Managers.Login
                                     (string)login.Element("UserName") == loginDto.UserName &&
                                     (string)login.Element("Password") == loginDto.Password);
             return isValidUser;
+        }
+
+        /// <summary>
+        /// 更新 UserInfo.xml 中指定用户的最后登录时间
+        /// 如果该 Login 节点还没有 LoginTime 子节点（老数据），会自动创建
+        /// </summary>
+        /// <param name="userName">用户名</param>
+        /// <param name="loginTime">登录时间</param>
+        public static void UpdateLoginTime(string userName, DateTime loginTime)
+        {
+            var filePath = Path.Combine(IgniteInfoLocation.User, "UserInfo.xml");
+            if (!File.Exists(filePath)) return;
+
+            var doc = XDocument.Load(filePath);
+            var loginNode = doc.Root?.Elements("Login")
+                .FirstOrDefault(node => (string)node.Element("UserName") == userName);
+
+            if (loginNode == null) return;
+
+            var timeValue = loginTime.ToString("yyyy-MM-dd HH:mm:ss");
+            var loginTimeElement = loginNode.Element("LoginTime");
+            if (loginTimeElement == null)
+                loginNode.Add(new XElement("LoginTime", timeValue));  // 老数据：补节点
+            else
+                loginTimeElement.Value = timeValue;                   // 新数据：更新值
+
+            doc.Save(filePath);
         }
     }
 

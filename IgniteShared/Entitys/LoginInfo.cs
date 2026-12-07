@@ -1,4 +1,5 @@
 ﻿using IgniteShared.Enums;
+using System;
 
 namespace IgniteShared.Entitys
 {
@@ -13,5 +14,6 @@ namespace IgniteShared.Entitys
         public bool IsAdmin { get; set; }
         public RoleType Role { get; set; }
         public string IP { get; set; }
+        public DateTime LoginTime { get; set; }
     }
 }

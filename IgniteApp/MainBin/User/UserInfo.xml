@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserInfo>
+  <Login Id="0">
+    <UserName>Admin</UserName>
+    <Password>123</Password>
+    <Role>管理员</Role>
+    <IsAdmin>True</IsAdmin>
+    <IP></IP>
+    <LoginTime>2026-12-08 00:13:00</LoginTime>
+  </Login>
+  <Login Id="1">
+    <UserName>Admin1</UserName>
+    <Password>123</Password>
+    <Role>管理员</Role>
+    <IsAdmin>True</IsAdmin>
+    <IP></IP>
+  </Login>
+  <Login Id="2">
+    <UserName>Admin2</UserName>
+    <Password>aaa</Password>
+    <Role>管理员</Role>
+    <IsAdmin>True</IsAdmin>
+    <IP></IP>
+  </Login>
+  <Login Id="3">
+    <UserName>Admin3</UserName>
+    <Password>111</Password>
+    <Role>管理员</Role>
+    <IsAdmin>True</IsAdmin>
+    <IP></IP>
+  </Login>
+</UserInfo>

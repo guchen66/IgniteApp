@@ -2,6 +2,7 @@
 using IgniteApp.Assets.Themes;
 using IgniteApp.Common;
 using IgniteApp.Dialogs.ViewModels;
+using IgniteApp.Infrastructure;
 using IgniteApp.Modules;
 using IgniteApp.Shell.Home.Models;
 using IgniteApp.Shell.Maintion.ViewModels;
@@ -15,11 +16,13 @@ using IT.Tangdao.Framework.Abstractions.FileAccessor;
 using IT.Tangdao.Framework.Abstractions.Loggers;
 using IT.Tangdao.Framework.Abstractions.Messaging;
 using IT.Tangdao.Framework.Configurations;
+using IT.Tangdao.Framework.Enums;
 using IT.Tangdao.Framework.Events;
 using IT.Tangdao.Framework.Extensions;
 using Stylet;
 using StyletIoC;
 using System;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
@@ -32,6 +35,7 @@ namespace IgniteApp
         private static readonly ITangdaoLogger Logger = TangdaoLogger.Get(typeof(Bootstrapper));
 
         private TcpTangdaoSocket TCP;
+        
 
         protected override void OnStart()
         {
@@ -39,19 +43,14 @@ namespace IgniteApp
             RegisterExceptionEvents();            //注册全局异常捕获
             RegisterWCFEvent();                   //注册WCF事件
             RegisterAutoMapper();
+            LoggerRecord.RegisterHandler();
             ComboboxOptions.SetTheme();
             // throw new NotImplementedException();
         }
 
         protected override void ConfigureIoC(IStyletIoCBuilder builder)
-        {
-            LogEntry logEntry = new LogEntry()
-            {
-                SaveDir = IgniteInfoLocation.Logger
-            };
-
-            LogEnsureConfig.Load(logEntry);
-            //  builder.Assemblies = builder.Assemblies.Distinct().ToList();
+        {          
+            builder.Assemblies = builder.Assemblies.Distinct().ToList();
             builder.AddModule(new TangdaoModules());
             builder.AddModule(new HomeModules());
             builder.AddModule(new SqliteModules());
@@ -63,9 +62,10 @@ namespace IgniteApp
             {
                 IP = "127.0.0.1",
                 Port = 502,
-                ConnectionType = ConnectionType.Tcp
+                ConnectionType = ConnectionType.Tcp,
+                NetMode=NetMode.Client
             });
-            Logger.Info($"注册成功");
+            Logger.Info($"程序启动成功");
         }
 
         protected override void Configure()
@@ -77,12 +77,12 @@ namespace IgniteApp
                 WorkerId = 1,// 取值范围0~63,默认1
                 // DataCenterId=1,//数据中心Id
             });
-            Logger.WriteLocal($"{Container.GetHashCode()}");
             // 启动监控服务
-            var monitorService = Container.Get<IFileMonitor>();
-            monitorService.FileChanged += OnFileChanged;
-            monitorService.StartMonitoring();
+            //var monitorService = Container.Get<IFileMonitor>();
+            //monitorService.FileChanged += OnFileChanged;
+            //monitorService.StartMonitoring();
             DataConfig.InitializeFromExcel();
+           
         }
 
         public override Window GetActiveWindow()
@@ -92,6 +92,7 @@ namespace IgniteApp
 
         protected override void DisplayRootView(object rootViewModel)
         {
+            LanguageProvider.Load();
             var loginViewModel = Container.Get<LoginViewModel>();
             //var boot = Container.Get<BootStrapViewModel>();
             var result = Container.Get<IWindowManager>().ShowDialog(loginViewModel);
@@ -108,6 +109,7 @@ namespace IgniteApp
 
         protected override async void OnLaunch()
         {
+            // 读取配置
            
         }
 
@@ -161,23 +163,5 @@ namespace IgniteApp
         }
     }
 
-    /// <summary>
-    /// 自定义服务定位器
-    /// </summary>
-    public static class ServiceLocator
-    {
-        public static IContainer Container { get; set; }
-
-        public static IContainer Init(IContainer container)
-        {
-            Container = container;
-
-            return Container;
-        }
-
-        public static T GetService<T>()
-        {
-            return Container.Get<T>();
-        }
-    }
+   
 }

@@ -11,6 +11,7 @@ using IT.Tangdao.Framework.Abstractions.FileAccessor;
 using IT.Tangdao.Framework.Commands;
 using IT.Tangdao.Framework.Extensions;
 using IT.Tangdao.Framework.Infrastructure;
+using IT.Tangdao.Framework.Paths;
 using Stylet;
 using StyletIoC;
 using System;
@@ -94,8 +95,14 @@ namespace IgniteApp.Shell.Home.ViewModels
 
             UpdateCommand = MinidaoCommand.Create<int?>(ExecuteUpdate);
             DeleteCommand = new TangdaoCommand(ExecuteDelete);
-            string path = "../../../Assets/Images/404.png";
-            ImageURI = path;
+            // 界面图片统一以随程序发布的 MainBin\Assets\Images 为准
+            // （IgniteInfoLocation.Images 是软件保存/生成图片的目录，不作为界面展示源）
+            ImageURI = TangdaoPath.AsPath(FileQueryable.GetDomainBaseDirectory())
+                .Combine(@"Assets\Images")
+                .Combine("404.png")
+                .Build()
+                .Value;
+
             IgniteEventHandler.StatisticUpdated -= OnStatisticUpdated;
             IgniteEventHandler.StatisticUpdated += OnStatisticUpdated;
         }
@@ -162,7 +169,6 @@ namespace IgniteApp.Shell.Home.ViewModels
             ProductDto.Remark = message.Remark;
             ProductDto.UpdateTime = message.UpdateTime;
         }
-
         #endregion
 
         #region--命令--

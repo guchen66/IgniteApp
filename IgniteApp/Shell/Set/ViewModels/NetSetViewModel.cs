@@ -12,6 +12,9 @@ namespace IgniteApp.Shell.Set.ViewModels
             get => _netSetItem;
             set => SetAndNotify(ref _netSetItem, value);
         }
-
+        protected override void OnDeactivate()
+        {
+            base.OnDeactivate();
+        }
     }
 }

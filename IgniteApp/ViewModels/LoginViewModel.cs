@@ -1,16 +1,22 @@
 ﻿using IgniteAdmin.Managers.Login;
+using IgniteApp.Assets.Themes;
 using IgniteApp.Bases;
 using IgniteApp.Events;
+using IgniteApp.Infrastructure;
 using IgniteApp.Interfaces;
+using IgniteShared.Delegates;
 using IgniteShared.Dtos;
+using IgniteShared.Enums;
 using IgniteShared.Globals.Local;
 using IT.Tangdao.Framework.Abstractions;
 using IT.Tangdao.Framework.Abstractions.FileAccessor;
 using IT.Tangdao.Framework.Abstractions.Loggers;
+using IT.Tangdao.Framework.Attributes;
 using IT.Tangdao.Framework.Commands;
 using IT.Tangdao.Framework.Enums;
 using IT.Tangdao.Framework.Extensions;
 using IT.Tangdao.Framework.Paths;
+using IT.Tangdao.Framework.Serializers;
 using IT.Tangdao.Framework.Threading;
 using Stylet;
 using System;
@@ -21,6 +27,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 using System.Xml.Linq;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using MessageBox = HandyControl.Controls.MessageBox;
 using Path = System.IO.Path;
 using Window = System.Windows.Window;
@@ -30,9 +37,6 @@ namespace IgniteApp.ViewModels
     public class LoginViewModel : ViewModelBase, IHandle<CloseRegisterEvent>, ITangdaoMessage
     {
         #region--字段--
-
-        // [Inject]
-        private MainViewModel _mainViewModel;
 
         private INavigationService _navigationService;
         private readonly IContentAccess _contentAccess;
@@ -56,43 +60,36 @@ namespace IgniteApp.ViewModels
 
         #region--ctor--
 
-        private IActionTable _actionTable;
-
-        public LoginViewModel(INavigationService navigationService, IEventAggregator eventAggregator, MainViewModel mainViewModel, IActionTable actionTable)
+        public Action<LoginDto> Changed { get; set; }
+        public LoginViewModel(INavigationService navigationService, IEventAggregator eventAggregator)
         {
-            _mainViewModel = mainViewModel;
             _contentAccess = ServiceLocator.GetService<IContentAccess>();
             _windowManager = ServiceLocator.GetService<IWindowManager>();
-
             _navigationService = navigationService;
             _eventAggregator = eventAggregator;
             _eventAggregator.Subscribe(this);
             RegisterCommand = MinidaoCommand.Create(ExecuteRegister);
-            var defaultFilePath = TangdaoPath.GetDateFilePath("E://Datas");
-            _actionTable = actionTable;
-            _actionTable.Executing += _actionTable_Executing;
-
-            // LoginCommand = new TangdaoCommand<Window>(ExecuteLogin);
         }
 
         public ICommand LoginCommand { get; set; }
-
-        private void _actionTable_Executing(object sender, IT.Tangdao.Framework.Events.ActionTableEventArgs e)
-        {
-        }
-
         #endregion
 
         #region--方法--
 
         public void ExecuteLogin(Window win)
         {
-            // win.DialogResult = true;
             // 1、Cache目录有缓存，使用缓存登录，2、Cache无缓存，使用新的账号登录3、缓存的账号一定是我登录过的，4、UserInfo一定包含我登录的信息
             var cacheData = UserManager.SearchCache(LoginDto);
             UIAmbientContext.SetObject(LoginDto);          //线程上下文传输数据
             if (cacheData)
             {
+                LoginDto.LoginTime = DateTime.Now;
+                var foldPath = Path.Combine(IgniteInfoLocation.Cache, "LoginInfo.xml");
+                TangdaoXmlConvert.SerializeXMLToFile(LoginDto, foldPath);
+
+                // 同步更新 UserInfo.xml 中该用户的最后登录时间（老账号登录一次即可补上 LoginTime 节点）
+                UserManager.UpdateLoginTime(LoginDto.UserName, LoginDto.LoginTime);
+
                 win.DialogResult = true;
             }
             else
@@ -101,36 +98,9 @@ namespace IgniteApp.ViewModels
             }
         }
 
-        protected override void OnClose()
-        {
-        }
-
         public override void RequestClose(bool? dialogResult = null)
         {
             base.RequestClose(dialogResult);
-        }
-
-        /// <summary>
-        /// 登录
-        /// </summary>
-        public void ExecuteLogin1(Window win)
-        {
-            // 1、Cache目录有缓存，使用缓存登录，2、Cache无缓存，使用新的账号登录3、缓存的账号一定是我登录过的，4、UserInfo一定包含我登录的信息
-            var cacheData = UserManager.SearchCache(LoginDto);
-            UIAmbientContext.SetObject(LoginDto);          //线程上下文传输数据
-            if (cacheData)
-            {
-                var foldPath = Path.Combine(IgniteInfoLocation.Cache, "LoginInfo.xml");
-                _windowManager.ShowWindow(_mainViewModel);
-                //_contentAccess.Default.WriteObject(foldPath, LoginDto);
-                RequestClose();
-
-                //  win.DialogResult = true;
-            }
-            else
-            {
-                MessageBox.Error("账号未注册");
-            }
         }
 
         /// <summary>
@@ -138,7 +108,7 @@ namespace IgniteApp.ViewModels
         /// </summary>
         public void ExecuteCancel()
         {
-            Application.Current.Shutdown();
+             Application.Current.Shutdown();
         }
 
         /// <summary>
@@ -146,10 +116,10 @@ namespace IgniteApp.ViewModels
         /// </summary>
         public async void ExecuteRememberPwd()
         {
-            //bool isAdmin = RoleSelectors.DetermineIfAdmin(LoginDto.UserName);
-            //var roleSelector = RoleSelectors.GetRoleSelector(isAdmin).Invoke(RoleType.管理员, RoleType.普通用户);
-            //LoginDto.Role = roleSelector;
-            //LoginDto.IsAdmin = isAdmin;
+            bool isAdmin = RoleSelectors.DetermineIfAdmin(LoginDto.UserName);
+            var roleSelector = RoleSelectors.GetRoleSelector(isAdmin).Invoke(RoleType.管理员, RoleType.普通用户);
+            LoginDto.Role = roleSelector;
+            LoginDto.IsAdmin = isAdmin;
         }
 
         /// <summary>
@@ -160,7 +130,6 @@ namespace IgniteApp.ViewModels
             base.OnActivate();
             try
             {
-                var s1 = TangdaoPath.GetThisFilePath();
                 var foldPath = Path.Combine(IgniteInfoLocation.Cache, "LoginInfo.xml");
 
                 string isRememberValue = _contentAccess.Default.Read(foldPath).AsXml().SelectNode("IsRemember").Value;
@@ -177,7 +146,7 @@ namespace IgniteApp.ViewModels
                 Logger.WriteLocal(ex.ToString());
             }
         }
-
+       
         private void ExecuteRegister()
         {
             _navigationService.NavigateToRegister();

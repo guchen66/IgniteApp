@@ -6,6 +6,7 @@ using IgniteApp.Shell.Recipe.ViewModels;
 using IgniteApp.Shell.Set.ViewModels;
 using Stylet;
 using System;
+using System.Collections.Concurrent;
 using System.Reflection;
 
 namespace IgniteApp.Interfaces
@@ -87,83 +88,60 @@ namespace IgniteApp.Interfaces
         #endregion
 
         _404ViewModel _404ViewModel();
-
-        // TSource ViewModel<TSource>()where TSource:INavigateEntry;
     }
 
+    /// <summary>
+    /// IViewFactory 扩展方法
+    /// </summary>
     public static class ViewFactoryExtension
     {
-        [Obsolete("此方法弃用，改为CreateViewModel")]
-        public static IScreen CreateViewModel(this IViewFactory viewFactory, string title, bool f = false)
-        {
-            if (title == "首页")
-            {
-                return viewFactory.DefaultViewModel();
-            }
-            if (title == "用户信息")
-            {
-                return viewFactory.UserInfoViewModel();
-            }
-            else if (title == "监控")
-            {
-                return viewFactory.MonitorViewModel();
-            }
-            else if (title == "设置")
-            {
-                return viewFactory.SetViewModel();
-            }
-            else if (title == "维护")
-            {
-                return viewFactory.MaintionViewModel();
-            }
-            else if (title == "配方")
-            {
-                return viewFactory.RecipeViewModel();
-            }
-            else if (title == "标定")
-            {
-                return viewFactory.ParameBaseViewModel();
-            }
-            return viewFactory._404ViewModel();
-        }
+        /// <summary>
+        /// 委托缓存：key = IViewFactory 方法名, value = 强类型委托
+        /// ConcurrentDictionary.GetOrAdd 内部已做线程同步，无需额外 lock
+        /// </summary>
+        private static readonly ConcurrentDictionary<string, Func<IViewFactory, IScreen>> _funcCache
+            = new ConcurrentDictionary<string, Func<IViewFactory, IScreen>>();
 
+        /// <summary>
+        /// 根据 ViewModel 名称路由到对应的工厂方法
+        /// 首次路由某方法时反射构建委托并缓存，后续直接字典查找 + 委托调用
+        /// </summary>
+        /// <param name="viewFactory">Stylet ToAbstractFactory 生成的 IViewFactory 代理</param>
+        /// <param name="viewModelName">方法名，例如 "DefaultViewModel"、"SetViewModel"</param>
+        /// <returns>IScreen 实例，找不到方法时返回 404</returns>
         public static IScreen CreateViewModel(this IViewFactory viewFactory, string viewModelName)
         {
-            var methodName = $"{viewModelName}";
-            var methodInfo = typeof(IViewFactory).GetMethod(methodName);
+            // GetOrAdd 内部已保证并发安全：最终只有一个结果被存入字典
+            // 工厂函数 BuildDelegate 可能被并发调用多次，但它是纯函数、无副作用、成本极低
+            var func = _funcCache.GetOrAdd(viewModelName, BuildDelegate);
 
-            if (methodInfo != null)
+            // func 为 null 表示方法不存在（BuildDelegate 用 null 做了缓存标记）
+            return func != null ? func(viewFactory) : viewFactory._404ViewModel();
+        }
+
+        /// <summary>
+        /// 将 IViewFactory 接口方法转为强类型委托
+        /// 找不到方法或返回类型不匹配时返回 null（作为缓存标记）
+        /// </summary>
+        private static Func<IViewFactory, IScreen> BuildDelegate(string methodName)
+        {
+            var methodInfo = typeof(IViewFactory).GetMethod(
+                methodName,
+                BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly,
+                null,
+                Type.EmptyTypes,
+                null);
+ 
+            if (methodInfo == null || !typeof(IScreen).IsAssignableFrom(methodInfo.ReturnType))
             {
-                return (IScreen)methodInfo.Invoke(viewFactory, null);
+                return null;
             }
 
-            return viewFactory._404ViewModel();
-        }
-
-        public static IScreen CreateViewModelDelegateInvoke(this IViewFactory viewFactory, string viewModelName)
-        {
-            MethodInfo methodInfo = typeof(IViewFactory).GetMethod(viewModelName);
-            Func<IViewFactory, object> func = MagicMethod<IViewFactory>(methodInfo);
-            return (IScreen)func.Invoke(viewFactory);
-        }
-
-        public static Func<T, object> MagicMethod<T>(MethodInfo methodInfo) where T : class
-        {
-            MethodInfo genericHelper = typeof(ViewFactoryExtension).GetMethod("MagicMethodHelper", BindingFlags.Static | BindingFlags.Public);
-            MethodInfo constructHelper = genericHelper.MakeGenericMethod(typeof(T), methodInfo.ReturnType);
-
-            object ret = constructHelper.Invoke(null, new object[] { methodInfo });
-            return (Func<T, object>)ret;
-        }
-
-        public static Func<TTarget, object> MagicMethodHelper<TTarget, TReturn>(MethodInfo methodInfo) where TTarget : class
-        {
-            //创建方法转为委托
-            Func<TTarget, TReturn> func = (Func<TTarget, TReturn>)Delegate.CreateDelegate(typeof(Func<TTarget, TReturn>), methodInfo);
-
-            //创建更弱的委托调用上面的委托
-            Func<TTarget, object> ret = (TTarget target) => func(target);
-            return ret;
+            // Delegate.CreateDelegate 挂在接口方法元数据上
+            // 运行时 CLR 正确虚分派到 Stylet 生成的代理实现
+            return (Func<IViewFactory, IScreen>)Delegate.CreateDelegate(
+                typeof(Func<IViewFactory, IScreen>),
+                methodInfo);
         }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using IgniteDevices.PLC;
+using IT.Tangdao.Framework.Attributes;
 using IT.Tangdao.Framework.Events;
 using System;
 
@@ -6,6 +7,7 @@ namespace IgniteApp.Events
 {
     public class CloseAlarmPopupEvent : EventBase
     {
+        [Binding]
         public DateTime CurrentTime { get; set; }
     }
 

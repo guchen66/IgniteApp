@@ -98,28 +98,6 @@ namespace IgniteApp.Shell.Home.ViewModels
         {
             ObservableCollection<int> sss = new ObservableCollection<int>();
             var loginList = contentAccess.Default.Read(Path.Combine(IgniteInfoLocation.User, "UserInfo.xml")).AsXml().SelectNodes<LoginDto>().ToList();
-
-            // TangdaoTaskScheduler.Execute(dao =>
-            // {
-            //     var lists2 = datas.ToList();
-            //     Logger.WriteLocal($"{dao.Elapsed}");
-            // }, TaskThreadType.UI);
-
-            // XDocument doc = XDocument.Parse(xmlData);
-            // List<LoginDto> loginList = doc.Descendants("Login")
-            //.Select(login => new LoginDto
-            //{
-            //    // Id = (int)login.Attribute("Id"),
-            //    UserName = (string)login.Element("UserName"),
-            //    Password = (string)login.Element("Password"),
-            //    Role = (RoleType)Enum.Parse(typeof(RoleType),
-            //    (string)login.Element("Role")),
-            //    IsAdmin = (bool)login.Element("IsAdmin"),
-            //    IP = (string)login.Element("IP")
-            //})
-            //.ToList();
-            //Descendants选择文档所有名称是Login的元素
-            //var ips = doc.Descendants("Login").Select(node => node.Element("IP").Value).ToList();
             LoginInfos = new BindableCollection<LoginDto>(loginList);
 
             var tangdaoDataFaker = new TangdaoDataFaker<LoginDto>();
@@ -158,6 +136,11 @@ namespace IgniteApp.Shell.Home.ViewModels
             base.OnClose();
             IsEnabled = false;
             //Text = null;
+        }
+
+        protected override void OnDeactivate()
+        {
+            base.OnDeactivate();
         }
     }
 

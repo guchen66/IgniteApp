@@ -1,0 +1,8 @@
+﻿<LoginDto xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <UserName>Admin</UserName>
+  <Password>123</Password>
+  <IsRemember>true</IsRemember>
+  <IsAdmin>true</IsAdmin>
+  <Role>管理员</Role>
+  <LoginTime>2026/12/08 00:13:00</LoginTime>
+</LoginDto>

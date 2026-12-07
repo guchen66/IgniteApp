@@ -1,10 +1,12 @@
-﻿using IgniteShared.Globals.Local;
+﻿using IgniteApp.Infrastructure;
+using IgniteShared.Globals.Local;
 using IT.Tangdao.Framework.Abstractions.FileAccessor;
 using IT.Tangdao.Framework.Abstractions.Loggers;
 using IT.Tangdao.Framework.Enums;
 using IT.Tangdao.Framework.Extensions;
 using IT.Tangdao.Framework.Mvvm;
 using IT.Tangdao.Framework.Serializers;
+using Stylet;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -55,12 +57,13 @@ namespace IgniteApp.Shell.Set.Models
     {
         private List<AxisItem> AxisItems = new List<AxisItem>();
         private static readonly ITangdaoLogger Logger = TangdaoLogger.Get(typeof(AxisProvider));
-
+       
         public AxisProvider()
         {
             _contentAccess = ServiceLocator.GetService<IContentAccess>();
 
             InitializalData();
+            
         }
 
         private readonly IContentAccess _contentAccess;
@@ -68,7 +71,7 @@ namespace IgniteApp.Shell.Set.Models
         public void InitializalData()
         {
             var foldPath = Path.Combine(IgniteInfoLocation.Recipe, "AxisInfo.xml");
-            var xmlData = _contentAccess.Default.Read(foldPath).Content;
+            var xmlData = _contentAccess.Default.Read(foldPath)?.Content;
             if (xmlData == null)
             {
                 return;

@@ -1,4 +1,5 @@
-﻿using IgniteApp.ViewModels;
+﻿using IgniteApp.Infrastructure;
+using IgniteApp.ViewModels;
 using System.Windows;
 
 namespace IgniteApp.Views

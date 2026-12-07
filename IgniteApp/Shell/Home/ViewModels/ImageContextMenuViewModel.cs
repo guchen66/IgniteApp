@@ -4,7 +4,10 @@ using IgniteApp.Dialogs.ViewModels;
 using IgniteApp.Events;
 using IgniteShared.Globals.Local;
 using IT.Tangdao.Framework.Commands;
+using IT.Tangdao.Framework.Enums;
 using IT.Tangdao.Framework.Extensions;
+using IT.Tangdao.Framework.Infrastructure;
+using IT.Tangdao.Framework.Paths;
 using Microsoft.Win32;
 using Stylet;
 using StyletIoC;
@@ -33,84 +36,151 @@ namespace IgniteApp.Shell.Home.ViewModels
 
             try
             {
-                string filePath = string.Empty;
+                // ---- 步骤 1：拿文件路径（如果是从文件加载的） ----
+                string filePath = ResolveFilePath(imageSource);
+
+                // ---- 步骤 2：拿图像尺寸和像素格式 ----
+                // BitmapImage / BitmapFrame / ... 都继承自 BitmapSource
+                var bitmapSource = imageSource as BitmapSource;
+                int pixelWidth = bitmapSource?.PixelWidth ?? 0;
+                int pixelHeight = bitmapSource?.PixelHeight ?? 0;
+                // PixelFormat 是 struct，先判 bitmapSource 再 ToString
+                string pixelFormat = bitmapSource != null ? bitmapSource.Format.ToString() : "Unknown";
+
+                // ---- 步骤 3：拿文件系统信息（有路径才查得到） ----
                 long fileSize = 0;
+                // 取不到文件时保持 null，信息卡显示占位符，不再用 DateTime.MinValue 冒充
                 DateTime? creationTime = null;
                 DateTime? lastWriteTime = null;
-                Size imageSize = Size.Empty;
-                if (imageSource is BitmapImage bitmapImage && bitmapImage.UriSource != null)
+
+                if (!string.IsNullOrEmpty(filePath))
                 {
-                    // bitmapImage.BaseUri
+                    var filePathInfo = TangdaoPath.AsPath(filePath).Build();
+                    var filePathProbe = filePathInfo.Probe();
+                    if (filePathProbe.IsSuccess && filePathProbe.Data == PathKind.File)
+                    {
+                        var fileInfo = new FileInfo(filePathInfo.Value);
+                        fileSize = fileInfo.Length;
+                        creationTime = fileInfo.CreationTime;
+                        lastWriteTime = fileInfo.LastWriteTime;
+                    }
                 }
-                // 处理基于文件的图像（如从文件加载的BitmapImage）
-                //if (imageSource is BitmapImage bitmapImage && bitmapImage.UriSource != null)
-                //{
-                //    filePath = bitmapImage.UriSource.LocalPath;
-                //    var fileInfo = new FileInfo(filePath);
 
-                //    fileSize = fileInfo.Length;
-                //    creationTime = fileInfo.CreationTime;
-                //    lastWriteTime = fileInfo.LastWriteTime;
-
-                //    // 获取实际图像尺寸
-                //    using (var img = System.Drawing.Image.FromFile(filePath))
-                //    {
-                //        imageSize = img.Size;
-                //    }
-                //}
-                //// 处理其他可能的ImageSource类型（如MemoryStream）
-                //else if (imageSource is BitmapFrame bitmapFrame)
-                //{
-                //    // 尝试获取文件路径（如果是从文件加载的）
-                //    if (bitmapFrame.Decoder is BitmapDecoder decoder &&
-                //        decoder.Frames.Count > 0 &&
-                //        decoder.Frames[0] is BitmapFrame frame)
-                //    {
-                //        filePath = frame.ToString(); // 可能是URI
-
-                //        if (Uri.TryCreate(filePath, UriKind.Absolute, out var uri) && uri.IsFile)
-                //        {
-                //            filePath = uri.LocalPath;
-                //            var fileInfo = new FileInfo(filePath);
-
-                //            fileSize = fileInfo.Length;
-                //            creationTime = fileInfo.CreationTime;
-                //            lastWriteTime = fileInfo.LastWriteTime;
-                //        }
-                //    }
-
-                //    // 获取图像尺寸（即使没有文件路径）
-                //    imageSize = new Size(bitmapFrame.PixelWidth, bitmapFrame.PixelHeight);
-                //}
-                ImageInfoTranEvent imageInfoTranEvent = new ImageInfoTranEvent()
+                // ---- 步骤 4：组装事件 ----
+                var imageInfoTranEvent = new ImageInfoTranEvent()
                 {
                     FilePath = filePath,
-                    FileName = "Memory Image",
-                    FileSize = fileSize.ToString(),
-                    CreateTime = creationTime.Value,
-                    UpdateTime = lastWriteTime.Value,
+                    FileName = string.IsNullOrEmpty(filePath) ? "Memory Image" : Path.GetFileName(filePath),
+                    FileSize = FormatFileSize(fileSize),
+                    ImageSize = $"{pixelWidth} × {pixelHeight}",
+                    PixelFormat = pixelFormat,
+                    CreateTime = creationTime,
+                    UpdateTime = lastWriteTime,
                 };
-                // 组装信息对象
-                //var imageInfo = new
-                //{
-                //    FileName = !string.IsNullOrEmpty(filePath) ? Path.GetFileName(filePath) : "Memory Image",
-                //    FilePath = filePath,
-                //    FileSize = fileSize,
-                //    FileSizeKB = fileSize > 0 ? fileSize / 1024 : 0,
-                //    Dimensions = $"{imageSize.Width} x {imageSize.Height}",
-                //    CreationTime = creationTime,
-                //    LastWriteTime = lastWriteTime
-                //};
-                // ImageInfoCardViewModel = ServiceLocator.GetService<ImageInfoCardViewModel>();
-                //WindowManager = ServiceLocator.GetService<IWindowManager>();
+
+                // ---- 步骤 5：显示信息卡 ----
                 _windowManager.ShowWindow(ImageInfoCardViewModel);
                 _eventAggregator.Publish(imageInfoTranEvent);
             }
             catch (Exception ex)
             {
-                // 处理异常（记录日志或显示错误）
                 Console.WriteLine($"获取图片信息失败: {ex.Message}");
             }
+        }
+
+        /// <summary>
+        /// 从 ImageSource 中解析文件路径
+        /// 覆盖场景：绝对 file:// URI、相对路径 BitmapImage、Decoder 来源
+        /// </summary>
+        private static string ResolveFilePath(ImageSource imageSource)
+        {
+            if (imageSource is BitmapImage bitmapImage && bitmapImage.UriSource != null)
+            {
+                var uri = bitmapImage.UriSource;
+
+                // 场景 A：绝对 file:// URI → 直接取 LocalPath
+                if (uri.IsAbsoluteUri && uri.IsFile)
+                {
+                    return uri.LocalPath;
+                }
+
+                // 场景 B：相对 URI（StringToImageSourceConverter 用 UriKind.Relative 加载的）
+                // 相对路径不能再交给 Path.GetFullPath（它依赖进程当前工作目录），
+                // 统一以程序运行目录（MainBin，即 GetDomainBaseDirectory）为基准拼绝对路径
+                if (!uri.IsAbsoluteUri && !string.IsNullOrEmpty(uri.OriginalString))
+                {
+                    var candidate = BuildAbsolutePath(uri.OriginalString);
+                    var candidateProbe = TangdaoPath.AsPath(candidate).Build().Probe();
+                    if (candidateProbe.IsSuccess && candidateProbe.Data == PathKind.File)
+                    {
+                        return candidate;
+                    }
+                }
+            }
+
+            // 场景 C：只有 BitmapFrame（解码帧）才带 Decoder，
+            // BitmapImage 已由上面的 UriSource 分支处理，此处不再对任意 BitmapSource 做 Create
+            if (imageSource is BitmapFrame frame)
+            {
+                try
+                {
+                    if (frame.Decoder != null && frame.Decoder.Frames.Count > 0)
+                    {
+                        var candidate = frame.Decoder.Frames[0].ToString();
+                        if (Uri.TryCreate(candidate, UriKind.Absolute, out var uri) && uri.IsFile)
+                        {
+                            return uri.LocalPath;
+                        }
+                    }
+                }
+                catch
+                {
+                    // BitmapFrame.Create 可能抛异常，静默回退
+                }
+            }
+
+            return string.Empty;
+        }
+
+        /// <summary>
+        /// 把图片路径规整为绝对路径。
+        /// 已是绝对路径直接返回；相对路径一律以程序运行目录（MainBin）为基准拼接，
+        /// 避免 Path.GetFullPath 依赖进程当前工作目录导致指向错误的文件。
+        /// </summary>
+        private static string BuildAbsolutePath(string path)
+        {
+            if (string.IsNullOrWhiteSpace(path))
+            {
+                return string.Empty;
+            }
+
+            string normalized = path.Replace('/', Path.DirectorySeparatorChar);
+            if (Path.IsPathRooted(normalized))
+            {
+                return Path.GetFullPath(normalized);
+            }
+
+            return TangdaoPath
+                .AsPath(FileQueryable.GetDomainBaseDirectory())
+                .Combine(normalized)
+                .Build()
+                .Value;
+        }
+
+        /// <summary>
+        /// 将字节数格式化为 KB/MB/GB 可读字符串
+        /// </summary>
+        private static string FormatFileSize(long bytes)
+        {
+            string[] units = { "B", "KB", "MB", "GB" };
+            double size = bytes;
+            int unitIndex = 0;
+            while (size >= 1024 && unitIndex < units.Length - 1)
+            {
+                size /= 1024;
+                unitIndex++;
+            }
+            return $"{size:0.##} {units[unitIndex]}";
         }
 
         private void ExecuteSaveImage(ImageSource imageSource)

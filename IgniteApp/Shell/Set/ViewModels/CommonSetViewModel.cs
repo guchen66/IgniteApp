@@ -1,4 +1,7 @@
-﻿using IgniteApp.Bases;
+﻿using IgniteApp.Assets.Themes;
+using IgniteApp.Bases;
+using IT.Tangdao.Framework.Commands;
+using System.Windows.Input;
 
 namespace IgniteApp.Shell.Set.ViewModels
 {
@@ -20,11 +23,35 @@ namespace IgniteApp.Shell.Set.ViewModels
             set => SetAndNotify(ref _language, value);
         }
 
+        public ICommand SaveCommand {  get; set; }
+
         public CommonSetViewModel()
         {
-            Languages = new string[] { "English", "汉语", "한국어", "русский" };
+            Languages = new string[] { "English", "汉语", };
+            if (Properties.Settings.Default.IsChinese)
+            {
+                Language = Languages[1];
+            }
+            else
+            {
+                Language = Languages[0];
+            }
+            SaveCommand = new TangdaoCommand(SaveLanguage);
+
+        }
+
+        public void SaveLanguage()
+        {
+            // 1. 获取当前配置并取反（或赋新值）
+            bool newLangState = !Properties.Settings.Default.IsChinese;
+            LanguageProvider.Update(newLangState);
+        }
+
+        protected override void OnViewLoaded()
+        {
+           
             // 设置默认选中值
-            Language = Languages[1]; // 默认选中English
+            base.OnViewLoaded();
         }
     }
 }

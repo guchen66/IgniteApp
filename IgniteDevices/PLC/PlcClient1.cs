@@ -60,5 +60,17 @@ namespace IgniteDevices.PLC
         public string PlcName { get; set; }
     }
 
+    /// <summary>
+    /// 模拟PLC客户端
+    /// </summary>
 
+    public class SimuPlcClient
+    {
+        public bool SafeDoor1 {  get; set; }
+        public bool SafeDoor2 { get; set; }
+        public bool SafeDoor3 { get; set; }
+        public bool SafeDoor4 { get; set; }
+        public bool SafeDoor5 { get; set; } = true;
+        public bool SafeDoor6 { get; set; } = true;
+    }
 }

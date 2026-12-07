@@ -3,6 +3,7 @@ using IgniteAdmin.Providers;
 using IgniteAdmin.Workers;
 using IgniteApp.Bases;
 using IgniteApp.Common.Enums;
+using IgniteApp.Infrastructure;
 using IgniteShared.Dtos;
 using IgniteShared.Enums;
 using IgniteShared.Globals.System;
