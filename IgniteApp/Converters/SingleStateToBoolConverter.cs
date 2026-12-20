@@ -1,4 +1,4 @@
-﻿using IgniteApp.Shell.Maintion.Models;
+﻿using IgniteApp.Shell.Peripheral.Models;
 using IT.Tangdao.Framework.Enums;
 using System;
 using System.Globalization;

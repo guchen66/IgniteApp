@@ -1,3 +1,4 @@
+using IgniteApp.Extensions;
 using IgniteApp.Infrastructure;
 using IgniteApp.Interfaces;
 using IgniteShared.Attributes;
@@ -57,6 +58,10 @@ namespace IgniteApp.Bases
         /// <returns>有序菜单列表，每项 MenuName=显示名, Value=工厂方法名</returns>
         protected static IReadOnlyCollection<TangdaoMenuItem> LoadMenuFromConfig(string handlerName)
         {
+            if (string.IsNullOrWhiteSpace(handlerName))
+            {
+                throw new InvalidOperationException("调用了 LoadMenuFromConfig，但 HandlerName 为空（未声明 [ConfigSection]）");
+            }
             // 步骤 1：读配置原始数据
             var raw = _contentAccess.Default.Empty().AsConfig().SelectAppSection(handlerName).ToList();
 

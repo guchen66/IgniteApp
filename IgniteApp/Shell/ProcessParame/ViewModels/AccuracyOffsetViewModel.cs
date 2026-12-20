@@ -117,10 +117,11 @@ namespace IgniteApp.Shell.ProcessParame.ViewModels
             stopwatch.Start();
             TangdaoDataFaker<OffsetModel> tangdaoDataFaker = new TangdaoDataFaker<OffsetModel>();
             var lists = tangdaoDataFaker.Build(2000000);
+            _logger.Info($"耗时：{stopwatch.Elapsed.ToString()}");
             AccuracyOffsetList = lists.ToObservableCollection();
             listCaretaker = new Caretaker<List<OffsetModel>>(listOriginator);
             _recipeManager.CompensationData = AccuracyOffsetList;
-            _logger.Info(stopwatch.Elapsed.ToString());
+            
         }
 
         private double _offset;

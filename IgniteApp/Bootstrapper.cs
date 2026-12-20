@@ -5,7 +5,8 @@ using IgniteApp.Dialogs.ViewModels;
 using IgniteApp.Infrastructure;
 using IgniteApp.Modules;
 using IgniteApp.Shell.Home.Models;
-using IgniteApp.Shell.Maintion.ViewModels;
+using IgniteApp.Shell.Peripheral.ViewModels;
+using IgniteApp.Tests;
 using IgniteApp.ViewModels;
 using IgniteApp.Views;
 using IgniteShared.Globals.Local;
@@ -57,6 +58,8 @@ namespace IgniteApp
             builder.AddModule(new AutoModules());
             // 只有真正需要全局唯一的对象才注册为单例
             builder.Bind<AlarmPopupViewModel>().ToSelf().InSingletonScope();
+            // 控件状态管理器：全局唯一，消息广播与订阅关系都依赖这一份实例
+            builder.Bind<IControlManager>().To<ControlManagerService>().InSingletonScope();
 
             TangdaoConnectService.AddConnect(new ConnectionConfig()
             {
@@ -82,7 +85,8 @@ namespace IgniteApp
             //monitorService.FileChanged += OnFileChanged;
             //monitorService.StartMonitoring();
             DataConfig.InitializeFromExcel();
-           
+            NavigationKernal.Run(typeof(Bootstrapper).Assembly);
+
         }
 
         public override Window GetActiveWindow()

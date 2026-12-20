@@ -1,4 +1,5 @@
-﻿using IgniteApp.Shell.Maintion.ViewModels;
+﻿using IgniteAdmin.Managers.Main;
+using IgniteApp.Shell.Peripheral.ViewModels;
 using IT.Tangdao.Framework.Abstractions.Navigation;
 using IT.Tangdao.Framework.Attributes;
 using StyletIoC;
@@ -53,6 +54,7 @@ namespace IgniteApp.Tests
 
     public class RouteConfig
     {
+        
     }
 
     public interface IRouteFactory
@@ -151,5 +153,13 @@ namespace IgniteApp.Tests
     public class AAA<T>:BBB
     {
 
+    }
+
+    public class PLC : IPlc
+    {
+        public string GetName()
+        {
+            return "Hello";
+        }
     }
 }

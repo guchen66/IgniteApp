@@ -2,7 +2,7 @@
 using IgniteAdmin.Providers;
 using IgniteApp.Dialogs.ViewModels;
 using IgniteApp.Interfaces;
-using IgniteApp.Shell.Maintion.ViewModels;
+using IgniteApp.Shell.Peripheral.ViewModels;
 using IgniteApp.Shell.ProcessParame.ViewModels;
 using IgniteApp.ViewModels;
 using IgniteShared.Globals.Local;

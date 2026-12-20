@@ -91,8 +91,8 @@
                 Content="测试窗体" />
             <Button
                 Margin="5"
-                Command="{s:Action Test2}"
-                Content="测试2" />
+                Command="{s:Action Test}"
+                Content="测试" />
             <Button
                 Margin="5"
                 Command="{s:Action OpenEQP}"

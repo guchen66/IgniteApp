@@ -10,12 +10,11 @@
      xmlns:daoMarkup="clr-namespace:IT.Tangdao.Framework.Markup;assembly=IT.Tangdao.Framework"
     xmlns:s="https://github.com/canton7/Stylet"
     xmlns:settings="clr-namespace:IgniteApp.Properties"
-    Title="主页"
     Width="1250"
     Height="800"
     AllowsTransparency="True"
     WindowStartupLocation="CenterScreen"
-    WindowStyle="None"
+    WindowStyle="None" 
     mc:Ignorable="d">
     <Grid Panel.ZIndex="1">
         <Grid.RowDefinitions>

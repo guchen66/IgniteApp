@@ -1,4 +1,5 @@
-﻿using Stylet;
+﻿using IT.Tangdao.Framework.Abstractions.Loggers;
+using Stylet;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
@@ -18,19 +19,21 @@ namespace IgniteApp.Shell.Footer.ViewModels
 
         private DispatcherTimer dispatcherTimer;
         private System.Timers.Timer _saveTimer;
+        private ITangdaoLogger _logger;
 
         public TTForgeViewModel()
         {
-            dispatcherTimer = new DispatcherTimer();
-            dispatcherTimer.Interval = TimeSpan.FromSeconds(1);
-            dispatcherTimer.Tick += DispatcherTimer_Tick;
-            dispatcherTimer.Start();
-            // timer=new Timer();
+            _logger = TangdaoLogger.Get<TTForgeViewModel>();
+            //dispatcherTimer = new DispatcherTimer();
+            //dispatcherTimer.Interval = TimeSpan.FromSeconds(1);
+            //dispatcherTimer.Tick += DispatcherTimer_Tick;
+            //dispatcherTimer.Start();
+            //// timer=new Timer();
 
-            _saveTimer = new System.Timers.Timer(3000);  // 5秒保存一次
-            _saveTimer.Elapsed += async (s, e) => await SaveReportToFileAsync();
-            _saveTimer.AutoReset = true;
-            _saveTimer.Start();
+            //_saveTimer = new System.Timers.Timer(3000);  // 5秒保存一次
+            //_saveTimer.Elapsed += async (s, e) => await SaveReportToFileAsync();
+            //_saveTimer.AutoReset = true;
+            //_saveTimer.Start();
 
             // Loaded();
         }
@@ -58,25 +61,34 @@ namespace IgniteApp.Shell.Footer.ViewModels
             Number++;
         }
 
-        protected override void OnActivate()
-        {
-            base.OnActivate();
-        }
+       
 
         protected override void OnInitialActivate()
         {
             base.OnInitialActivate();
+            _logger.Info("OnInitialActivate");
+        }
+        protected override void OnActivate()
+        {
+            base.OnActivate();
+            _logger.Info("OnActivate");
         }
 
         protected override void OnViewLoaded()
         {
             base.OnViewLoaded();
+            _logger.Info("OnViewLoaded");
         }
 
         protected override void OnDeactivate()
         {
-            _saveTimer?.Dispose();
-            dispatcherTimer.Stop();
+            _logger.Info("OnDeactivate");
+        }
+
+        protected override void OnClose()
+        {
+            base.OnClose();
+            _logger.Info("OnClose");
         }
     }
 

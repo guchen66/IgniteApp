@@ -207,25 +207,9 @@ namespace IgniteApp.Shell.Footer.ViewModels
             Logger.WriteLocal($"FooterViewModel测试打开后：{_actionTable.GetActionInfo().Count}");
         }
 
-        public void Test2()
+        public void Test()
         {
-            var foldPath = Path.Combine(IgniteInfoLocation.Recipe, "ProcessItem.xml");
-            var xmlData = _contentAccess.Default.Read(foldPath).Content;
-
-            if (xmlData == null)
-            {
-                return;
-            }
-
-            var readResult = _contentAccess.Default.Read(foldPath).AsXml().SelectNodes<ProcessItem>();
-            if (readResult.IsSuccess)
-            {
-                var ProcessItems = new ObservableCollection<ProcessItem>(readResult.Data);
-                if (ProcessItems.FirstOrDefault().IsFeeding)
-                {
-                }
-            }
-            var s = TestViewModel.View;
+            _windowManager.ShowWindow(TTForgeViewModel);
         }
 
 
@@ -247,15 +231,30 @@ namespace IgniteApp.Shell.Footer.ViewModels
 
         public void OpenTTView()
         {
-            //TTForgeViewModel = ServiceLocator.GetService<TTForgeViewModel>();
-            // TTForgeViewModel = _viewModelFactory.Invoke();
-            // TTForgeViewModel = new TTForgeViewModel();
-            Logger.WriteLocal(TTForgeViewModel.DisplayName);
-            Logger.WriteLocal(TTForgeViewModel.IsActive.ToString());
-            Logger.WriteLocal(TTForgeViewModel.ScreenState.ToString());
-            Logger.WriteLocal(TTForgeViewModel.GetHashCode().ToString());
-            _windowManager.ShowWindow(TTForgeViewModel);
+            var win = TTForgeViewModel.View as Window;
+
+            // 首次创建
+            if (win == null)
+            {
+                _windowManager.ShowWindow(TTForgeViewModel);
+                Logger.Info("FooterViewModel打开");
+                return;
+            }
+
+            // 已存在但未显示 → 恢复显示
+            if (!win.IsVisible)
+            {
+                win.Show();
+                win.Activate();
+                Logger.Info("FooterViewModel显示");
+                return;
+            }
+
+            // 可见 → 隐藏
+            win.Hide();
+            Logger.Info("FooterViewModel隐藏");
         }
+
 
         [Inject]
         public GlobalPhotoViewModel GlobalPhotoViewModel { get; set; }

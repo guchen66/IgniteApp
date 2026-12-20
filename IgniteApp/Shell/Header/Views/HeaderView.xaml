@@ -18,7 +18,7 @@
             Margin="10,0,0,0"
             VerticalAlignment="Center"
             Foreground="White"
-            Text="电子雷管" />
+            Text="{Binding Title}" />
         <StackPanel
             Margin="0,0,100,0"
             HorizontalAlignment="Right"

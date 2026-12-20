@@ -3,7 +3,7 @@ using IgniteAdmin.Managers.Login;
 using IgniteApp.Bases;
 using IgniteApp.Events;
 using IgniteApp.Interfaces;
-using IgniteApp.Shell.Maintion.Views;
+using IgniteApp.Shell.Peripheral.Views;
 using IgniteShared.Delegates;
 using IgniteShared.Dtos;
 using IgniteShared.Enums;
@@ -134,8 +134,8 @@ namespace IgniteApp.ViewModels
     {
         public void Response()
         {
-            MaintainView maintainView = new MaintainView();
-            maintainView.Show();
+            //MaintainView maintainView = new MaintainView();
+            //maintainView.Show();
         }
     }
 

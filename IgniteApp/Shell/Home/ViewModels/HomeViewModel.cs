@@ -1,5 +1,7 @@
 ﻿using IgniteApp.Bases;
 using IgniteApp.Common;
+using IgniteApp.Extensions;
+using IgniteApp.Infrastructure;
 using IgniteApp.Interfaces;
 using IgniteApp.Shell.Home.Models;
 using IgniteShared.Attributes;
@@ -22,8 +24,8 @@ using static System.Collections.Specialized.BitVector32;
 
 namespace IgniteApp.Shell.Home.ViewModels
 {
-    [ConfigSection("Tangdao")]
-    public class HomeViewModel : NavigatViewModel
+   // [ConfigSection("Tangdao")]
+    public class HomeViewModel :  Conductor<IScreen>.Collection.OneActive
     {
         #region--属性--
         private BindableCollection<HomeMenuItem> _homeMenuItems;
@@ -43,15 +45,22 @@ namespace IgniteApp.Shell.Home.ViewModels
         }
 
         private ITangdaoLogger _logger = TangdaoLogger.Get(typeof(HomeViewModel));
+        private IViewFactory _viewFactory;
+        private IContentAccess _contentAccess;
         #endregion
 
         #region--.ctor--
 
-        public HomeViewModel(IViewFactory viewFactory): base(viewFactory)
+        public HomeViewModel(IViewFactory viewFactory)
         {
-            var path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory + "unity.config");
-            var responseResult = _contentAccess.Default.Read(path).AsConfig().SelectSection("Tangdao")
-            .ToList(kv => new HomeMenuItem()
+            _viewFactory = viewFactory;
+            _contentAccess = ServiceLocator.GetService<IContentAccess>();
+
+            var responseResult = _contentAccess.Default
+                .Read(NavigationSettings.UnityConfigPath)
+                .AsConfig()
+                .SelectSection(NavigationSettings.PrimaryMenuSection)
+                .ToList(kv => new HomeMenuItem()
             {
                 Title = kv.Key,
                 ViewModelName = kv.Value,

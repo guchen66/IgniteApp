@@ -40,7 +40,6 @@
                             Width="200"
                             Margin="0,10,0,0"
                             VerticalAlignment="Center"
-
                             Text="{Binding RecipeName, UpdateSourceTrigger=PropertyChanged}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">

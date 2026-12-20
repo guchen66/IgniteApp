@@ -1,20 +1,23 @@
-﻿using IgniteApp.Bases;
+﻿using IgniteAdmin.Managers.Main;
+using IgniteApp.Bases;
 using IgniteApp.Common;
 using IgniteApp.Shell.Aside.ViewModels;
 using IgniteApp.Shell.Footer.Models;
 using IgniteApp.Shell.Footer.ViewModels;
 using IgniteApp.Shell.Header.ViewModels;
 using IgniteApp.Shell.Home.ViewModels;
+using IgniteApp.Tests;
 using IgniteDevices.PLC;
 using IgniteShared.Globals.Common;
 using IT.Tangdao.Framework.Abstractions.Messaging;
-using TangdaoEvents = IT.Tangdao.Framework.Events;
 using Stylet;
 using StyletIoC;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
+using TangdaoEvents = IT.Tangdao.Framework.Events;
 
 namespace IgniteApp.ViewModels
 {
@@ -36,7 +39,6 @@ namespace IgniteApp.ViewModels
 
         public IEventAggregator _eventAggregator;
 
-        // [Inject]
         public IWindowManager _windowManager;
 
         private ITangdaoNotifier _tangdaoNotifier;
@@ -65,6 +67,7 @@ namespace IgniteApp.ViewModels
             _tangdaoNotifier = tangdaoNotifier;
             _tangdaoPublisher.Subscribe(_tangdaoNotifier);
         }
+
 
         /// <summary>
         /// 带Key的弱引用事件

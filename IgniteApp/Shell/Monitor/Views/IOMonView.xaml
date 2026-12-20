@@ -4,9 +4,10 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="clr-namespace:IgniteApp.Shell.Monitor.Views"
+    xmlns:markup="clr-namespace:IT.Tangdao.Framework.Markup;assembly=IT.Tangdao.Framework"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:s="https://github.com/canton7/Stylet"
-     xmlns:markup="clr-namespace:IT.Tangdao.Framework.Markup;assembly=IT.Tangdao.Framework"
+    xmlns:test="clr-namespace:IgniteApp.Infrastructure"
     d:DesignHeight="450"
     d:DesignWidth="800"
     mc:Ignorable="d">
@@ -14,7 +15,8 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="auto" />
             <RowDefinition />
-            <RowDefinition Height="50" />
+            <RowDefinition />
+            <RowDefinition Height="auto" />
         </Grid.RowDefinitions>
         <Grid>
             <Grid.ColumnDefinitions>
@@ -23,8 +25,12 @@
                 <ColumnDefinition />
                 <ColumnDefinition />
             </Grid.ColumnDefinitions>
-            <TextBlock Text="筛选" Margin="10 10" />
-            <ComboBox x:Name="com" Grid.Column="1" ItemsSource="{markup:OptionItemsSource}" SelectedIndex="0" />
+            <TextBlock Margin="10,10" Text="筛选" />
+            <ComboBox
+                x:Name="com"
+                Grid.Column="1"
+                ItemsSource="{markup:OptionItemsSource}"
+                SelectedIndex="0" />
             <TextBlock Text="" />
         </Grid>
         <DataGrid
@@ -101,7 +107,108 @@
         </DataGrid>
 
         <StackPanel Grid.Row="2">
-            <Button Width="100" Height="30" Command="{s:Action Search}" CommandParameter="{Binding Path=SelectedItem,ElementName=com}" />
+            <Button
+                Width="100"
+                Height="30"
+                Margin="5"
+                Command="{s:Action Search}"
+                CommandParameter="{Binding Path=SelectedItem, ElementName=com}" />
+            <Button
+                Width="100"
+                Height="30"
+                Command="{s:Action Search}"
+                CommandParameter="{Binding Path=SelectedItem, ElementName=com}" />
         </StackPanel>
+
+        <!--  受控按钮区：Managed=True 接入控制，Skip=True 豁免批量控制（执行期间仍需可用）  -->
+        <WrapPanel Grid.Row="3" Orientation="Horizontal">
+            <Button
+                x:Name="btnStartCamera"
+                Width="100"
+                Height="30"
+                Margin="5"
+                Command="{s:Action TestSwitch}"
+                Content="开始拍照"
+                test:ControlManager.Managed="True" />
+            <Button
+                x:Name="btnStop"
+                Width="100"
+                Height="30"
+                Margin="5"
+                Tag="1"
+                Content="停止"
+                test:ControlManager.Managed="True"
+                test:ControlManager.Skip="True" />
+            <Button
+                x:Name="btnSnapshot"
+                Width="100"
+                Height="30"
+                Margin="5"
+                Content="单帧采集"
+                test:ControlManager.Managed="True" />
+            <Button
+                x:Name="btnContinuous"
+                Width="100"
+                Height="30"
+                Margin="5"
+                Content="连续采集"
+                test:ControlManager.Managed="True" />
+            <Button
+                x:Name="btnSaveImage"
+                Width="100"
+                Height="30"
+                Margin="5"
+                Content="保存图像"
+                test:ControlManager.Managed="True" />
+            <Button
+                x:Name="btnLoadImage"
+                Width="100"
+                Height="30"
+                Margin="5"
+                Content="载入图像"
+                test:ControlManager.Managed="True" />
+            <Button
+                x:Name="btnCalibrate"
+                Width="100"
+                Height="30"
+                Margin="5"
+                Content="相机标定"
+                test:ControlManager.Managed="True" />
+            <Button
+                x:Name="btnExport"
+                Width="100"
+                Height="30"
+                Margin="5"
+                Content="导出数据"
+                test:ControlManager.Managed="True" />
+            <Button
+                x:Name="btnImport"
+                Width="100"
+                Height="30"
+                Margin="5"
+                Content="导入数据"
+                test:ControlManager.Managed="True" />
+            <Button
+                x:Name="btnSettings"
+                Width="100"
+                Height="30"
+                Margin="5"
+                Content="参数设置"
+                test:ControlManager.Managed="True" />
+            <Button
+                x:Name="btnReset"
+                Width="100"
+                Height="30"
+                Margin="5"
+                Content="复位"
+                test:ControlManager.Managed="True" />
+            <Button
+                x:Name="btnTest"
+                Width="100"
+                Height="30"
+                Margin="5"
+                Content="测试"
+                test:ControlManager.Managed="True" />
+        </WrapPanel>
     </Grid>
 </UserControl>

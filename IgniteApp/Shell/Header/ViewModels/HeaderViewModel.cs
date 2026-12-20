@@ -1,6 +1,7 @@
 ﻿using IgniteApp.Bases;
 using IT.Tangdao.Framework.Commands;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 
@@ -10,7 +11,7 @@ namespace IgniteApp.Shell.Header.ViewModels
     {
         #region--属性--
         private Window CurrentWindow => GetCurrentWindow();
-
+        public string Title { get; set; }
         #endregion
 
         #region--ctor
@@ -21,6 +22,7 @@ namespace IgniteApp.Shell.Header.ViewModels
             MinCommand = MinidaoCommand.Create(ExecuteMin);
             MaxCommand = MinidaoCommand.Create(ExecuteMax);
             CloseCommand = MinidaoCommand.Create(ExecuteClose);
+            Task.Run(() => { Title = "主页"; });
         }
 
         #endregion
@@ -65,6 +67,15 @@ namespace IgniteApp.Shell.Header.ViewModels
             }
         }
 
+        protected override void OnViewLoaded()
+        {
+            base.OnViewLoaded();
+        }
+
+        protected override void OnDeactivate()
+        {
+            base.OnDeactivate();
+        }
         #endregion
     }
 }

@@ -215,8 +215,11 @@
     <Compile Include="Bootstrapper.cs" />
     <Compile Include="Common\AlarmPopupManager.cs" />
     <Compile Include="Common\AsyncTaskManager.cs" />
+    <Compile Include="Common\ControlSwitchMessage.cs" />
+    <Compile Include="Common\ControlTargets.cs" />
     <Compile Include="Common\DialogParameters.cs" />
     <Compile Include="Common\DialogResult.cs" />
+    <Compile Include="Common\Enums\ControlState.cs" />
     <Compile Include="Common\Enums\RunStatus.cs" />
     <Compile Include="Common\IgniteEventHandler.cs" />
     <Compile Include="Common\SplitScreenManager.cs" />
@@ -286,7 +289,15 @@
     <Compile Include="Extensions\BoolExtensions.cs" />
     <Compile Include="Extensions\IDialogProvider.cs" />
     <Compile Include="Extensions\StyleIocExtensions.cs" />
+    <Compile Include="Extensions\ViewFactoryExtension.cs" />
     <Compile Include="Extensions\WindowManagerExtensions.cs" />
+    <Compile Include="Infrastructure\ControlManager.cs" />
+    <Compile Include="Infrastructure\ControlManagerService.cs" />
+    <Compile Include="Infrastructure\ControlScopeLocator.cs" />
+    <Compile Include="Infrastructure\ControlSubscriber.cs" />
+    <Compile Include="Infrastructure\IControlManager.cs" />
+    <Compile Include="Infrastructure\NavigationKernal.cs" />
+    <Compile Include="Infrastructure\NavigationSettings.cs" />
     <Compile Include="Infrastructure\ServiceLocator.cs" />
     <Compile Include="Interfaces\IAppConfigProvider.cs" />
     <Compile Include="Interfaces\INavigationService.cs" />
@@ -342,46 +353,50 @@
     <Compile Include="Shell\Home\Views\_404View.xaml.cs">
       <DependentUpon>_404View.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Shell\Maintion\Args\ElectricityArgs.cs" />
-    <Compile Include="Shell\Maintion\Args\UsualArgs.cs" />
-    <Compile Include="Shell\Maintion\Models\ElectAdapter.cs" />
-    <Compile Include="Shell\Maintion\Models\ElectricityModel.cs" />
-    <Compile Include="Shell\Maintion\Models\ElectStatus.cs" />
-    <Compile Include="Shell\Maintion\Models\IElectService.cs" />
-    <Compile Include="Shell\Maintion\ViewModels\DifferentialGaugeViewModel.cs" />
-    <Compile Include="Shell\Maintion\ViewModels\DigitalSmartGaugeViewModel.cs" />
-    <Compile Include="Shell\Maintion\ViewModels\ElectViewModel.cs" />
-    <Compile Include="Shell\Maintion\ViewModels\LightViewModel.cs" />
-    <Compile Include="Shell\Maintion\ViewModels\MaintainViewModel.cs" />
-    <Compile Include="Shell\Maintion\ViewModels\PressureViewModel.cs" />
-    <Compile Include="Shell\Maintion\ViewModels\ResistiveViewModel.cs" />
-    <Compile Include="Shell\Maintion\ViewModels\TempAndHumViewModel.cs" />
-    <Compile Include="Shell\Maintion\ViewModels\VacuumGaugeViewModel.cs" />
-    <Compile Include="Shell\Maintion\Views\DifferentialGaugeView.xaml.cs">
+    <Compile Include="Shell\Peripheral\Args\ElectricityArgs.cs" />
+    <Compile Include="Shell\Peripheral\Args\UsualArgs.cs" />
+    <Compile Include="Shell\Peripheral\Models\ElectAdapter.cs" />
+    <Compile Include="Shell\Peripheral\Models\ElectricityModel.cs" />
+    <Compile Include="Shell\Peripheral\Models\ElectStatus.cs" />
+    <Compile Include="Shell\Peripheral\Models\IElectService.cs" />
+    <Compile Include="Shell\Peripheral\ViewModels\CoolingWaterViewModel.cs" />
+    <Compile Include="Shell\Peripheral\ViewModels\DifferentialGaugeViewModel.cs" />
+    <Compile Include="Shell\Peripheral\ViewModels\DigitalSmartGaugeViewModel.cs" />
+    <Compile Include="Shell\Peripheral\ViewModels\ElectViewModel.cs" />
+    <Compile Include="Shell\Peripheral\ViewModels\LightViewModel.cs" />
+    <Compile Include="Shell\Peripheral\ViewModels\PeripheralViewModel.cs" />
+    <Compile Include="Shell\Peripheral\ViewModels\PressureViewModel.cs" />
+    <Compile Include="Shell\Peripheral\ViewModels\ResistiveViewModel.cs" />
+    <Compile Include="Shell\Peripheral\ViewModels\TempAndHumViewModel.cs" />
+    <Compile Include="Shell\Peripheral\ViewModels\VacuumGaugeViewModel.cs" />
+    <Compile Include="Shell\Peripheral\Views\CoolingWaterView.xaml.cs">
+      <DependentUpon>CoolingWaterView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Shell\Peripheral\Views\DifferentialGaugeView.xaml.cs">
       <DependentUpon>DifferentialGaugeView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Shell\Maintion\Views\DigitalSmartGaugeView.xaml.cs">
+    <Compile Include="Shell\Peripheral\Views\DigitalSmartGaugeView.xaml.cs">
       <DependentUpon>DigitalSmartGaugeView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Shell\Maintion\Views\ElectView.xaml.cs">
+    <Compile Include="Shell\Peripheral\Views\ElectView.xaml.cs">
       <DependentUpon>ElectView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Shell\Maintion\Views\LightView.xaml.cs">
+    <Compile Include="Shell\Peripheral\Views\LightView.xaml.cs">
       <DependentUpon>LightView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Shell\Maintion\Views\MaintainView.xaml.cs">
-      <DependentUpon>MaintainView.xaml</DependentUpon>
+    <Compile Include="Shell\Peripheral\Views\PeripheralView.xaml.cs">
+      <DependentUpon>PeripheralView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Shell\Maintion\Views\PressureView.xaml.cs">
+    <Compile Include="Shell\Peripheral\Views\PressureView.xaml.cs">
       <DependentUpon>PressureView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Shell\Maintion\Views\ResistiveView.xaml.cs">
+    <Compile Include="Shell\Peripheral\Views\ResistiveView.xaml.cs">
       <DependentUpon>ResistiveView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Shell\Maintion\Views\TempAndHumView.xaml.cs">
+    <Compile Include="Shell\Peripheral\Views\TempAndHumView.xaml.cs">
       <DependentUpon>TempAndHumView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Shell\Maintion\Views\VacuumGaugeView.xaml.cs">
+    <Compile Include="Shell\Peripheral\Views\VacuumGaugeView.xaml.cs">
       <DependentUpon>VacuumGaugeView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Shell\Monitor\Models\AxisMonItem.cs" />
@@ -503,7 +518,6 @@
     <Compile Include="Shell\Set\Views\SystemSetView.xaml.cs">
       <DependentUpon>SystemSetView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Tests\ISingleRouter.cs" />
     <Compile Include="Tests\IRouteFactory.cs" />
     <Compile Include="ViewModels\BootStrapViewModel.cs" />
     <Compile Include="ViewModels\LoginViewModel.cs" />
@@ -694,39 +708,43 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Shell\Maintion\Views\DifferentialGaugeView.xaml">
+    <Page Include="Shell\Peripheral\Views\CoolingWaterView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Shell\Maintion\Views\DigitalSmartGaugeView.xaml">
+    <Page Include="Shell\Peripheral\Views\DifferentialGaugeView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Shell\Maintion\Views\ElectView.xaml">
+    <Page Include="Shell\Peripheral\Views\DigitalSmartGaugeView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Shell\Maintion\Views\LightView.xaml">
+    <Page Include="Shell\Peripheral\Views\ElectView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Shell\Maintion\Views\MaintainView.xaml">
+    <Page Include="Shell\Peripheral\Views\LightView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Shell\Maintion\Views\PressureView.xaml">
+    <Page Include="Shell\Peripheral\Views\PeripheralView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Shell\Maintion\Views\ResistiveView.xaml">
+    <Page Include="Shell\Peripheral\Views\PressureView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Shell\Maintion\Views\TempAndHumView.xaml">
+    <Page Include="Shell\Peripheral\Views\ResistiveView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Shell\Maintion\Views\VacuumGaugeView.xaml">
+    <Page Include="Shell\Peripheral\Views\TempAndHumView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Shell\Peripheral\Views\VacuumGaugeView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

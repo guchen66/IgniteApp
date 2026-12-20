@@ -10,7 +10,7 @@ using System.Collections.ObjectModel;
 
 namespace IgniteApp.Shell.Set.ViewModels
 {
-    [ConfigSection("Setting")]
+    [ConfigSection("SettingMenu")]
     public class SetViewModel : NavigatViewModel
     {
         private ObservableCollection<TangdaoMenuItem> _setMenuList;

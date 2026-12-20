@@ -144,6 +144,7 @@
     <Compile Include="Globals\System\SysProcessInfo.cs" />
     <Compile Include="Globals\System\SysTempAndHum.cs" />
     <Compile Include="Globals\System\SysTest.cs" />
+    <Compile Include="Globals\System\WindowKernal.cs" />
     <Compile Include="Models\PlcConfig.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>

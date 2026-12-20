@@ -12,7 +12,7 @@ using System.Collections.ObjectModel;
 
 namespace IgniteApp.Shell.Recipe.ViewModels
 {
-    public class RecipeViewModel : NavigatViewModel
+    public class RecipeViewModel : ViewModelBase
     {
         #region--字段--
 
@@ -79,7 +79,7 @@ namespace IgniteApp.Shell.Recipe.ViewModels
 
         #region--.ctor--
 
-        public RecipeViewModel(IRecipeRepository db, IViewFactory viewFactory, IWindowManager windowManager): base(viewFactory)
+        public RecipeViewModel(IRecipeRepository db, IViewFactory viewFactory, IWindowManager windowManager)
         {
             this.db = db;
             _windowManager = windowManager;

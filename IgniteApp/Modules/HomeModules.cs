@@ -4,8 +4,8 @@ using IgniteApp.Interfaces;
 using IgniteApp.Shell.Aside.ViewModels;
 using IgniteApp.Shell.Footer.ViewModels;
 using IgniteApp.Shell.Home.ViewModels;
-using IgniteApp.Shell.Maintion.Models;
-using IgniteApp.Shell.Maintion.ViewModels;
+using IgniteApp.Shell.Peripheral.Models;
+using IgniteApp.Shell.Peripheral.ViewModels;
 using IgniteApp.Shell.Monitor.ViewModels;
 using IgniteApp.Shell.ProcessParame.Services;
 using IgniteApp.Shell.ProcessParame.ViewModels;
@@ -44,6 +44,7 @@ namespace IgniteApp.Modules
             Bind<DefaultViewModel>().ToSelf().InSingletonScope();
             Bind<TempAndHumViewModel>().ToSelf().InSingletonScope();
             Bind<SetViewModel>().ToSelf().InSingletonScope();
+            Bind<CoolingWaterViewModel>().ToSelf().InSingletonScope();
             //HardawreSetViewModel
             #endregion
 
@@ -53,7 +54,7 @@ namespace IgniteApp.Modules
             Bind<MainViewModel>().ToSelf().InSingletonScope();
             // 导航容器类（继承 NavigatViewModel，各持有独立的 HandlerName + _screenCache）
             Bind<HomeViewModel>().ToSelf().InSingletonScope();
-            Bind<MaintainViewModel>().ToSelf().InSingletonScope();
+            Bind<PeripheralViewModel>().ToSelf().InSingletonScope();
             Bind<MonitorViewModel>().ToSelf().InSingletonScope();
             Bind<RecipeViewModel>().ToSelf().InSingletonScope();
             Bind<ParameBaseViewModel>().ToSelf().InSingletonScope();
@@ -76,7 +77,7 @@ namespace IgniteApp.Modules
             Bind<TempAndHumClient>().ToSelf().InSingletonScope();
             Bind<ITaskController>().To<TaskController>().InSingletonScope();
             Bind<ITaskService>().To<TaskService>().InSingletonScope();
-            Bind<TTForgeViewModel>().ToSelf().InSingletonScope();
+           
 
             //WorkstationBase
             // ① 碰类型

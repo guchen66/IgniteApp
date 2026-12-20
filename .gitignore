@@ -94,3 +94,6 @@ local.settings.json
 
 # >>> 运行输出目录（不纳入版本管理）<<<
 **/MainBin/
+
+# WPF 编译中间产物
+**/*.g.resources
