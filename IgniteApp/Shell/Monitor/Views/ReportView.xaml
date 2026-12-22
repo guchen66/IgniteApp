@@ -2,15 +2,21 @@
     x:Class="IgniteApp.Shell.Monitor.Views.ReportView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:be="clr-namespace:IgniteApp.Behaviors"
+    xmlns:converter="clr-namespace:IT.Tangdao.Framework.Converters.Wpf;assembly=IT.Tangdao.Framework"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
     xmlns:local="clr-namespace:IgniteApp.Shell.Monitor.Views"
     xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
     xmlns:s="https://github.com/canton7/Stylet"
     d:DesignHeight="450"
     d:DesignWidth="800"
     mc:Ignorable="d">
+    <UserControl.Resources>
+        <converter:BoolToColorConverter x:Key="BoolToColorConverter" />
+    </UserControl.Resources>
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition />
@@ -18,44 +24,131 @@
         </Grid.ColumnDefinitions>
 
         <StackPanel Width="200" Margin="10">
-            <!-- 搜索框 -->
-            <TextBox x:Name="SearchTextBox"
-                 Text="{Binding SearchContent, UpdateSourceTrigger=PropertyChanged}"
-                 GotFocus="{s:Action TextBoxGotFocus}"
-                 LostFocus="{s:Action TextBoxLostFocus}" />
+            <!--  搜索框  -->
+            <TextBox
+                x:Name="SearchTextBox"
+                GotFocus="{s:Action TextBoxGotFocus}"
+                LostFocus="{s:Action TextBoxLostFocus}"
+                Text="{Binding SearchContent, UpdateSourceTrigger=PropertyChanged}" />
 
-            <!-- 搜索历史弹出框 -->
-            <Popup IsOpen="{Binding ShowHistoryPopup}"
-               PlacementTarget="{Binding ElementName=SearchTextBox}"
-               Placement="Bottom"
-               StaysOpen="False">
-                <Border Background="#FFF0F0F0"
-                    BorderBrush="Gray"
-                    BorderThickness="1"
+            <!--  搜索历史弹出框  -->
+            <Popup
+                IsOpen="{Binding ShowHistoryPopup}"
+                Placement="Bottom"
+                PlacementTarget="{Binding ElementName=SearchTextBox}"
+                StaysOpen="False">
+                <Border
+                    Width="{Binding Path=ActualWidth, ElementName=SearchTextBox}"
                     MaxHeight="200"
-                    Width="{Binding Path=ActualWidth, ElementName=SearchTextBox}">
-                    <ListBox ItemsSource="{Binding SearchHistory}"
-                     SelectedItem="{Binding SearchContent}">
+                    Background="#FFF0F0F0"
+                    BorderBrush="Gray"
+                    BorderThickness="1">
+                    <ListBox ItemsSource="{Binding SearchHistory}" SelectedItem="{Binding SearchContent}">
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="MouseLeftButtonUp">
 
-                                <i:InvokeCommandAction Command="{Binding SelectHistoryItemCommand}"
-                                       CommandParameter="{Binding SelectedItem}" />
+                                <i:InvokeCommandAction Command="{Binding SelectHistoryItemCommand}" CommandParameter="{Binding SelectedItem}" />
                             </i:EventTrigger>
                         </i:Interaction.Triggers>
                     </ListBox>
                 </Border>
             </Popup>
 
-            <!-- 搜索按钮 -->
-            <Button Content="搜索"
+            <!--  搜索按钮  -->
+            <Button
+                Margin="0,5,0,0"
                 Command="{s:Action ExecuteSearch}"
-                Margin="0,5,0,0" />
+                Content="搜索" />
         </StackPanel>
         <Button
             Grid.Column="1"
             Width="200"
             Height="30"
             Command="{s:Action GetStaticticInfo}" />
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto" />
+                <RowDefinition Height="auto" />
+                <RowDefinition Height="40" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Orientation="Horizontal">
+                <TextBlock
+                    Margin="5"
+                    VerticalAlignment="Center"
+                    Text="温度:" />
+                <TextBox
+                    Width="180"
+                    Margin="5"
+                    Text="{Binding Temp}" />
+                <TextBlock
+                    Margin="5"
+                    VerticalAlignment="Center"
+                    Text="已连接:" />
+                <!--  多个RadioButton最好不用绑定，WPF内部会自动识别，容易栈溢出，在不同面板容器内部的RadioButton不受影响  -->
+                <RadioButton Margin="5" IsChecked="{Binding IsConnTemp, UpdateSourceTrigger=PropertyChanged}" />
+                <Button
+                    Width="100"
+                    Margin="5"
+                    Command="{s:Action ExecuteConn}"
+                    Content="连接" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="1" Orientation="Horizontal">
+                <TextBlock
+                    Margin="5"
+                    VerticalAlignment="Center"
+                    Text="湿度:" />
+                <TextBox
+                    Width="180"
+                    Margin="5"
+                    Text="{Binding Content}" />
+                <TextBlock
+                    Margin="5"
+                    VerticalAlignment="Center"
+                    Text="已连接:" />
+                <RadioButton Margin="5" IsChecked="{Binding IsConnHum}" />
+                <Button
+                    Width="100"
+                    Margin="5"
+                    Command="{s:Action ExecuteConn}"
+                    Content="连接" />
+                <Button
+                    Width="100"
+                    Margin="5"
+                    Command="{s:Action Read}"
+                    Content="读取" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal">
+                <hc:ProgressButton
+                    x:Name="pro"
+                    Width="180"
+                    Margin="5"
+                    be:ProgressButtonExtension.Value="{Binding ElementName=pro, Path=Progress}"
+                    Command="{s:Action ExecuteGetProcess}"
+                    Content="0%"
+                    Progress="{Binding Progress}"
+                    Style="{StaticResource ProgressButtonPrimary}" />
+
+                <TextBlock
+                    Width="100"
+                    Height="30"
+                    Text="{Binding Mark}" />
+                <Button
+                    Width="200"
+                    Background="{Binding Content, Converter={StaticResource BoolToColorConverter}}"
+                    Command="{s:Action Execute}"
+                    Content="{Binding Mark}" />
+
+                <TextBox
+                    Width="100"
+                    Height="30"
+                    Margin="5"
+                    Text="{Binding Tag}" />
+            </StackPanel>
+
+        </Grid>
     </Grid>
 </UserControl>

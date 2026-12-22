@@ -4,9 +4,146 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:IgniteApp.Shell.Peripheral.Views"
+             xmlns:s="https://github.com/canton7/Stylet"
              mc:Ignorable="d" 
+             xmlns:conver="clr-namespace:IT.Tangdao.Framework.Converters.Wpf;assembly=IT.Tangdao.Framework"
              d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <conver:BoolToColorConverter x:Key="BoolToColorConverter"/>
+        <conver:ColorToBrushConverter x:Key="ColorToBrushConverter"/>
+        <!-- ===== 单元格：内容居中（数值列用） ===== -->
+        <Style x:Key="CenterDataGridCellStyle"
+           TargetType="{x:Type DataGridCell}"
+           BasedOn="{StaticResource {x:Type DataGridCell}}">
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment"   Value="Center" />
+        </Style>
+
+        <!-- ===== 单元格：内容左对齐（名称列用，恢复内边距） ===== -->
+        <Style x:Key="LeftDataGridCellStyle"
+           TargetType="{x:Type DataGridCell}"
+           BasedOn="{StaticResource {x:Type DataGridCell}}">
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="VerticalContentAlignment"   Value="Center" />
+        </Style>
+
+        <!-- ===== 表头：内容居中（关键，之前漏掉的） ===== -->
+        <Style x:Key="CenterColumnHeaderStyle"
+           TargetType="{x:Type DataGridColumnHeader}"
+           BasedOn="{StaticResource DataGridColumnHeaderStyle}">
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment"   Value="Center" />
+            <Setter Property="Padding" Value="0" />
+        </Style>
+
+        <!-- ===== 表头：内容左对齐（名称列用） ===== -->
+        <Style x:Key="LeftColumnHeaderStyle"
+           TargetType="{x:Type DataGridColumnHeader}"
+           BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="VerticalContentAlignment"   Value="Center" />
+            <Setter Property="Padding" Value="8,0,0,0" />
+        </Style>
+
+        <!-- ===== 单元格数值文本（模板列内用） ===== -->
+        <Style x:Key="CellValueTextStyle" TargetType="{x:Type TextBlock}">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="TextAlignment" Value="Center" />
+        </Style>
+        <DataTemplate x:Key="AlarmTemplate">
+            <Grid Margin="4,3">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="90"/>
+                    <ColumnDefinition Width="1.6*"/>
+                    <ColumnDefinition Width="1.4*"/>
+                    <ColumnDefinition Width="150"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="{Binding WaterName}" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="1" Text="{Binding AlarmMessage}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="2" Text="{Binding Solution}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="3" VerticalAlignment="Center"
+                   Text="{Binding TriggerTime, StringFormat='{}{0:yyyy/MM/dd HH:mm:ss}'}"/>
+            </Grid>
+        </DataTemplate>
+
+    </UserControl.Resources>
     <Grid>
-            
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+        <DataGrid MinColumnWidth="150" RowHeight="50"
+          ItemsSource="{Binding WaterCoolers}"
+          AutoGenerateColumns="False"
+          x:Name="WaterGrid"
+          ColumnHeaderStyle="{StaticResource CenterColumnHeaderStyle}"
+          CellStyle="{StaticResource CenterDataGridCellStyle}">
+
+            <DataGrid.Columns>
+                <DataGridTemplateColumn  Header="名称" Width="80">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock VerticalAlignment="Center" Style="{StaticResource CellValueTextStyle}" Text="{Binding Name}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn  Header="连接状态" Width="80">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Ellipse Width="16" Height="16" Fill="{Binding ConnectStatus,Converter={StaticResource BoolToColorConverter}}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="实时温度(℃)"  MinWidth="150">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock VerticalAlignment="Center" Style="{StaticResource CellValueTextStyle}" Text="{Binding Temprature, StringFormat=F1}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="压力(kpa)" MinWidth="150">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock VerticalAlignment="Center" Style="{StaticResource CellValueTextStyle}" Text="{Binding Pressure, StringFormat=F1}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn Header="流速(L/s)" MinWidth="150">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock VerticalAlignment="Center" Style="{StaticResource CellValueTextStyle}" Text="{Binding Velocity, StringFormat=F1}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+               
+                <DataGridTemplateColumn  Width="*" Header="开始监视">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Height="40" Width="100" Content="启动" Command="{s:Action StartMonitor}"  CommandParameter="{Binding Name}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn  Width="*" Header="停止监视">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Height="40" Width="100" Content="停止"   Command="{s:Action StopMonitor}" CommandParameter="{Binding Name}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <ListBox Grid.Row="1" ItemsSource="{Binding Alarms}" ItemTemplate="{StaticResource AlarmTemplate}"/>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal">
+            <Button Content="清除报警" Command="{s:Action ClearAlarm}" Margin="5" />
+        </StackPanel>
+       
+
     </Grid>
 </UserControl>

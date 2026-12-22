@@ -42,13 +42,15 @@ namespace IgniteApp.Interfaces
 
         PeripheralViewModel PeripheralViewModel();
 
-        ResistiveViewModel ResistiveViewModel();
+        PowerSupplyViewModel PowerSupplyViewModel();
 
-        PressureViewModel PressureViewModel();
+        //ResistiveViewModel ResistiveViewModel();
+
+        //PressureViewModel PressureViewModel();
 
         LightViewModel LightViewModel();
 
-        ElectViewModel ElectViewModel();
+       // ElectViewModel ElectViewModel();
 
         TempAndHumViewModel TempAndHumViewModel();
 

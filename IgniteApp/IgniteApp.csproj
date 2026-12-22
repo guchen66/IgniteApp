@@ -215,6 +215,7 @@
     <Compile Include="Bootstrapper.cs" />
     <Compile Include="Common\AlarmPopupManager.cs" />
     <Compile Include="Common\AsyncTaskManager.cs" />
+    <Compile Include="Common\ButtonKernal.cs" />
     <Compile Include="Common\ControlSwitchMessage.cs" />
     <Compile Include="Common\ControlTargets.cs" />
     <Compile Include="Common\DialogParameters.cs" />
@@ -355,20 +356,24 @@
     </Compile>
     <Compile Include="Shell\Peripheral\Args\ElectricityArgs.cs" />
     <Compile Include="Shell\Peripheral\Args\UsualArgs.cs" />
+    <Compile Include="Shell\Peripheral\Models\CoolWaterAlarm.cs" />
     <Compile Include="Shell\Peripheral\Models\ElectAdapter.cs" />
     <Compile Include="Shell\Peripheral\Models\ElectricityModel.cs" />
     <Compile Include="Shell\Peripheral\Models\ElectStatus.cs" />
     <Compile Include="Shell\Peripheral\Models\IElectService.cs" />
+    <Compile Include="Shell\Peripheral\Models\WaterCooler.cs" />
     <Compile Include="Shell\Peripheral\ViewModels\CoolingWaterViewModel.cs" />
     <Compile Include="Shell\Peripheral\ViewModels\DifferentialGaugeViewModel.cs" />
     <Compile Include="Shell\Peripheral\ViewModels\DigitalSmartGaugeViewModel.cs" />
     <Compile Include="Shell\Peripheral\ViewModels\ElectViewModel.cs" />
     <Compile Include="Shell\Peripheral\ViewModels\LightViewModel.cs" />
     <Compile Include="Shell\Peripheral\ViewModels\PeripheralViewModel.cs" />
+    <Compile Include="Shell\Peripheral\ViewModels\PowerSupplyViewModel.cs" />
     <Compile Include="Shell\Peripheral\ViewModels\PressureViewModel.cs" />
     <Compile Include="Shell\Peripheral\ViewModels\ResistiveViewModel.cs" />
     <Compile Include="Shell\Peripheral\ViewModels\TempAndHumViewModel.cs" />
     <Compile Include="Shell\Peripheral\ViewModels\VacuumGaugeViewModel.cs" />
+    <Compile Include="Shell\Peripheral\ViewModels\VoltageViewModel.cs" />
     <Compile Include="Shell\Peripheral\Views\CoolingWaterView.xaml.cs">
       <DependentUpon>CoolingWaterView.xaml</DependentUpon>
     </Compile>
@@ -386,6 +391,9 @@
     </Compile>
     <Compile Include="Shell\Peripheral\Views\PeripheralView.xaml.cs">
       <DependentUpon>PeripheralView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Shell\Peripheral\Views\PowerSupplyView.xaml.cs">
+      <DependentUpon>PowerSupplyView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Shell\Peripheral\Views\PressureView.xaml.cs">
       <DependentUpon>PressureView.xaml</DependentUpon>
@@ -421,6 +429,9 @@
     </Compile>
     <Compile Include="Shell\Monitor\Views\ReportView.xaml.cs">
       <DependentUpon>ReportView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Shell\Peripheral\Views\VoltageView.xaml.cs">
+      <DependentUpon>VoltageView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Shell\ProcessParame\Models\CalibrationMenuItem.cs" />
     <Compile Include="Shell\ProcessParame\Models\HistoryDataManager.cs" />
@@ -732,6 +743,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Shell\Peripheral\Views\PowerSupplyView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Shell\Peripheral\Views\PressureView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -765,6 +780,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Shell\Monitor\Views\ReportView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Shell\Peripheral\Views\VoltageView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

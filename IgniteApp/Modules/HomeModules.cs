@@ -26,6 +26,7 @@ using System.Data;
 using System.Linq;
 using System.Reflection;
 using IContainer = StyletIoC.IContainer;
+using IgniteDevices.CoolingWaters;
 
 namespace IgniteApp.Modules
 {
@@ -64,6 +65,10 @@ namespace IgniteApp.Modules
             Bind<IViewFactory>().ToAbstractFactory();
             #endregion
 
+            #region--模拟硬件--
+            Bind<IWaterCoolerService>().To<WaterCoolerService>().WithKey("Water1").InSingletonScope();
+            Bind<IWaterCoolerService>().To<WaterCoolerService>().WithKey("Water2").InSingletonScope();
+            #endregion
             Bind<INavigationService>().To<NavigationService<IContainer>>().InSingletonScope();
             Bind<IEventAggregator>().To<EventAggregator>().InSingletonScope();
             Bind<IAutoRun>().To<AutoRun>().InSingletonScope();

@@ -109,6 +109,8 @@
     <Reference Include="PresentationFramework" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Args\WaterCoolerAlarmChangedEventArgs.cs" />
+    <Compile Include="Args\WaterCoolerDataChangedEventArgs.cs" />
     <Compile Include="Attributes\ConfigSectionAttribute.cs" />
     <Compile Include="Attributes\SugarTableAttribute.cs" />
     <Compile Include="Delegates\RoleSelector.cs" />
@@ -133,6 +135,7 @@
     <Compile Include="Enums\ProcessStatus.cs" />
     <Compile Include="Enums\RoleType.cs" />
     <Compile Include="Enums\SelectModes.cs" />
+    <Compile Include="Enums\WaterAlarmType.cs" />
     <Compile Include="Events\ProductUpdateEvent.cs" />
     <Compile Include="Globals\Common\TextStatus.cs" />
     <Compile Include="Globals\Common\Works\ProductionLine.cs" />
@@ -188,6 +191,7 @@
     <Analyzer Include="..\packages\Roslynator.Analyzers.4.15.0\analyzers\dotnet\roslyn4.7\cs\Roslynator_Analyzers_Roslynator.Workspaces.Common.dll" />
     <Analyzer Include="..\packages\Roslynator.Analyzers.4.15.0\analyzers\dotnet\roslyn4.7\cs\Roslynator_Analyzers_Roslynator.Workspaces.Core.dll" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>

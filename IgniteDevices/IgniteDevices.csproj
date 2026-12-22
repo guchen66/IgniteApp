@@ -72,6 +72,8 @@
     <Compile Include="Connections\Interfaces\IConnectionState.cs" />
     <Compile Include="Connections\SerialState.cs" />
     <Compile Include="Connections\TcpState.cs" />
+    <Compile Include="CoolingWaters\IWaterCoolerService.cs" />
+    <Compile Include="CoolingWaters\WaterCoolerService.cs" />
     <Compile Include="Core\Models\ConnectionData.cs" />
     <Compile Include="Core\Models\PlcData.cs" />
     <Compile Include="Core\Models\Results\PlcResult.cs" />

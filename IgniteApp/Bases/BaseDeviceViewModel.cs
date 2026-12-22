@@ -32,13 +32,13 @@ namespace IgniteApp.Bases
             set => SetAndNotify(ref _statusText, value);
         }
 
-        public string Title { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-        public bool IsReceive { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-        public EventHandler<MessageEventArgs> MessageIntercepted { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public string Title { get ; set ; }
+        public bool IsReceive { get; set; } = true;
+        public EventHandler<MessageEventArgs> MessageIntercepted { get ; set ; }
 
         public void UpdateMessage(MessageContext context)
         {
-            throw new NotImplementedException();
+            BoolValue=context.CurrentState;
         }
 
         protected override void OnDeactivate()
