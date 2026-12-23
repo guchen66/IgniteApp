@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace IgniteApp.Shell.Peripheral.ViewModels
 {
-    public class LightViewModel : BaseDeviceViewModel
+    public class LightViewModel : MsgObserverViewModel
     {
         private double _progress;
 

@@ -197,7 +197,7 @@
     </Compile>
     <Compile Include="Assets\Themes\ComboboxOptions.cs" />
     <Compile Include="Assets\Themes\LanguageProvider.cs" />
-    <Compile Include="Bases\BaseDeviceViewModel.cs" />
+    <Compile Include="Bases\MsgObserverViewModel.cs" />
     <Compile Include="Bases\BindViewMide.cs" />
     <Compile Include="Bases\NavigatViewModel.cs" />
     <Compile Include="Bases\ViewModelBase.cs" />
@@ -363,25 +363,15 @@
     <Compile Include="Shell\Peripheral\Models\IElectService.cs" />
     <Compile Include="Shell\Peripheral\Models\WaterCooler.cs" />
     <Compile Include="Shell\Peripheral\ViewModels\CoolingWaterViewModel.cs" />
-    <Compile Include="Shell\Peripheral\ViewModels\DifferentialGaugeViewModel.cs" />
-    <Compile Include="Shell\Peripheral\ViewModels\DigitalSmartGaugeViewModel.cs" />
     <Compile Include="Shell\Peripheral\ViewModels\ElectViewModel.cs" />
     <Compile Include="Shell\Peripheral\ViewModels\LightViewModel.cs" />
     <Compile Include="Shell\Peripheral\ViewModels\PeripheralViewModel.cs" />
     <Compile Include="Shell\Peripheral\ViewModels\PowerSupplyViewModel.cs" />
-    <Compile Include="Shell\Peripheral\ViewModels\PressureViewModel.cs" />
     <Compile Include="Shell\Peripheral\ViewModels\ResistiveViewModel.cs" />
     <Compile Include="Shell\Peripheral\ViewModels\TempAndHumViewModel.cs" />
-    <Compile Include="Shell\Peripheral\ViewModels\VacuumGaugeViewModel.cs" />
     <Compile Include="Shell\Peripheral\ViewModels\VoltageViewModel.cs" />
     <Compile Include="Shell\Peripheral\Views\CoolingWaterView.xaml.cs">
       <DependentUpon>CoolingWaterView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Shell\Peripheral\Views\DifferentialGaugeView.xaml.cs">
-      <DependentUpon>DifferentialGaugeView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Shell\Peripheral\Views\DigitalSmartGaugeView.xaml.cs">
-      <DependentUpon>DigitalSmartGaugeView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Shell\Peripheral\Views\ElectView.xaml.cs">
       <DependentUpon>ElectView.xaml</DependentUpon>
@@ -395,17 +385,11 @@
     <Compile Include="Shell\Peripheral\Views\PowerSupplyView.xaml.cs">
       <DependentUpon>PowerSupplyView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Shell\Peripheral\Views\PressureView.xaml.cs">
-      <DependentUpon>PressureView.xaml</DependentUpon>
-    </Compile>
     <Compile Include="Shell\Peripheral\Views\ResistiveView.xaml.cs">
       <DependentUpon>ResistiveView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Shell\Peripheral\Views\TempAndHumView.xaml.cs">
       <DependentUpon>TempAndHumView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Shell\Peripheral\Views\VacuumGaugeView.xaml.cs">
-      <DependentUpon>VacuumGaugeView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Shell\Monitor\Models\AxisMonItem.cs" />
     <Compile Include="Shell\Monitor\Models\IOMonItem.cs" />
@@ -723,14 +707,6 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Shell\Peripheral\Views\DifferentialGaugeView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Shell\Peripheral\Views\DigitalSmartGaugeView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="Shell\Peripheral\Views\ElectView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -747,19 +723,11 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Shell\Peripheral\Views\PressureView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="Shell\Peripheral\Views\ResistiveView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Shell\Peripheral\Views\TempAndHumView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Shell\Peripheral\Views\VacuumGaugeView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

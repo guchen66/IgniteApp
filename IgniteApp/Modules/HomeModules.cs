@@ -40,7 +40,7 @@ namespace IgniteApp.Modules
             Bind<ElectViewModel>().ToSelf().InSingletonScope();
             Bind<LightViewModel>().ToSelf().InSingletonScope();
             Bind<ResistiveViewModel>().ToSelf().InSingletonScope();
-            Bind<PressureViewModel>().ToSelf().InSingletonScope();
+            Bind<VoltageViewModel>().ToSelf().InSingletonScope();
             Bind<HardawreSetViewModel>().ToSelf().InSingletonScope();
             Bind<DefaultViewModel>().ToSelf().InSingletonScope();
             Bind<TempAndHumViewModel>().ToSelf().InSingletonScope();

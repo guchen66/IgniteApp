@@ -2,11 +2,14 @@
 using IgniteApp.Bases;
 using IgniteApp.Shell.Peripheral.Args;
 using IgniteApp.Shell.Peripheral.Models;
+using IT.Tangdao.Framework.Abstractions;
 using IT.Tangdao.Framework.Abstractions.FileAccessor;
 using IT.Tangdao.Framework.Abstractions.Messaging;
+using IT.Tangdao.Framework.Abstractions.Navigation;
 using IT.Tangdao.Framework.Commands;
 using IT.Tangdao.Framework.DaoTasks;
 using IT.Tangdao.Framework.Enums;
+using Stylet;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Windows;
@@ -15,7 +18,7 @@ using MessageBox = HandyControl.Controls.MessageBox;
 
 namespace IgniteApp.Shell.Peripheral.ViewModels
 {
-    public class ElectViewModel : BaseDeviceViewModel
+    public class ElectViewModel : Screen,ITangdaoPage
     {
         private UsualArgs _usualArgs;
 
@@ -92,7 +95,9 @@ namespace IgniteApp.Shell.Peripheral.ViewModels
         public ICommand CheckCommand { get; set; }
         public ICommand CheckPriceCommand { get; set; }
 
-        public ElectViewModel(IContentAccess contentAccess) : base("Elect")
+        public string PageTitle => DisplayName;
+
+        public ElectViewModel(IContentAccess contentAccess)
         {
             ELectModelList = new ObservableCollection<ElectricityModel>()
             {
@@ -197,6 +202,21 @@ namespace IgniteApp.Shell.Peripheral.ViewModels
         public void EditValue2(ElectricityModel model)
         {
             model.IElectService.CurrentValue = -1;
+        }
+
+        public void OnNavigatedTo(ITangdaoParameter parameter = null)
+        {
+            
+        }
+
+        public void OnNavigatedFrom()
+        {
+            
+        }
+
+        public bool CanNavigateAway()
+        {
+            return true;
         }
     }
 }

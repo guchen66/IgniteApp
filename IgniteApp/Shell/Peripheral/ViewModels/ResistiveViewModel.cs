@@ -1,8 +1,11 @@
 ﻿using IgniteApp.Bases;
+using IT.Tangdao.Framework.Abstractions;
 using IT.Tangdao.Framework.Abstractions.Loggers;
 using IT.Tangdao.Framework.Abstractions.Messaging;
+using IT.Tangdao.Framework.Abstractions.Navigation;
 using IT.Tangdao.Framework.DaoTasks;
 using IT.Tangdao.Framework.Extensions;
+using Stylet;
 using System;
 using System.IO;
 using System.Threading;
@@ -11,11 +14,11 @@ using System.Windows.Controls;
 
 namespace IgniteApp.Shell.Peripheral.ViewModels
 {
-    public class ResistiveViewModel : BaseDeviceViewModel
+    public class ResistiveViewModel : Screen,ITangdaoPage
     {
         private static readonly ITangdaoLogger Logger = TangdaoLogger.Get(typeof(ResistiveViewModel));
 
-        public ResistiveViewModel() : base("Resistance")
+        public ResistiveViewModel() 
         {
             // 初始化代码
         }
@@ -35,6 +38,8 @@ namespace IgniteApp.Shell.Peripheral.ViewModels
             get => _data;
             set => SetAndNotify(ref _data, value);
         }
+
+        public string PageTitle =>DisplayName;
 
         public void BreakUI()
         {
@@ -56,6 +61,21 @@ namespace IgniteApp.Shell.Peripheral.ViewModels
                 string cache = "Hello";
                 Data = cache;
             });
+        }
+
+        public void OnNavigatedTo(ITangdaoParameter parameter = null)
+        {
+            
+        }
+
+        public void OnNavigatedFrom()
+        {
+            
+        }
+
+        public bool CanNavigateAway()
+        {
+            return true;
         }
     }
 }

@@ -5,12 +5,12 @@ using System;
 
 namespace IgniteApp.Bases
 {
-    public abstract class BaseDeviceViewModel : Screen, IMessageObserver
+    public abstract class MsgObserverViewModel : Screen, IMessageObserver
     {
         private bool _boolValue;
         private string _statusText;
 
-        protected BaseDeviceViewModel(string deviceType)
+        protected MsgObserverViewModel(string deviceType)
         {
             DeviceType = deviceType;
         }

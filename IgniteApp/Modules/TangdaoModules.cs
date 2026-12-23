@@ -34,16 +34,13 @@ namespace IgniteApp.Modules
             Bind<ISingleNavigateView>().ToAllImplementations();
             //简单导航的路由功能
             Bind<ISingleRouter>().To<SingleRouter>();
-
             Bind<IActionTable>().To<ActionTable>().InSingletonScope();
-
             Bind<ITangdaoPublisher>().To<TangdaoPublisher>().InSingletonScope();
             Bind<ITangdaoNotifier>().To<TangdaoNotifier>().InSingletonScope();
             Bind<ISingleRouterDemo>().To<SingleRouterDemo>();
 
             Bind<ObserverBuilder>().ToFactory(GetNoticeMediator);
             //注册导航，有拦截器功能
-
             Bind<ITangdaoRouterResolver>().ToFactory(container =>
             {
                 return new TangdaoRouterResolver(register => container.Get(register.RegisterType) as ITangdaoPage);
@@ -78,13 +75,6 @@ namespace IgniteApp.Modules
             Bind<IFileLocator>().To<FileLocator>().InSingletonScope();
             //注册Tangdao读写服务
             Bind<IContentAccess>().To<ContentAccess>();
-            // 正确的方式：为每个实现单独注册并指定Key
-            //Bind<ITangdaoPage>().To<DigitalSmartGaugeViewModel>().WithKey("DigitalSmartGauge");
-            //Bind<ITangdaoPage>().To<DifferentialGaugeViewModel>().WithKey("DifferentialGauge");
-            //Bind<ITangdaoPage>().To<VacuumGaugeViewModel>().WithKey("VacuumGauge");
-            //Bind<ITangdaoPage>().To<CO2TeachViewModel>().WithKey("CO2TeachViewModel");
-            //Bind<ITangdaoPage>().To<UVTeachViewModel>().WithKey("UVTeach");
-            //Bind<ITangdaoPage>().To<IRTeachViewModel>().WithKey("IRTeach");
 
             Bind<IPlcProvider>().To<PlcProvider>();
             //  Bind<IDeviceProvider>().To<DeviceProvider>().InSingletonScope();
@@ -122,7 +112,6 @@ namespace IgniteApp.Modules
             return TangdaoMessenger.Instance.ChainRegister()
                 .Add(typeof(LightViewModel))
                 .Add(typeof(ElectViewModel))
-                .Add(typeof(PressureViewModel))
                 .Add(typeof(TempAndHumViewModel))
                 .Add(typeof(ResistiveViewModel));
         }

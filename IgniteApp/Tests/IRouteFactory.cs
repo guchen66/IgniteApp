@@ -30,10 +30,10 @@ namespace IgniteApp.Tests
             // 在这里集中注册您框架的所有服务
             // 这些原本可能是在您自研容器中注册的服务
 
-            _builder.Bind<ITangdaoPage>().To<DigitalSmartGaugeViewModel>().WithKey("DigitalSmartGauge");
-            _builder.Bind<ITangdaoPage>().To<DifferentialGaugeViewModel>().WithKey("DifferentialGauge");
-            _builder.Bind<ITangdaoPage>().To<VacuumGaugeViewModel>().WithKey("VacuumGauge");
-            _builder.Bind<ITangdaoRouter>().To<TangdaoRouter>().InSingletonScope(); // 注册路由器
+            //_builder.Bind<ITangdaoPage>().To<DigitalSmartGaugeViewModel>().WithKey("DigitalSmartGauge");
+            //_builder.Bind<ITangdaoPage>().To<DifferentialGaugeViewModel>().WithKey("DifferentialGauge");
+            //_builder.Bind<ITangdaoPage>().To<VacuumGaugeViewModel>().WithKey("VacuumGauge");
+            //_builder.Bind<ITangdaoRouter>().To<TangdaoRouter>().InSingletonScope(); // 注册路由器
             // 注册其他所有框架核心服务...
             // _builder.Bind<IMyService>().To<MyServiceImpl>();
             // _builder.Bind<IOtherService>().To<OtherService>();

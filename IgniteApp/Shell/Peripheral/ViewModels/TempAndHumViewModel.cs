@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace IgniteApp.Shell.Peripheral.ViewModels
 {
-    public class TempAndHumViewModel : BaseDeviceViewModel
+    public class TempAndHumViewModel : Screen
     {
         private double _temp;
 
@@ -59,7 +59,7 @@ namespace IgniteApp.Shell.Peripheral.ViewModels
         public IContentAccess _contentAccess;
         // public IDeviceProvider _deviceProvider;
 
-        public TempAndHumViewModel() : base("TempAndHum")
+        public TempAndHumViewModel() 
         {
             //_contentAccess = contentAccess;
 

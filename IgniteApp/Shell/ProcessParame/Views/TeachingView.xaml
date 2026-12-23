@@ -29,7 +29,7 @@
             <RowDefinition Height="50" />
         </Grid.RowDefinitions>
         <Grid>
-            <ContentControl Content="{Binding Router.CurrentView}" />
+            <ContentControl Content="{Binding Group.CurrentView}" />
         </Grid>
         <Grid Grid.Row="1">
             <Border>
