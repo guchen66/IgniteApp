@@ -60,9 +60,6 @@ namespace IgniteApp.ViewModels
             // OmronManager.AlarmChenged += OnAlarmChanged;
             OmronManager.AlarmChenged += OnAlarmChangedPublish;
             OmronManager.AlarmErrorChenged += OnAlarmErrorChanged;
-
-            TangdaoEvents.TangdaoWeakEvent.Instance.OnMessageReceived += OnMessageReceived;
-            TangdaoEvents.TangdaoWeakEvent.Instance.OnKeyMessageReceived += OnKeyMessageReceived;
             _tangdaoPublisher = tangdaoPublisher;
             _tangdaoNotifier = tangdaoNotifier;
             _tangdaoPublisher.Subscribe(_tangdaoNotifier);

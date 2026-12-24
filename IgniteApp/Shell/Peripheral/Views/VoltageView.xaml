@@ -1,271 +1,411 @@
-﻿<UserControl x:Class="IgniteApp.Shell.Peripheral.Views.VoltageView"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:IgniteApp.Shell.Peripheral.Views"
-             mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+﻿<UserControl
+    x:Class="IgniteApp.Shell.Peripheral.Views.VoltageView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:IgniteApp.Shell.Peripheral.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
     <UserControl.Resources>
         <Style x:Key="CardBorder" TargetType="Border">
-            <Setter Property="Background" Value="#F7F7F7"/>
-            <Setter Property="BorderBrush" Value="#D5D5D5"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="8"/>
-            <Setter Property="Padding" Value="12"/>
+            <Setter Property="Background" Value="#F7F7F7" />
+            <Setter Property="BorderBrush" Value="#D5D5D5" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="12" />
         </Style>
         <Style x:Key="LabelText" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#666666"/>
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="FontFamily" Value="Microsoft YaHei"/>
+            <Setter Property="Foreground" Value="#666666" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontFamily" Value="Microsoft YaHei" />
         </Style>
         <Style x:Key="ValueText" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#1A1A1A"/>
-            <Setter Property="FontSize" Value="15"/>
-            <Setter Property="FontFamily" Value="Microsoft YaHei"/>
+            <Setter Property="Foreground" Value="#1A1A1A" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontFamily" Value="Microsoft YaHei" />
         </Style>
         <Style x:Key="FlatButton" TargetType="Button">
-            <Setter Property="Background" Value="#E8E8E8"/>
-            <Setter Property="Foreground" Value="#1A1A1A"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="FontFamily" Value="Microsoft YaHei"/>
-            <Setter Property="Height" Value="40"/>
-            <Setter Property="Margin" Value="4"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="#E8E8E8" />
+            <Setter Property="Foreground" Value="#1A1A1A" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontFamily" Value="Microsoft YaHei" />
+            <Setter Property="Height" Value="40" />
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}"
-                                CornerRadius="5">
-                            <ContentPresenter HorizontalAlignment="Center"
-                                              VerticalAlignment="Center"/>
+                        <Border Background="{TemplateBinding Background}" CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#D8D8D8"/>
+                                <Setter Property="Background" Value="#D8D8D8" />
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter Property="Background" Value="#C8C8C8"/>
+                                <Setter Property="Background" Value="#C8C8C8" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
-        <Style x:Key="AccentButton" TargetType="Button" BasedOn="{StaticResource FlatButton}">
-            <Setter Property="Background" Value="#1565C0"/>
-            <Setter Property="Foreground" Value="#FFFFFF"/>
-            <Setter Property="FontWeight" Value="Bold"/>
+        <Style
+            x:Key="AccentButton"
+            BasedOn="{StaticResource FlatButton}"
+            TargetType="Button">
+            <Setter Property="Background" Value="#1565C0" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="FontWeight" Value="Bold" />
         </Style>
     </UserControl.Resources>
 
     <Grid Margin="14">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!-- 顶部横条 -->
-        <Border Grid.Row="0" Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+        <!--  顶部横条  -->
+        <Border
+            Grid.Row="0"
+            Margin="0,0,0,12"
+            Style="{StaticResource CardBorder}">
             <DockPanel>
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="电压表" Foreground="#1A1A1A"
-                               FontSize="18" FontWeight="Bold" FontFamily="Microsoft YaHei"
-                               VerticalAlignment="Center"/>
-                    <TextBlock Text="VM-320" Foreground="#888888" FontSize="13"
-                               FontFamily="Consolas" VerticalAlignment="Center"
-                               Margin="10,0,0,0"/>
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        FontFamily="Microsoft YaHei"
+                        FontSize="18"
+                        FontWeight="Bold"
+                        Foreground="#1A1A1A"
+                        Text="电压表" />
+                    <TextBlock
+                        Margin="10,0,0,0"
+                        VerticalAlignment="Center"
+                        FontFamily="Consolas"
+                        FontSize="13"
+                        Foreground="#888888"
+                        Text="VM-320" />
                 </StackPanel>
-                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
-                    <RadioButton Content="DC" IsChecked="True" Foreground="#1A1A1A"
-                                 FontFamily="Consolas" FontWeight="Bold"
-                                 VerticalAlignment="Center" Margin="0,0,12,0"/>
-                    <RadioButton Content="AC" Foreground="#1A1A1A"
-                                 FontFamily="Consolas" FontWeight="Bold"
-                                 VerticalAlignment="Center" Margin="0,0,20,0"/>
-                    <Ellipse Width="10" Height="10" Fill="#2E7D32" VerticalAlignment="Center"/>
-                    <TextBlock Text="已连接" Foreground="#2E7D32" FontSize="14"
-                               FontFamily="Microsoft YaHei" VerticalAlignment="Center"
-                               Margin="6,0,0,0"/>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <RadioButton
+                        Margin="0,0,12,0"
+                        VerticalAlignment="Center"
+                        Content="DC"
+                        FontFamily="Consolas"
+                        FontWeight="Bold"
+                        Foreground="#1A1A1A"
+                        IsChecked="True" />
+                    <RadioButton
+                        Margin="0,0,20,0"
+                        VerticalAlignment="Center"
+                        Content="AC"
+                        FontFamily="Consolas"
+                        FontWeight="Bold"
+                        Foreground="#1A1A1A" />
+                    <Ellipse
+                        Width="10"
+                        Height="10"
+                        VerticalAlignment="Center"
+                        Fill="#2E7D32" />
+                    <TextBlock
+                        Margin="6,0,0,0"
+                        VerticalAlignment="Center"
+                        FontFamily="Microsoft YaHei"
+                        FontSize="14"
+                        Foreground="#2E7D32"
+                        Text="已连接" />
                 </StackPanel>
             </DockPanel>
         </Border>
 
-        <!-- 中央主读数区 -->
-        <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+        <!--  中央主读数区  -->
+        <Border
+            Grid.Row="1"
+            Margin="0,0,0,12"
+            Style="{StaticResource CardBorder}">
             <Grid>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <!-- 大读数 -->
-                <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,4,0,0">
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                        <TextBlock Text="+12.345" Foreground="#000000"
-                                   FontSize="92" FontWeight="Bold"
-                                   FontFamily="Consolas"/>
-                        <TextBlock Text="V" Foreground="#1565C0"
-                                   FontSize="40" FontWeight="Bold"
-                                   FontFamily="Consolas" VerticalAlignment="Bottom"
-                                   Margin="8,0,0,14"/>
+                <!--  大读数  -->
+                <StackPanel
+                    Grid.Row="0"
+                    Margin="0,4,0,0"
+                    HorizontalAlignment="Center">
+                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                        <TextBlock
+                            FontFamily="Consolas"
+                            FontSize="92"
+                            FontWeight="Bold"
+                            Foreground="#000000"
+                            Text="+12.345" />
+                        <TextBlock
+                            Margin="8,0,0,14"
+                            VerticalAlignment="Bottom"
+                            FontFamily="Consolas"
+                            FontSize="40"
+                            FontWeight="Bold"
+                            Foreground="#1565C0"
+                            Text="V" />
                     </StackPanel>
-                    <TextBlock Text="量程 20 V  ·  输入阻抗 10 MΩ  ·  精度 ±0.05%"
-                               Style="{StaticResource LabelText}"
-                               HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                    <TextBlock
+                        Margin="0,2,0,0"
+                        HorizontalAlignment="Center"
+                        Style="{StaticResource LabelText}"
+                        Text="量程 20 V  ·  输入阻抗 10 MΩ  ·  精度 ±0.05%" />
                 </StackPanel>
 
-                <!-- 横向刻度条 -->
-                <Grid Grid.Row="1" Margin="24,10,24,0" VerticalAlignment="Center">
+                <!--  横向刻度条  -->
+                <Grid
+                    Grid.Row="1"
+                    Margin="24,10,24,0"
+                    VerticalAlignment="Center">
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
-                    <!-- 指针 -->
+                    <!--  指针  -->
                     <Canvas Grid.Row="0" Height="28">
-                        <Polygon Points="0,0 12,0 6,14" Fill="#1565C0"
-                                 Canvas.Left="300" Canvas.Top="4"/>
+                        <Polygon
+                            Canvas.Left="300"
+                            Canvas.Top="4"
+                            Fill="#1565C0"
+                            Points="0,0 12,0 6,14" />
                     </Canvas>
 
-                    <!-- 刻度条 -->
-                    <Border Grid.Row="1" Height="18" CornerRadius="4"
-                            Background="#E0E0E0" ClipToBounds="True">
+                    <!--  刻度条  -->
+                    <Border
+                        Grid.Row="1"
+                        Height="18"
+                        Background="#E0E0E0"
+                        ClipToBounds="True"
+                        CornerRadius="4">
                         <Grid>
-                            <!-- 高亮段：12.345/20 ≈ 62% -->
-                            <Rectangle Width="430" HorizontalAlignment="Left"
-                                       Fill="#1565C0" RadiusX="4" RadiusY="4"/>
+                            <!--  高亮段：12.345/20 ≈ 62%  -->
+                            <Rectangle
+                                Width="430"
+                                HorizontalAlignment="Left"
+                                Fill="#1565C0"
+                                RadiusX="4"
+                                RadiusY="4" />
                         </Grid>
                     </Border>
 
-                    <!-- 刻度标签 -->
+                    <!--  刻度标签  -->
                     <DockPanel Grid.Row="2" Margin="0,6,0,0">
-                        <TextBlock Text="0" Style="{StaticResource LabelText}"
-                                   FontFamily="Consolas"/>
-                        <TextBlock Text="5" Style="{StaticResource LabelText}"
-                                   FontFamily="Consolas" HorizontalAlignment="Center"
-                                   Margin="120,0,0,0"/>
-                        <TextBlock Text="10" Style="{StaticResource LabelText}"
-                                   FontFamily="Consolas" HorizontalAlignment="Center"
-                                   Margin="0,0,0,0"/>
-                        <TextBlock Text="15" Style="{StaticResource LabelText}"
-                                   FontFamily="Consolas" HorizontalAlignment="Right"
-                                   Margin="0,0,100,0"/>
-                        <TextBlock Text="20 V" Style="{StaticResource LabelText}"
-                                   FontFamily="Consolas" DockPanel.Dock="Right"/>
+                        <TextBlock
+                            FontFamily="Consolas"
+                            Style="{StaticResource LabelText}"
+                            Text="0" />
+                        <TextBlock
+                            Margin="120,0,0,0"
+                            HorizontalAlignment="Center"
+                            FontFamily="Consolas"
+                            Style="{StaticResource LabelText}"
+                            Text="5" />
+                        <TextBlock
+                            Margin="0,0,0,0"
+                            HorizontalAlignment="Center"
+                            FontFamily="Consolas"
+                            Style="{StaticResource LabelText}"
+                            Text="10" />
+                        <TextBlock
+                            Margin="0,0,100,0"
+                            HorizontalAlignment="Right"
+                            FontFamily="Consolas"
+                            Style="{StaticResource LabelText}"
+                            Text="15" />
+                        <TextBlock
+                            DockPanel.Dock="Right"
+                            FontFamily="Consolas"
+                            Style="{StaticResource LabelText}"
+                            Text="20 V" />
                     </DockPanel>
                 </Grid>
 
-                <!-- 极性/状态提示 -->
-                <StackPanel Grid.Row="2" Orientation="Horizontal"
-                            HorizontalAlignment="Center" Margin="0,8,0,0">
-                    <TextBlock Text="极性: 正" Foreground="#2E7D32" FontSize="13"
-                               FontFamily="Microsoft YaHei" Margin="0,0,20,0"/>
-                    <TextBlock Text="过载: 无" Foreground="#2E7D32" FontSize="13"
-                               FontFamily="Microsoft YaHei" Margin="0,0,20,0"/>
-                    <TextBlock Text="自动量程: 开" Foreground="#1565C0" FontSize="13"
-                               FontFamily="Microsoft YaHei"/>
+                <!--  极性/状态提示  -->
+                <StackPanel
+                    Grid.Row="2"
+                    Margin="0,8,0,0"
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal">
+                    <TextBlock
+                        Margin="0,0,20,0"
+                        FontFamily="Microsoft YaHei"
+                        FontSize="13"
+                        Foreground="#2E7D32"
+                        Text="极性: 正" />
+                    <TextBlock
+                        Margin="0,0,20,0"
+                        FontFamily="Microsoft YaHei"
+                        FontSize="13"
+                        Foreground="#2E7D32"
+                        Text="过载: 无" />
+                    <TextBlock
+                        FontFamily="Microsoft YaHei"
+                        FontSize="13"
+                        Foreground="#1565C0"
+                        Text="自动量程: 开" />
                 </StackPanel>
             </Grid>
         </Border>
 
-        <!-- 底部三栏 -->
+        <!--  底部三栏  -->
         <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <!-- 量程控制 -->
-            <Border Grid.Column="0" Style="{StaticResource CardBorder}" Margin="0,0,6,0">
+            <!--  量程控制  -->
+            <Border
+                Grid.Column="0"
+                Margin="0,0,6,0"
+                Style="{StaticResource CardBorder}">
                 <StackPanel>
-                    <TextBlock Text="量程" Style="{StaticResource LabelText}"
-                               Margin="0,0,0,8"/>
+                    <TextBlock
+                        Margin="0,0,0,8"
+                        Style="{StaticResource LabelText}"
+                        Text="量程" />
                     <UniformGrid Columns="2">
-                        <Button Content="200 mV" Style="{StaticResource FlatButton}"/>
-                        <Button Content="2 V" Style="{StaticResource FlatButton}"/>
-                        <Button Content="20 V" Style="{StaticResource AccentButton}"/>
-                        <Button Content="200 V" Style="{StaticResource FlatButton}"/>
+                        <Button Content="200 mV" Style="{StaticResource FlatButton}" />
+                        <Button Content="2 V" Style="{StaticResource FlatButton}" />
+                        <Button Content="20 V" Style="{StaticResource AccentButton}" />
+                        <Button Content="200 V" Style="{StaticResource FlatButton}" />
                     </UniformGrid>
-                    <CheckBox Content="自动量程" IsChecked="True"
-                              Foreground="#1A1A1A" FontFamily="Microsoft YaHei"
-                              Margin="4,8,0,0"/>
+                    <CheckBox
+                        Margin="4,8,0,0"
+                        Content="自动量程"
+                        FontFamily="Microsoft YaHei"
+                        Foreground="#1A1A1A"
+                        IsChecked="True" />
                 </StackPanel>
             </Border>
 
-            <!-- 统计 -->
-            <Border Grid.Column="1" Style="{StaticResource CardBorder}" Margin="6,0,6,0">
+            <!--  统计  -->
+            <Border
+                Grid.Column="1"
+                Margin="6,0,6,0"
+                Style="{StaticResource CardBorder}">
                 <StackPanel>
-                    <TextBlock Text="统计" Style="{StaticResource LabelText}"
-                               Margin="0,0,0,8"/>
+                    <TextBlock
+                        Margin="0,0,0,8"
+                        Style="{StaticResource LabelText}"
+                        Text="统计" />
                     <Grid>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
-                        <TextBlock Text="最大" Style="{StaticResource LabelText}"
-                                   Margin="0,0,12,6"/>
-                        <TextBlock Grid.Column="1" Text="+12.480 V"
-                                   Style="{StaticResource ValueText}"
-                                   FontFamily="Consolas" Margin="0,0,0,6"/>
-                        <TextBlock Grid.Row="1" Text="最小"
-                                   Style="{StaticResource LabelText}"
-                                   Margin="0,0,12,6"/>
-                        <TextBlock Grid.Row="1" Grid.Column="1" Text="+12.210 V"
-                                   Style="{StaticResource ValueText}"
-                                   FontFamily="Consolas" Margin="0,0,0,6"/>
-                        <TextBlock Grid.Row="2" Text="平均"
-                                   Style="{StaticResource LabelText}"
-                                   Margin="0,0,12,0"/>
-                        <TextBlock Grid.Row="2" Grid.Column="1" Text="+12.345 V"
-                                   Style="{StaticResource ValueText}"
-                                   FontFamily="Consolas"/>
+                        <TextBlock
+                            Margin="0,0,12,6"
+                            Style="{StaticResource LabelText}"
+                            Text="最大" />
+                        <TextBlock
+                            Grid.Column="1"
+                            Margin="0,0,0,6"
+                            FontFamily="Consolas"
+                            Style="{StaticResource ValueText}"
+                            Text="+12.480 V" />
+                        <TextBlock
+                            Grid.Row="1"
+                            Margin="0,0,12,6"
+                            Style="{StaticResource LabelText}"
+                            Text="最小" />
+                        <TextBlock
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Margin="0,0,0,6"
+                            FontFamily="Consolas"
+                            Style="{StaticResource ValueText}"
+                            Text="+12.210 V" />
+                        <TextBlock
+                            Grid.Row="2"
+                            Margin="0,0,12,0"
+                            Style="{StaticResource LabelText}"
+                            Text="平均" />
+                        <TextBlock
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            FontFamily="Consolas"
+                            Style="{StaticResource ValueText}"
+                            Text="+12.345 V" />
                     </Grid>
                 </StackPanel>
             </Border>
 
-            <!-- 比较与操作 -->
-            <Border Grid.Column="2" Style="{StaticResource CardBorder}" Margin="6,0,0,0">
+            <!--  比较与操作  -->
+            <Border
+                Grid.Column="2"
+                Margin="6,0,0,0"
+                Style="{StaticResource CardBorder}">
                 <StackPanel>
-                    <TextBlock Text="比较判定" Style="{StaticResource LabelText}"
-                               Margin="0,0,0,8"/>
+                    <TextBlock
+                        Margin="0,0,0,8"
+                        Style="{StaticResource LabelText}"
+                        Text="比较判定" />
                     <Grid>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
-                        <TextBlock Text="下限" Style="{StaticResource LabelText}"
-                                   VerticalAlignment="Center" Margin="0,0,8,6"/>
-                        <TextBox Grid.Column="1" Text="11.500" Height="28"
-                                 VerticalContentAlignment="Center"
-                                 HorizontalContentAlignment="Center"
-                                 FontFamily="Consolas" Margin="0,0,0,6"/>
-                        <TextBlock Grid.Row="1" Text="上限"
-                                   Style="{StaticResource LabelText}"
-                                   VerticalAlignment="Center" Margin="0,0,8,0"/>
-                        <TextBox Grid.Row="1" Grid.Column="1" Text="13.000" Height="28"
-                                 VerticalContentAlignment="Center"
-                                 HorizontalContentAlignment="Center"
-                                 FontFamily="Consolas"/>
+                        <TextBlock
+                            Margin="0,0,8,6"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource LabelText}"
+                            Text="下限" />
+                        <TextBox
+                            Grid.Column="1"
+                            Height="28"
+                            Margin="0,0,0,6"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            FontFamily="Consolas"
+                            Text="11.500" />
+                        <TextBlock
+                            Grid.Row="1"
+                            Margin="0,0,8,0"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource LabelText}"
+                            Text="上限" />
+                        <TextBox
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Height="28"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            FontFamily="Consolas"
+                            Text="13.000" />
                     </Grid>
-                    <TextBlock Text="PASS" Foreground="#2E7D32"
-                               FontSize="20" FontWeight="Bold"
-                               FontFamily="Consolas" HorizontalAlignment="Center"
-                               Margin="0,8,0,0"/>
+                    <TextBlock
+                        Margin="0,8,0,0"
+                        HorizontalAlignment="Center"
+                        FontFamily="Consolas"
+                        FontSize="20"
+                        FontWeight="Bold"
+                        Foreground="#2E7D32"
+                        Text="PASS" />
                 </StackPanel>
             </Border>
         </Grid>

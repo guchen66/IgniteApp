@@ -5,8 +5,8 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="clr-namespace:IgniteApp.Shell.Set.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:vm="clr-namespace:IgniteApp.Shell.Set.ViewModels"
     xmlns:s="https://github.com/canton7/Stylet"
+    xmlns:vm="clr-namespace:IgniteApp.Shell.Set.ViewModels"
     d:DesignHeight="450"
     d:DesignWidth="800"
     mc:Ignorable="d">
@@ -61,7 +61,7 @@
         </Grid>
         <Separator Grid.Row="1" />
         <Grid Grid.Row="2">
-            <Button Content="{DynamicResource Save}" Command="{Binding SaveCommand}"/>
+            <Button Command="{Binding SaveCommand}" Content="{DynamicResource Save}" />
         </Grid>
         <!--<Grid Grid.Row="2">
             <Grid.RowDefinitions>

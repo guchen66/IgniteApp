@@ -1,0 +1,46 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--  ===== 单元格：内容居中（数值列用） =====  -->
+    <Style
+        x:Key="CenterDataGridCellStyle"
+        BasedOn="{StaticResource {x:Type DataGridCell}}"
+        TargetType="{x:Type DataGridCell}">
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+
+    <!--  ===== 单元格：内容左对齐（名称列用，恢复内边距） =====  -->
+    <Style
+        x:Key="LeftDataGridCellStyle"
+        BasedOn="{StaticResource {x:Type DataGridCell}}"
+        TargetType="{x:Type DataGridCell}">
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+
+    <!--  ===== 表头：内容居中（关键，之前漏掉的） =====  -->
+    <Style
+        x:Key="CenterColumnHeaderStyle"
+        BasedOn="{StaticResource DataGridColumnHeaderStyle}"
+        TargetType="{x:Type DataGridColumnHeader}">
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+
+    <!--  ===== 表头：内容左对齐（名称列用） =====  -->
+    <Style
+        x:Key="LeftColumnHeaderStyle"
+        BasedOn="{StaticResource {x:Type DataGridColumnHeader}}"
+        TargetType="{x:Type DataGridColumnHeader}">
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="8,0,0,0" />
+    </Style>
+
+    <!--  ===== 单元格数值文本（模板列内用） =====  -->
+    <Style x:Key="CellValueTextStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="TextAlignment" Value="Center" />
+    </Style>
+</ResourceDictionary>

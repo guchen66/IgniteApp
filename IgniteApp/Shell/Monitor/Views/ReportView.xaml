@@ -15,140 +15,698 @@
     d:DesignWidth="800"
     mc:Ignorable="d">
     <UserControl.Resources>
-        <converter:BoolToColorConverter x:Key="BoolToColorConverter" />
+        <!--  卡片  -->
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="#F7F7F7" />
+            <Setter Property="BorderBrush" Value="#D5D5D5" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="12" />
+        </Style>
+
+        <!--  标签 / 值 / 标题  -->
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#666666" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+        <Style x:Key="Value" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#1A1A1A" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontFamily" Value="Consolas" />
+        </Style>
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#1A1A1A" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+
+        <!--  平按钮  -->
+        <Style x:Key="FlatButton" TargetType="Button">
+            <Setter Property="Background" Value="#E8E8E8" />
+            <Setter Property="Foreground" Value="#1A1A1A" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Height" Value="38" />
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#D8D8D8" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#C8C8C8" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style
+            x:Key="AccentButton"
+            BasedOn="{StaticResource FlatButton}"
+            TargetType="Button">
+            <Setter Property="Background" Value="#1565C0" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style
+            x:Key="DangerButton"
+            BasedOn="{StaticResource FlatButton}"
+            TargetType="Button">
+            <Setter Property="Background" Value="#C62828" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+
+        <!--  状态点  -->
+        <Style x:Key="Dot" TargetType="Ellipse">
+            <Setter Property="Width" Value="10" />
+            <Setter Property="Height" Value="10" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Fill" Value="#BDBDBD" />
+        </Style>
+
+        <!--  级别胶囊  -->
+        <Style x:Key="Pill" TargetType="Border">
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="8,2" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="Background" Value="#E8E8E8" />
+        </Style>
+
+        <!--  报警行  -->
+        <Style x:Key="AlarmRow" TargetType="Border">
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="BorderBrush" Value="#E0E0E0" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="10,8" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
     </UserControl.Resources>
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition />
-            <ColumnDefinition />
-        </Grid.ColumnDefinitions>
 
-        <StackPanel Width="200" Margin="10">
-            <!--  搜索框  -->
-            <TextBox
-                x:Name="SearchTextBox"
-                GotFocus="{s:Action TextBoxGotFocus}"
-                LostFocus="{s:Action TextBoxLostFocus}"
-                Text="{Binding SearchContent, UpdateSourceTrigger=PropertyChanged}" />
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
 
-            <!--  搜索历史弹出框  -->
-            <Popup
-                IsOpen="{Binding ShowHistoryPopup}"
-                Placement="Bottom"
-                PlacementTarget="{Binding ElementName=SearchTextBox}"
-                StaysOpen="False">
-                <Border
-                    Width="{Binding Path=ActualWidth, ElementName=SearchTextBox}"
-                    MaxHeight="200"
-                    Background="#FFF0F0F0"
-                    BorderBrush="Gray"
-                    BorderThickness="1">
-                    <ListBox ItemsSource="{Binding SearchHistory}" SelectedItem="{Binding SearchContent}">
-                        <i:Interaction.Triggers>
-                            <i:EventTrigger EventName="MouseLeftButtonUp">
+        <!--  顶部：标题 + 报警汇总  -->
+        <Border
+            Grid.Row="0"
+            Margin="0,0,0,12"
+            Style="{StaticResource Card}">
+            <DockPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        Style="{StaticResource SectionTitle}"
+                        Text="报警监控" />
+                    <TextBlock
+                        Margin="10,0,0,0"
+                        VerticalAlignment="Center"
+                        FontFamily="Consolas"
+                        FontSize="13"
+                        Foreground="#888888"
+                        Text="ALARM" />
+                </StackPanel>
 
-                                <i:InvokeCommandAction Command="{Binding SelectHistoryItemCommand}" CommandParameter="{Binding SelectedItem}" />
-                            </i:EventTrigger>
-                        </i:Interaction.Triggers>
-                    </ListBox>
-                </Border>
-            </Popup>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Ellipse Fill="#C62828" Style="{StaticResource Dot}" />
+                    <TextBlock
+                        Margin="6,0,16,0"
+                        VerticalAlignment="Center"
+                        FontSize="14"
+                        Foreground="#C62828"
+                        Text="严重 1" />
+                    <Ellipse Fill="#EF6C00" Style="{StaticResource Dot}" />
+                    <TextBlock
+                        Margin="6,0,16,0"
+                        VerticalAlignment="Center"
+                        FontSize="14"
+                        Foreground="#EF6C00"
+                        Text="错误 2" />
+                    <Ellipse Fill="#F9A825" Style="{StaticResource Dot}" />
+                    <TextBlock
+                        Margin="6,0,16,0"
+                        VerticalAlignment="Center"
+                        FontSize="14"
+                        Foreground="#F9A825"
+                        Text="警告 3" />
+                    <Ellipse Fill="#1565C0" Style="{StaticResource Dot}" />
+                    <TextBlock
+                        Margin="6,0,0,0"
+                        VerticalAlignment="Center"
+                        FontSize="14"
+                        Foreground="#1565C0"
+                        Text="信息 5" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
 
-            <!--  搜索按钮  -->
-            <Button
-                Margin="0,5,0,0"
-                Command="{s:Action ExecuteSearch}"
-                Content="搜索" />
-        </StackPanel>
-        <Button
-            Grid.Column="1"
-            Width="200"
-            Height="30"
-            Command="{s:Action GetStaticticInfo}" />
+        <!--  中部：活动报警列表 + 详情/操作  -->
+        <Grid Grid.Row="1" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
 
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="auto" />
-                <RowDefinition Height="auto" />
-                <RowDefinition Height="40" />
-            </Grid.RowDefinitions>
+            <!--  左：活动报警列表  -->
+            <Border
+                Grid.Column="0"
+                Margin="0,0,6,0"
+                Style="{StaticResource Card}">
+                <DockPanel>
+                    <DockPanel Margin="4,0,4,10" DockPanel.Dock="Top">
+                        <TextBlock Style="{StaticResource SectionTitle}" Text="活动报警" />
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <Border Background="#E3F2FD" Style="{StaticResource Pill}">
+                                <TextBlock
+                                    FontSize="12"
+                                    Foreground="#1565C0"
+                                    Text="全部 11" />
+                            </Border>
+                            <Border Style="{StaticResource Pill}">
+                                <TextBlock
+                                    FontSize="12"
+                                    Foreground="#666666"
+                                    Text="未确认 6" />
+                            </Border>
+                        </StackPanel>
+                    </DockPanel>
 
-            <StackPanel Orientation="Horizontal">
-                <TextBlock
-                    Margin="5"
-                    VerticalAlignment="Center"
-                    Text="温度:" />
-                <TextBox
-                    Width="180"
-                    Margin="5"
-                    Text="{Binding Temp}" />
-                <TextBlock
-                    Margin="5"
-                    VerticalAlignment="Center"
-                    Text="已连接:" />
-                <!--  多个RadioButton最好不用绑定，WPF内部会自动识别，容易栈溢出，在不同面板容器内部的RadioButton不受影响  -->
-                <RadioButton Margin="5" IsChecked="{Binding IsConnTemp, UpdateSourceTrigger=PropertyChanged}" />
-                <Button
-                    Width="100"
-                    Margin="5"
-                    Command="{s:Action ExecuteConn}"
-                    Content="连接" />
-            </StackPanel>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <!--  严重（选中高亮）  -->
+                            <Border
+                                BorderBrush="#C62828"
+                                BorderThickness="2"
+                                Style="{StaticResource AlarmRow}">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                                        <Ellipse Fill="#C62828" Style="{StaticResource Dot}" />
+                                        <TextBlock
+                                            Margin="8,0,0,0"
+                                            VerticalAlignment="Center"
+                                            FontSize="14"
+                                            FontWeight="Bold"
+                                            Foreground="#1A1A1A"
+                                            Text="E-STOP 急停触发" />
+                                    </StackPanel>
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        DockPanel.Dock="Right"
+                                        FontFamily="Consolas"
+                                        Style="{StaticResource Label}"
+                                        Text="14:32:08" />
+                                    <Border
+                                        Margin="0,0,8,0"
+                                        Background="#FFEBEE"
+                                        DockPanel.Dock="Right"
+                                        Style="{StaticResource Pill}">
+                                        <TextBlock
+                                            FontSize="12"
+                                            Foreground="#C62828"
+                                            Text="严重" />
+                                    </Border>
+                                </DockPanel>
+                            </Border>
 
-            <StackPanel Grid.Row="1" Orientation="Horizontal">
-                <TextBlock
-                    Margin="5"
-                    VerticalAlignment="Center"
-                    Text="湿度:" />
-                <TextBox
-                    Width="180"
-                    Margin="5"
-                    Text="{Binding Content}" />
-                <TextBlock
-                    Margin="5"
-                    VerticalAlignment="Center"
-                    Text="已连接:" />
-                <RadioButton Margin="5" IsChecked="{Binding IsConnHum}" />
-                <Button
-                    Width="100"
-                    Margin="5"
-                    Command="{s:Action ExecuteConn}"
-                    Content="连接" />
-                <Button
-                    Width="100"
-                    Margin="5"
-                    Command="{s:Action Read}"
-                    Content="读取" />
-            </StackPanel>
+                            <Border Style="{StaticResource AlarmRow}">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                                        <Ellipse Fill="#EF6C00" Style="{StaticResource Dot}" />
+                                        <TextBlock
+                                            Margin="8,0,0,0"
+                                            VerticalAlignment="Center"
+                                            FontSize="14"
+                                            Foreground="#1A1A1A"
+                                            Text="X3 轴未回零" />
+                                    </StackPanel>
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        DockPanel.Dock="Right"
+                                        FontFamily="Consolas"
+                                        Style="{StaticResource Label}"
+                                        Text="14:31:45" />
+                                    <Border
+                                        Margin="0,0,8,0"
+                                        Background="#FFF3E0"
+                                        DockPanel.Dock="Right"
+                                        Style="{StaticResource Pill}">
+                                        <TextBlock
+                                            FontSize="12"
+                                            Foreground="#EF6C00"
+                                            Text="错误" />
+                                    </Border>
+                                </DockPanel>
+                            </Border>
 
-            <StackPanel Orientation="Horizontal">
-                <hc:ProgressButton
-                    x:Name="pro"
-                    Width="180"
-                    Margin="5"
-                    be:ProgressButtonExtension.Value="{Binding ElementName=pro, Path=Progress}"
-                    Command="{s:Action ExecuteGetProcess}"
-                    Content="0%"
-                    Progress="{Binding Progress}"
-                    Style="{StaticResource ProgressButtonPrimary}" />
+                            <Border Style="{StaticResource AlarmRow}">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                                        <Ellipse Fill="#EF6C00" Style="{StaticResource Dot}" />
+                                        <TextBlock
+                                            Margin="8,0,0,0"
+                                            VerticalAlignment="Center"
+                                            FontSize="14"
+                                            Foreground="#1A1A1A"
+                                            Text="HMI 链路中断" />
+                                    </StackPanel>
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        DockPanel.Dock="Right"
+                                        FontFamily="Consolas"
+                                        Style="{StaticResource Label}"
+                                        Text="14:30:22" />
+                                    <Border
+                                        Margin="0,0,8,0"
+                                        Background="#FFF3E0"
+                                        DockPanel.Dock="Right"
+                                        Style="{StaticResource Pill}">
+                                        <TextBlock
+                                            FontSize="12"
+                                            Foreground="#EF6C00"
+                                            Text="错误" />
+                                    </Border>
+                                </DockPanel>
+                            </Border>
 
-                <TextBlock
-                    Width="100"
-                    Height="30"
-                    Text="{Binding Mark}" />
-                <Button
-                    Width="200"
-                    Background="{Binding Content, Converter={StaticResource BoolToColorConverter}}"
-                    Command="{s:Action Execute}"
-                    Content="{Binding Mark}" />
+                            <Border Style="{StaticResource AlarmRow}">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                                        <Ellipse Fill="#F9A825" Style="{StaticResource Dot}" />
+                                        <TextBlock
+                                            Margin="8,0,0,0"
+                                            VerticalAlignment="Center"
+                                            FontSize="14"
+                                            Foreground="#1A1A1A"
+                                            Text="X7 输入超量程" />
+                                    </StackPanel>
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        DockPanel.Dock="Right"
+                                        FontFamily="Consolas"
+                                        Style="{StaticResource Label}"
+                                        Text="14:29:10" />
+                                    <Border
+                                        Margin="0,0,8,0"
+                                        Background="#FFFDE7"
+                                        DockPanel.Dock="Right"
+                                        Style="{StaticResource Pill}">
+                                        <TextBlock
+                                            FontSize="12"
+                                            Foreground="#F9A825"
+                                            Text="警告" />
+                                    </Border>
+                                </DockPanel>
+                            </Border>
 
-                <TextBox
-                    Width="100"
-                    Height="30"
-                    Margin="5"
-                    Text="{Binding Tag}" />
-            </StackPanel>
+                            <Border Style="{StaticResource AlarmRow}">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                                        <Ellipse Fill="#F9A825" Style="{StaticResource Dot}" />
+                                        <TextBlock
+                                            Margin="8,0,0,0"
+                                            VerticalAlignment="Center"
+                                            FontSize="14"
+                                            Foreground="#1A1A1A"
+                                            Text="CPU 负载偏高" />
+                                    </StackPanel>
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        DockPanel.Dock="Right"
+                                        FontFamily="Consolas"
+                                        Style="{StaticResource Label}"
+                                        Text="14:28:03" />
+                                    <Border
+                                        Margin="0,0,8,0"
+                                        Background="#FFFDE7"
+                                        DockPanel.Dock="Right"
+                                        Style="{StaticResource Pill}">
+                                        <TextBlock
+                                            FontSize="12"
+                                            Foreground="#F9A825"
+                                            Text="警告" />
+                                    </Border>
+                                </DockPanel>
+                            </Border>
 
+                            <Border Style="{StaticResource AlarmRow}">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                                        <Ellipse Fill="#1565C0" Style="{StaticResource Dot}" />
+                                        <TextBlock
+                                            Margin="8,0,0,0"
+                                            VerticalAlignment="Center"
+                                            FontSize="14"
+                                            Foreground="#1A1A1A"
+                                            Text="程序下载完成" />
+                                    </StackPanel>
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        DockPanel.Dock="Right"
+                                        FontFamily="Consolas"
+                                        Style="{StaticResource Label}"
+                                        Text="14:27:30" />
+                                    <Border
+                                        Margin="0,0,8,0"
+                                        Background="#E3F2FD"
+                                        DockPanel.Dock="Right"
+                                        Style="{StaticResource Pill}">
+                                        <TextBlock
+                                            FontSize="12"
+                                            Foreground="#1565C0"
+                                            Text="信息" />
+                                    </Border>
+                                </DockPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+
+            <!--  右：选中报警详情 + 操作  -->
+            <Border
+                Grid.Column="1"
+                Margin="6,0,0,0"
+                Style="{StaticResource Card}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!--  详情标题  -->
+                    <DockPanel Grid.Row="0" Margin="4,0,4,10">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Fill="#C62828" Style="{StaticResource Dot}" />
+                            <TextBlock
+                                Margin="8,0,0,0"
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SectionTitle}"
+                                Text="E-STOP 急停触发" />
+                        </StackPanel>
+                        <Border
+                            VerticalAlignment="Center"
+                            Background="#FFEBEE"
+                            DockPanel.Dock="Right"
+                            Style="{StaticResource Pill}">
+                            <TextBlock
+                                FontSize="12"
+                                Foreground="#C62828"
+                                Text="严重" />
+                        </Border>
+                    </DockPanel>
+
+                    <!--  详情字段  -->
+                    <Grid Grid.Row="1" Margin="4,0,4,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock
+                            Margin="0,0,12,8"
+                            Style="{StaticResource Label}"
+                            Text="报警码" />
+                        <TextBlock
+                            Grid.Column="1"
+                            Margin="0,0,0,8"
+                            Style="{StaticResource Value}"
+                            Text="ALM-0001" />
+
+                        <TextBlock
+                            Grid.Row="1"
+                            Margin="0,0,12,8"
+                            Style="{StaticResource Label}"
+                            Text="来源" />
+                        <TextBlock
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Margin="0,0,0,8"
+                            Style="{StaticResource Value}"
+                            Text="PLC / IO / 安全回路" />
+
+                        <TextBlock
+                            Grid.Row="2"
+                            Margin="0,0,12,8"
+                            Style="{StaticResource Label}"
+                            Text="发生时间" />
+                        <TextBlock
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            Margin="0,0,0,8"
+                            Style="{StaticResource Value}"
+                            Text="2024-06-12 14:32:08" />
+
+                        <TextBlock
+                            Grid.Row="3"
+                            Margin="0,0,12,8"
+                            Style="{StaticResource Label}"
+                            Text="确认状态" />
+                        <TextBlock
+                            Grid.Row="3"
+                            Grid.Column="1"
+                            Margin="0,0,0,8"
+                            FontFamily="Consolas"
+                            FontSize="15"
+                            Foreground="#C62828"
+                            Text="未确认" />
+
+                        <TextBlock
+                            Grid.Row="4"
+                            Margin="0,0,12,8"
+                            Style="{StaticResource Label}"
+                            Text="持续时长" />
+                        <TextBlock
+                            Grid.Row="4"
+                            Grid.Column="1"
+                            Margin="0,0,0,8"
+                            Style="{StaticResource Value}"
+                            Text="00:01:23" />
+
+                        <TextBlock
+                            Grid.Row="5"
+                            Margin="0,0,12,0"
+                            Style="{StaticResource Label}"
+                            Text="描述" />
+                        <TextBlock
+                            Grid.Row="5"
+                            Grid.Column="1"
+                            Style="{StaticResource Value}"
+                            Text="急停按钮被按下，所有轴已停止，输出已切断。请检查现场后复位。"
+                            TextWrapping="Wrap" />
+                    </Grid>
+
+                    <!--  操作按钮  -->
+                    <UniformGrid
+                        Grid.Row="2"
+                        Margin="0,12,0,0"
+                        Columns="3">
+                        <Button Content="确认报警" Style="{StaticResource AccentButton}" />
+                        <Button Content="复位" Style="{StaticResource FlatButton}" />
+                        <Button Content="查看来源" Style="{StaticResource FlatButton}" />
+                    </UniformGrid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!--  底部：级别统计 + 来源统计 + 筛选/导出  -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!--  级别统计  -->
+            <Border
+                Grid.Column="0"
+                Margin="0,0,6,0"
+                Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock
+                        Margin="0,0,0,8"
+                        Style="{StaticResource Label}"
+                        Text="级别统计" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock
+                            Margin="0,0,12,6"
+                            Style="{StaticResource Label}"
+                            Text="严重" />
+                        <TextBlock
+                            Grid.Column="1"
+                            Margin="0,0,0,6"
+                            FontFamily="Consolas"
+                            FontSize="15"
+                            Foreground="#C62828"
+                            Text="1" />
+
+                        <TextBlock
+                            Grid.Row="1"
+                            Margin="0,0,12,6"
+                            Style="{StaticResource Label}"
+                            Text="错误" />
+                        <TextBlock
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Margin="0,0,0,6"
+                            FontFamily="Consolas"
+                            FontSize="15"
+                            Foreground="#EF6C00"
+                            Text="2" />
+
+                        <TextBlock
+                            Grid.Row="2"
+                            Margin="0,0,12,6"
+                            Style="{StaticResource Label}"
+                            Text="警告" />
+                        <TextBlock
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            Margin="0,0,0,6"
+                            FontFamily="Consolas"
+                            FontSize="15"
+                            Foreground="#F9A825"
+                            Text="3" />
+
+                        <TextBlock
+                            Grid.Row="3"
+                            Style="{StaticResource Label}"
+                            Text="信息" />
+                        <TextBlock
+                            Grid.Row="3"
+                            Grid.Column="1"
+                            FontFamily="Consolas"
+                            FontSize="15"
+                            Foreground="#1565C0"
+                            Text="5" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!--  来源统计  -->
+            <Border
+                Grid.Column="1"
+                Margin="6,0,6,0"
+                Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock
+                        Margin="0,0,0,8"
+                        Style="{StaticResource Label}"
+                        Text="来源统计" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock
+                            Margin="0,0,12,6"
+                            Style="{StaticResource Label}"
+                            Text="PLC" />
+                        <TextBlock
+                            Grid.Column="1"
+                            Margin="0,0,0,6"
+                            Style="{StaticResource Value}"
+                            Text="3" />
+
+                        <TextBlock
+                            Grid.Row="1"
+                            Margin="0,0,12,6"
+                            Style="{StaticResource Label}"
+                            Text="轴" />
+                        <TextBlock
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Margin="0,0,0,6"
+                            Style="{StaticResource Value}"
+                            Text="2" />
+
+                        <TextBlock
+                            Grid.Row="2"
+                            Margin="0,0,12,6"
+                            Style="{StaticResource Label}"
+                            Text="IO" />
+                        <TextBlock
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            Margin="0,0,0,6"
+                            Style="{StaticResource Value}"
+                            Text="4" />
+
+                        <TextBlock
+                            Grid.Row="3"
+                            Style="{StaticResource Label}"
+                            Text="通信" />
+                        <TextBlock
+                            Grid.Row="3"
+                            Grid.Column="1"
+                            Style="{StaticResource Value}"
+                            Text="2" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!--  筛选与导出  -->
+            <Border
+                Grid.Column="2"
+                Margin="6,0,0,0"
+                Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock
+                        Margin="0,0,0,8"
+                        Style="{StaticResource Label}"
+                        Text="筛选与导出" />
+                    <UniformGrid Columns="2">
+                        <Button Content="全部确认" Style="{StaticResource FlatButton}" />
+                        <Button Content="全部复位" Style="{StaticResource FlatButton}" />
+                        <Button Content="历史报警" Style="{StaticResource FlatButton}" />
+                        <Button Content="导出 CSV" Style="{StaticResource AccentButton}" />
+                    </UniformGrid>
+                    <Button
+                        Margin="4,6,4,0"
+                        Content="清除已确认"
+                        Style="{StaticResource DangerButton}" />
+                </StackPanel>
+            </Border>
         </Grid>
     </Grid>
 </UserControl>

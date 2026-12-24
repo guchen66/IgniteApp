@@ -11,10 +11,10 @@
     mc:Ignorable="d">
     <UserControl.Resources>
         <Style x:Key="Txt" TargetType="TextBlock">
-            <Setter Property="Width" Value="60"/>
-            <Setter Property="MaxWidth" Value="60"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Width" Value="60" />
+            <Setter Property="MaxWidth" Value="60" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
         </Style>
     </UserControl.Resources>
     <UserControl.DataContext>
@@ -22,42 +22,90 @@
     </UserControl.DataContext>
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
         </Grid.RowDefinitions>
         <Grid>
             <Grid.RowDefinitions>
-                <RowDefinition/>
-                <RowDefinition/>
+                <RowDefinition />
+                <RowDefinition />
             </Grid.RowDefinitions>
-            <TextBlock Margin="5" Text="代理设置" FontSize="16" FontWeight="Bold" FontFamily="微软雅黑"/>
-            <Grid Grid.Row="1" Width="600" HorizontalAlignment="Left">
+            <TextBlock
+                Margin="5"
+                FontFamily="微软雅黑"
+                FontSize="16"
+                FontWeight="Bold"
+                Text="代理设置" />
+            <Grid
+                Grid.Row="1"
+                Width="600"
+                HorizontalAlignment="Left">
                 <Grid.RowDefinitions>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
+                    <RowDefinition />
+                    <RowDefinition />
+                    <RowDefinition />
+                    <RowDefinition />
                 </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
                 </Grid.ColumnDefinitions>
-                <TextBlock Text="类型" Style="{StaticResource Txt}" Margin="5" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center"/>
-                <TextBox  Margin="5" Grid.Row="0" Grid.Column="1" Text="{Binding NetSetItem.Type}"/>
-                <TextBlock Text="地址" Style="{StaticResource Txt}" Margin="5" Grid.Row="0" Grid.Column="2" VerticalAlignment="Center"/>
-                <TextBox  Margin="5" Grid.Row="0" Grid.Column="3" Text="{Binding NetSetItem.Address}"/>
-                <TextBlock Text="用户名" Style="{StaticResource Txt}" Margin="5" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center"/>
-                <TextBox  Margin="5" Grid.Row="1" Grid.Column="1" Text="{Binding NetSetItem.Account}"/>
-                <TextBlock Text="端口" Style="{StaticResource Txt}" Margin="5" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center"/>
-                <TextBox  Margin="5" Grid.Row="1" Grid.Column="3" Text="{Binding NetSetItem.Port}"/>
+                <TextBlock
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Margin="5"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource Txt}"
+                    Text="类型" />
+                <TextBox
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Margin="5"
+                    Text="{Binding NetSetItem.Type}" />
+                <TextBlock
+                    Grid.Row="0"
+                    Grid.Column="2"
+                    Margin="5"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource Txt}"
+                    Text="地址" />
+                <TextBox
+                    Grid.Row="0"
+                    Grid.Column="3"
+                    Margin="5"
+                    Text="{Binding NetSetItem.Address}" />
+                <TextBlock
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Margin="5"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource Txt}"
+                    Text="用户名" />
+                <TextBox
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Margin="5"
+                    Text="{Binding NetSetItem.Account}" />
+                <TextBlock
+                    Grid.Row="1"
+                    Grid.Column="2"
+                    Margin="5"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource Txt}"
+                    Text="端口" />
+                <TextBox
+                    Grid.Row="1"
+                    Grid.Column="3"
+                    Margin="5"
+                    Text="{Binding NetSetItem.Port}" />
             </Grid>
         </Grid>
-        <Separator Grid.Row="1"/>
-       
+        <Separator Grid.Row="1" />
+
     </Grid>
 </UserControl>

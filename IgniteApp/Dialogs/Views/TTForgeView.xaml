@@ -1,0 +1,894 @@
+﻿<Window
+    x:Class="IgniteApp.Dialogs.Views.TTForgeView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:IgniteApp.Dialogs.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="TT"
+    Width="900"
+    Height="750"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Window.Resources>
+        <!--  卡片  -->
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="#F7F7F7" />
+            <Setter Property="BorderBrush" Value="#D5D5D5" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="12" />
+        </Style>
+
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#666666" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+        <Style x:Key="Value" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#1A1A1A" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontFamily" Value="Consolas" />
+        </Style>
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#1A1A1A" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+
+        <!--  平按钮  -->
+        <Style x:Key="FlatButton" TargetType="Button">
+            <Setter Property="Background" Value="#E8E8E8" />
+            <Setter Property="Foreground" Value="#1A1A1A" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Height" Value="38" />
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#D8D8D8" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#C8C8C8" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style
+            x:Key="AccentButton"
+            BasedOn="{StaticResource FlatButton}"
+            TargetType="Button">
+            <Setter Property="Background" Value="#1565C0" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+
+        <!--  状态点  -->
+        <Style x:Key="Dot" TargetType="Ellipse">
+            <Setter Property="Width" Value="10" />
+            <Setter Property="Height" Value="10" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Fill" Value="#BDBDBD" />
+        </Style>
+
+        <!--  状态胶囊  -->
+        <Style x:Key="Pill" TargetType="Border">
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="8,2" />
+            <Setter Property="Background" Value="#E8E8E8" />
+        </Style>
+
+        <!--  TT 行（正常）  -->
+        <Style x:Key="TaktRow" TargetType="Border">
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="BorderBrush" Value="#E0E0E0" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="10,8" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+
+        <!--  TT 行（瓶颈/超标：红边）  -->
+        <Style
+            x:Key="TaktRowBad"
+            BasedOn="{StaticResource TaktRow}"
+            TargetType="Border">
+            <Setter Property="BorderBrush" Value="#C62828" />
+            <Setter Property="BorderThickness" Value="2" />
+        </Style>
+
+        <!--  列表表头  -->
+        <Style x:Key="HeaderCell" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#666666" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  顶部：TT 汇总  -->
+        <Border
+            Grid.Row="0"
+            Margin="0,0,0,12"
+            Style="{StaticResource Card}">
+            <DockPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        Style="{StaticResource SectionTitle}"
+                        Text="TT 节拍监控" />
+                    <TextBlock
+                        Margin="10,0,0,0"
+                        VerticalAlignment="Center"
+                        FontFamily="Consolas"
+                        FontSize="13"
+                        Foreground="#888888"
+                        Text="TAKT TIME" />
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Ellipse Fill="#1565C0" Style="{StaticResource Dot}" />
+                    <TextBlock
+                        Margin="6,0,16,0"
+                        VerticalAlignment="Center"
+                        FontSize="14"
+                        Foreground="#1565C0"
+                        Text="目标 TT 45.0 s" />
+                    <Ellipse Fill="#C62828" Style="{StaticResource Dot}" />
+                    <TextBlock
+                        Margin="6,0,16,0"
+                        VerticalAlignment="Center"
+                        FontSize="14"
+                        Foreground="#C62828"
+                        Text="瓶颈 装药 52.3 s" />
+                    <Ellipse Fill="#2E7D32" Style="{StaticResource Dot}" />
+                    <TextBlock
+                        Margin="6,0,0,0"
+                        VerticalAlignment="Center"
+                        FontSize="14"
+                        Foreground="#2E7D32"
+                        Text="达成率 89%" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!--  中部：工序 TT 列表  -->
+        <Border
+            Grid.Row="1"
+            Margin="0,0,0,12"
+            Style="{StaticResource Card}">
+            <DockPanel>
+                <DockPanel Margin="4,0,4,8" DockPanel.Dock="Top">
+                    <TextBlock Style="{StaticResource SectionTitle}" Text="各工序 TT" />
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Border Background="#E8F5E9" Style="{StaticResource Pill}">
+                            <TextBlock
+                                FontSize="12"
+                                Foreground="#2E7D32"
+                                Text="达成 6" />
+                        </Border>
+                        <Border Background="#FFF3E0" Style="{StaticResource Pill}">
+                            <TextBlock
+                                FontSize="12"
+                                Foreground="#EF6C00"
+                                Text="警戒 2" />
+                        </Border>
+                        <Border Background="#FFEBEE" Style="{StaticResource Pill}">
+                            <TextBlock
+                                FontSize="12"
+                                Foreground="#C62828"
+                                Text="超标 1" />
+                        </Border>
+                    </StackPanel>
+                </DockPanel>
+
+                <!--  表头  -->
+                <Grid Margin="10,0,10,6" DockPanel.Dock="Top">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40" />
+                        <ColumnDefinition Width="150" />
+                        <ColumnDefinition Width="90" />
+                        <ColumnDefinition Width="90" />
+                        <ColumnDefinition Width="90" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="90" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock
+                        Grid.Column="0"
+                        Style="{StaticResource HeaderCell}"
+                        Text="#" />
+                    <TextBlock
+                        Grid.Column="1"
+                        Style="{StaticResource HeaderCell}"
+                        Text="工序" />
+                    <TextBlock
+                        Grid.Column="2"
+                        Style="{StaticResource HeaderCell}"
+                        Text="当前 TT" />
+                    <TextBlock
+                        Grid.Column="3"
+                        Style="{StaticResource HeaderCell}"
+                        Text="目标 TT" />
+                    <TextBlock
+                        Grid.Column="4"
+                        Style="{StaticResource HeaderCell}"
+                        Text="偏差" />
+                    <TextBlock
+                        Grid.Column="5"
+                        Style="{StaticResource HeaderCell}"
+                        Text="进度" />
+                    <TextBlock
+                        Grid.Column="6"
+                        Style="{StaticResource HeaderCell}"
+                        Text="状态" />
+                </Grid>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <!--  1 上料：达成  -->
+                        <Border Style="{StaticResource TaktRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="40" />
+                                    <ColumnDefinition Width="150" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="90" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    Grid.Column="0"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Label}"
+                                    Text="1" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    FontSize="15"
+                                    Foreground="#1A1A1A"
+                                    Text="上料" />
+                                <TextBlock
+                                    Grid.Column="2"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Value}"
+                                    Text="38.5 s" />
+                                <TextBlock
+                                    Grid.Column="3"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Label}"
+                                    Text="45.0 s" />
+                                <TextBlock
+                                    Grid.Column="4"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="14"
+                                    Foreground="#2E7D32"
+                                    Text="-6.5 s" />
+                                <Border
+                                    Grid.Column="5"
+                                    Height="12"
+                                    Margin="0,0,12,0"
+                                    VerticalAlignment="Center"
+                                    Background="#E0E0E0"
+                                    ClipToBounds="True"
+                                    CornerRadius="4">
+                                    <Rectangle
+                                        Width="120"
+                                        HorizontalAlignment="Left"
+                                        Fill="#2E7D32"
+                                        RadiusX="4"
+                                        RadiusY="4" />
+                                </Border>
+                                <StackPanel
+                                    Grid.Column="6"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal">
+                                    <Ellipse Fill="#2E7D32" Style="{StaticResource Dot}" />
+                                    <TextBlock
+                                        Margin="6,0,0,0"
+                                        FontSize="13"
+                                        Foreground="#2E7D32"
+                                        Text="达成" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!--  2 电路板制造：达成  -->
+                        <Border Style="{StaticResource TaktRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="40" />
+                                    <ColumnDefinition Width="150" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="90" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    Grid.Column="0"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Label}"
+                                    Text="2" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    FontSize="15"
+                                    Foreground="#1A1A1A"
+                                    Text="电路板制造" />
+                                <TextBlock
+                                    Grid.Column="2"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Value}"
+                                    Text="43.2 s" />
+                                <TextBlock
+                                    Grid.Column="3"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Label}"
+                                    Text="45.0 s" />
+                                <TextBlock
+                                    Grid.Column="4"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="14"
+                                    Foreground="#2E7D32"
+                                    Text="-1.8 s" />
+                                <Border
+                                    Grid.Column="5"
+                                    Height="12"
+                                    Margin="0,0,12,0"
+                                    VerticalAlignment="Center"
+                                    Background="#E0E0E0"
+                                    ClipToBounds="True"
+                                    CornerRadius="4">
+                                    <Rectangle
+                                        Width="140"
+                                        HorizontalAlignment="Left"
+                                        Fill="#2E7D32"
+                                        RadiusX="4"
+                                        RadiusY="4" />
+                                </Border>
+                                <StackPanel
+                                    Grid.Column="6"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal">
+                                    <Ellipse Fill="#2E7D32" Style="{StaticResource Dot}" />
+                                    <TextBlock
+                                        Margin="6,0,0,0"
+                                        FontSize="13"
+                                        Foreground="#2E7D32"
+                                        Text="达成" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!--  3 电路板测试：达成  -->
+                        <Border Style="{StaticResource TaktRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="40" />
+                                    <ColumnDefinition Width="150" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="90" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    Grid.Column="0"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Label}"
+                                    Text="3" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    FontSize="15"
+                                    Foreground="#1A1A1A"
+                                    Text="电路板测试" />
+                                <TextBlock
+                                    Grid.Column="2"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Value}"
+                                    Text="41.0 s" />
+                                <TextBlock
+                                    Grid.Column="3"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Label}"
+                                    Text="45.0 s" />
+                                <TextBlock
+                                    Grid.Column="4"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="14"
+                                    Foreground="#2E7D32"
+                                    Text="-4.0 s" />
+                                <Border
+                                    Grid.Column="5"
+                                    Height="12"
+                                    Margin="0,0,12,0"
+                                    VerticalAlignment="Center"
+                                    Background="#E0E0E0"
+                                    ClipToBounds="True"
+                                    CornerRadius="4">
+                                    <Rectangle
+                                        Width="130"
+                                        HorizontalAlignment="Left"
+                                        Fill="#2E7D32"
+                                        RadiusX="4"
+                                        RadiusY="4" />
+                                </Border>
+                                <StackPanel
+                                    Grid.Column="6"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal">
+                                    <Ellipse Fill="#2E7D32" Style="{StaticResource Dot}" />
+                                    <TextBlock
+                                        Margin="6,0,0,0"
+                                        FontSize="13"
+                                        Foreground="#2E7D32"
+                                        Text="达成" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!--  4 组装：达成  -->
+                        <Border Style="{StaticResource TaktRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="40" />
+                                    <ColumnDefinition Width="150" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="90" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    Grid.Column="0"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Label}"
+                                    Text="4" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    FontSize="15"
+                                    Foreground="#1A1A1A"
+                                    Text="组装" />
+                                <TextBlock
+                                    Grid.Column="2"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Value}"
+                                    Text="44.1 s" />
+                                <TextBlock
+                                    Grid.Column="3"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Label}"
+                                    Text="45.0 s" />
+                                <TextBlock
+                                    Grid.Column="4"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="14"
+                                    Foreground="#2E7D32"
+                                    Text="-0.9 s" />
+                                <Border
+                                    Grid.Column="5"
+                                    Height="12"
+                                    Margin="0,0,12,0"
+                                    VerticalAlignment="Center"
+                                    Background="#E0E0E0"
+                                    ClipToBounds="True"
+                                    CornerRadius="4">
+                                    <Rectangle
+                                        Width="145"
+                                        HorizontalAlignment="Left"
+                                        Fill="#2E7D32"
+                                        RadiusX="4"
+                                        RadiusY="4" />
+                                </Border>
+                                <StackPanel
+                                    Grid.Column="6"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal">
+                                    <Ellipse Fill="#2E7D32" Style="{StaticResource Dot}" />
+                                    <TextBlock
+                                        Margin="6,0,0,0"
+                                        FontSize="13"
+                                        Foreground="#2E7D32"
+                                        Text="达成" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!--  5 装药：超标（瓶颈，红边）  -->
+                        <Border Style="{StaticResource TaktRowBad}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="40" />
+                                    <ColumnDefinition Width="150" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="90" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    Grid.Column="0"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Label}"
+                                    Text="5" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    FontSize="15"
+                                    FontWeight="Bold"
+                                    Foreground="#1A1A1A"
+                                    Text="装药" />
+                                <TextBlock
+                                    Grid.Column="2"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="15"
+                                    FontWeight="Bold"
+                                    Foreground="#C62828"
+                                    Text="52.3 s" />
+                                <TextBlock
+                                    Grid.Column="3"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Label}"
+                                    Text="45.0 s" />
+                                <TextBlock
+                                    Grid.Column="4"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="14"
+                                    Foreground="#C62828"
+                                    Text="+7.3 s" />
+                                <Border
+                                    Grid.Column="5"
+                                    Height="12"
+                                    Margin="0,0,12,0"
+                                    VerticalAlignment="Center"
+                                    Background="#E0E0E0"
+                                    ClipToBounds="True"
+                                    CornerRadius="4">
+                                    <Rectangle
+                                        Width="175"
+                                        HorizontalAlignment="Left"
+                                        Fill="#C62828"
+                                        RadiusX="4"
+                                        RadiusY="4" />
+                                </Border>
+                                <StackPanel
+                                    Grid.Column="6"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal">
+                                    <Ellipse Fill="#C62828" Style="{StaticResource Dot}" />
+                                    <TextBlock
+                                        Margin="6,0,0,0"
+                                        FontSize="13"
+                                        Foreground="#C62828"
+                                        Text="超标" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!--  6 密封：警戒  -->
+                        <Border Style="{StaticResource TaktRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="40" />
+                                    <ColumnDefinition Width="150" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="90" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    Grid.Column="0"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Label}"
+                                    Text="6" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    FontSize="15"
+                                    Foreground="#1A1A1A"
+                                    Text="密封" />
+                                <TextBlock
+                                    Grid.Column="2"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Value}"
+                                    Text="46.8 s" />
+                                <TextBlock
+                                    Grid.Column="3"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Label}"
+                                    Text="45.0 s" />
+                                <TextBlock
+                                    Grid.Column="4"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="14"
+                                    Foreground="#EF6C00"
+                                    Text="+1.8 s" />
+                                <Border
+                                    Grid.Column="5"
+                                    Height="12"
+                                    Margin="0,0,12,0"
+                                    VerticalAlignment="Center"
+                                    Background="#E0E0E0"
+                                    ClipToBounds="True"
+                                    CornerRadius="4">
+                                    <Rectangle
+                                        Width="155"
+                                        HorizontalAlignment="Left"
+                                        Fill="#EF6C00"
+                                        RadiusX="4"
+                                        RadiusY="4" />
+                                </Border>
+                                <StackPanel
+                                    Grid.Column="6"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal">
+                                    <Ellipse Fill="#EF6C00" Style="{StaticResource Dot}" />
+                                    <TextBlock
+                                        Margin="6,0,0,0"
+                                        FontSize="13"
+                                        Foreground="#EF6C00"
+                                        Text="警戒" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!--  7 安全测试：警戒  -->
+                        <Border Style="{StaticResource TaktRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="40" />
+                                    <ColumnDefinition Width="150" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="90" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    Grid.Column="0"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Label}"
+                                    Text="7" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    FontSize="15"
+                                    Foreground="#1A1A1A"
+                                    Text="安全测试" />
+                                <TextBlock
+                                    Grid.Column="2"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Value}"
+                                    Text="46.2 s" />
+                                <TextBlock
+                                    Grid.Column="3"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Label}"
+                                    Text="45.0 s" />
+                                <TextBlock
+                                    Grid.Column="4"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="14"
+                                    Foreground="#EF6C00"
+                                    Text="+1.2 s" />
+                                <Border
+                                    Grid.Column="5"
+                                    Height="12"
+                                    Margin="0,0,12,0"
+                                    VerticalAlignment="Center"
+                                    Background="#E0E0E0"
+                                    ClipToBounds="True"
+                                    CornerRadius="4">
+                                    <Rectangle
+                                        Width="150"
+                                        HorizontalAlignment="Left"
+                                        Fill="#EF6C00"
+                                        RadiusX="4"
+                                        RadiusY="4" />
+                                </Border>
+                                <StackPanel
+                                    Grid.Column="6"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal">
+                                    <Ellipse Fill="#EF6C00" Style="{StaticResource Dot}" />
+                                    <TextBlock
+                                        Margin="6,0,0,0"
+                                        FontSize="13"
+                                        Foreground="#EF6C00"
+                                        Text="警戒" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!--  8 装箱：达成  -->
+                        <Border Style="{StaticResource TaktRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="40" />
+                                    <ColumnDefinition Width="150" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="90" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    Grid.Column="0"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Label}"
+                                    Text="8" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    FontSize="15"
+                                    Foreground="#1A1A1A"
+                                    Text="装箱" />
+                                <TextBlock
+                                    Grid.Column="2"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Value}"
+                                    Text="39.0 s" />
+                                <TextBlock
+                                    Grid.Column="3"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Label}"
+                                    Text="45.0 s" />
+                                <TextBlock
+                                    Grid.Column="4"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="14"
+                                    Foreground="#2E7D32"
+                                    Text="-6.0 s" />
+                                <Border
+                                    Grid.Column="5"
+                                    Height="12"
+                                    Margin="0,0,12,0"
+                                    VerticalAlignment="Center"
+                                    Background="#E0E0E0"
+                                    ClipToBounds="True"
+                                    CornerRadius="4">
+                                    <Rectangle
+                                        Width="120"
+                                        HorizontalAlignment="Left"
+                                        Fill="#2E7D32"
+                                        RadiusX="4"
+                                        RadiusY="4" />
+                                </Border>
+                                <StackPanel
+                                    Grid.Column="6"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal">
+                                    <Ellipse Fill="#2E7D32" Style="{StaticResource Dot}" />
+                                    <TextBlock
+                                        Margin="6,0,0,0"
+                                        FontSize="13"
+                                        Foreground="#2E7D32"
+                                        Text="达成" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!--  9 下料：达成  -->
+                        <Border Style="{StaticResource TaktRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="40" />
+                                    <ColumnDefinition Width="150" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="90" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    Grid.Column="0"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Label}"
+                                    Text="9" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    FontSize="15"
+                                    Foreground="#1A1A1A"
+                                    Text="下料" />
+                                <TextBlock
+                                    Grid.Column="2"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Value}"
+                                    Text="37.8 s" />
+                                <TextBlock
+                                    Grid.Column="3"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource Label}"
+                                    Text="45.0 s" />
+                                <TextBlock
+                                    Grid.Column="4"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="14"
+                                    Foreground="#2E7D32"
+                                    Text="-7.2 s" />
+                                <Border
+                                    Grid.Column="5"
+                                    Height="12"
+                                    Margin="0,0,12,0"
+                                    VerticalAlignment="Center"
+                                    Background="#E0E0E0"
+                                    ClipToBounds="True"
+                                    CornerRadius="4">
+                                    <Rectangle
+                                        Width="115"
+                                        HorizontalAlignment="Left"
+                                        Fill="#2E7D32"
+                                        RadiusX="4"
+                                        RadiusY="4" />
+                                </Border>
+                                <StackPanel
+                                    Grid.Column="6"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal">
+                                    <Ellipse Fill="#2E7D32" Style="{StaticResource Dot}" />
+                                    <TextBlock
+                                        Margin="6,0,0,0"
+                                        FontSize="13"
+                                        Foreground="#2E7D32"
+                                        Text="达成" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!--  底部：瓶颈摘要 + 操作  -->
+        <Border Grid.Row="2" Style="{StaticResource Card}">
+            <DockPanel>
+                <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                    <Ellipse Fill="#C62828" Style="{StaticResource Dot}" />
+                    <TextBlock
+                        Margin="6,0,20,0"
+                        VerticalAlignment="Center"
+                        FontSize="14"
+                        Foreground="#C62828"
+                        Text="当前瓶颈：装药 52.3 s（超出目标 7.3 s）" />
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        Style="{StaticResource Label}"
+                        Text="其余工序均达标或处于警戒范围。" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button Content="刷新" Style="{StaticResource FlatButton}" />
+                    <Button Content="导出 TT 报表" Style="{StaticResource AccentButton}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

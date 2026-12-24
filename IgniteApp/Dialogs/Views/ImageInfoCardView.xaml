@@ -17,7 +17,7 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!-- 信息区域：每行是一个两列 Grid，左列固定标签、右列自适应内容 -->
+        <!--  信息区域：每行是一个两列 Grid，左列固定标签、右列自适应内容  -->
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
@@ -29,7 +29,7 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <!-- 文件名称 -->
+            <!--  文件名称  -->
             <Grid Grid.Row="0" Margin="0,0,0,10">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="100" />
@@ -45,12 +45,12 @@
                 <TextBox
                     Grid.Column="1"
                     Height="28"
-                    IsReadOnly="True"
                     FontSize="14"
+                    IsReadOnly="True"
                     Text="{Binding FileName}" />
             </Grid>
 
-            <!-- 文件路径 -->
+            <!--  文件路径  -->
             <Grid Grid.Row="1" Margin="0,0,0,10">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="100" />
@@ -66,12 +66,12 @@
                 <TextBox
                     Grid.Column="1"
                     Height="28"
-                    IsReadOnly="True"
                     FontSize="12"
+                    IsReadOnly="True"
                     Text="{Binding FilePath}" />
             </Grid>
 
-            <!-- 文件大小 -->
+            <!--  文件大小  -->
             <Grid Grid.Row="2" Margin="0,0,0,10">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="100" />
@@ -87,12 +87,12 @@
                 <TextBox
                     Grid.Column="1"
                     Height="28"
-                    IsReadOnly="True"
                     FontSize="14"
+                    IsReadOnly="True"
                     Text="{Binding FileSize}" />
             </Grid>
 
-            <!-- 图像尺寸 -->
+            <!--  图像尺寸  -->
             <Grid Grid.Row="3" Margin="0,0,0,10">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="100" />
@@ -108,12 +108,12 @@
                 <TextBox
                     Grid.Column="1"
                     Height="28"
-                    IsReadOnly="True"
                     FontSize="14"
+                    IsReadOnly="True"
                     Text="{Binding ImageSize}" />
             </Grid>
 
-            <!-- 像素格式 -->
+            <!--  像素格式  -->
             <Grid Grid.Row="4" Margin="0,0,0,10">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="100" />
@@ -129,12 +129,12 @@
                 <TextBox
                     Grid.Column="1"
                     Height="28"
-                    IsReadOnly="True"
                     FontSize="14"
+                    IsReadOnly="True"
                     Text="{Binding PixelFormat}" />
             </Grid>
 
-            <!-- 创建时间 -->
+            <!--  创建时间  -->
             <Grid Grid.Row="5" Margin="0,0,0,10">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="100" />
@@ -150,12 +150,12 @@
                 <TextBox
                     Grid.Column="1"
                     Height="28"
-                    IsReadOnly="True"
                     FontSize="14"
+                    IsReadOnly="True"
                     Text="{Binding CreateTime, StringFormat='yyyy-MM-dd HH:mm:ss', TargetNullValue='—'}" />
             </Grid>
 
-            <!-- 更新时间 -->
+            <!--  更新时间  -->
             <Grid Grid.Row="6">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="100" />
@@ -171,22 +171,22 @@
                 <TextBox
                     Grid.Column="1"
                     Height="28"
-                    IsReadOnly="True"
                     FontSize="14"
+                    IsReadOnly="True"
                     Text="{Binding UpdateTime, StringFormat='yyyy-MM-dd HH:mm:ss', TargetNullValue='—'}" />
             </Grid>
         </Grid>
 
-        <!-- 底部按钮 -->
+        <!--  底部按钮  -->
         <Grid Grid.Row="1" Margin="0,20,0,0">
             <Button
                 Width="100"
                 Height="32"
+                Padding="0,4"
                 HorizontalAlignment="Center"
                 Command="{s:Action ExecuteBack}"
                 Content="关闭"
-                FontSize="14"
-                Padding="0,4" />
+                FontSize="14" />
         </Grid>
     </Grid>
 </Window>

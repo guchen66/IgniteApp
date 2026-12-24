@@ -16,45 +16,43 @@
     mc:Ignorable="d">
     <UserControl.Resources>
         <Style x:Key="CardBorder" TargetType="Border">
-            <Setter Property="Background" Value="#F7F7F7"/>
-            <Setter Property="BorderBrush" Value="#D5D5D5"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="8"/>
-            <Setter Property="Padding" Value="12"/>
+            <Setter Property="Background" Value="#F7F7F7" />
+            <Setter Property="BorderBrush" Value="#D5D5D5" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="12" />
         </Style>
         <Style x:Key="LabelText" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#666666"/>
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="FontFamily" Value="Microsoft YaHei"/>
+            <Setter Property="Foreground" Value="#666666" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontFamily" Value="Microsoft YaHei" />
         </Style>
         <Style x:Key="ValueText" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#1A1A1A"/>
-            <Setter Property="FontSize" Value="15"/>
-            <Setter Property="FontFamily" Value="Microsoft YaHei"/>
+            <Setter Property="Foreground" Value="#1A1A1A" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontFamily" Value="Microsoft YaHei" />
         </Style>
         <Style x:Key="FlatButton" TargetType="Button">
-            <Setter Property="Background" Value="#E8E8E8"/>
-            <Setter Property="Foreground" Value="#1A1A1A"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="FontFamily" Value="Microsoft YaHei"/>
-            <Setter Property="Height" Value="40"/>
-            <Setter Property="Margin" Value="4"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="#E8E8E8" />
+            <Setter Property="Foreground" Value="#1A1A1A" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontFamily" Value="Microsoft YaHei" />
+            <Setter Property="Height" Value="40" />
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}"
-                                CornerRadius="5">
-                            <ContentPresenter HorizontalAlignment="Center"
-                                              VerticalAlignment="Center"/>
+                        <Border Background="{TemplateBinding Background}" CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#D8D8D8"/>
+                                <Setter Property="Background" Value="#D8D8D8" />
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter Property="Background" Value="#C8C8C8"/>
+                                <Setter Property="Background" Value="#C8C8C8" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -65,267 +63,432 @@
 
     <Grid Margin="14">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!-- 顶部横条 -->
-        <Border Grid.Row="0" Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+        <!--  顶部横条  -->
+        <Border
+            Grid.Row="0"
+            Margin="0,0,0,12"
+            Style="{StaticResource CardBorder}">
             <DockPanel>
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="温湿度计" Foreground="#1A1A1A"
-                               FontSize="18" FontWeight="Bold" FontFamily="Microsoft YaHei"
-                               VerticalAlignment="Center"/>
-                    <TextBlock Text="TH-220" Foreground="#888888" FontSize="13"
-                               FontFamily="Consolas" VerticalAlignment="Center"
-                               Margin="10,0,0,0"/>
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        FontFamily="Microsoft YaHei"
+                        FontSize="18"
+                        FontWeight="Bold"
+                        Foreground="#1A1A1A"
+                        Text="温湿度计" />
+                    <TextBlock
+                        Margin="10,0,0,0"
+                        VerticalAlignment="Center"
+                        FontFamily="Consolas"
+                        FontSize="13"
+                        Foreground="#888888"
+                        Text="TH-220" />
                 </StackPanel>
-                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
-                    <Ellipse Width="10" Height="10" Fill="#2E7D32" VerticalAlignment="Center"/>
-                    <TextBlock Text="在线" Foreground="#2E7D32" FontSize="14"
-                               FontFamily="Microsoft YaHei" VerticalAlignment="Center"
-                               Margin="6,0,18,0"/>
-                    <TextBlock Text="舒适" Foreground="#2E7D32" FontSize="14"
-                               FontWeight="Bold" FontFamily="Microsoft YaHei"
-                               VerticalAlignment="Center" Margin="0,0,18,0"/>
-                    <TextBlock Text="2026-12-23 10:30:00" Style="{StaticResource LabelText}"
-                               FontFamily="Consolas" VerticalAlignment="Center"/>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Ellipse
+                        Width="10"
+                        Height="10"
+                        VerticalAlignment="Center"
+                        Fill="#2E7D32" />
+                    <TextBlock
+                        Margin="6,0,18,0"
+                        VerticalAlignment="Center"
+                        FontFamily="Microsoft YaHei"
+                        FontSize="14"
+                        Foreground="#2E7D32"
+                        Text="在线" />
+                    <TextBlock
+                        Margin="0,0,18,0"
+                        VerticalAlignment="Center"
+                        FontFamily="Microsoft YaHei"
+                        FontSize="14"
+                        FontWeight="Bold"
+                        Foreground="#2E7D32"
+                        Text="舒适" />
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        FontFamily="Consolas"
+                        Style="{StaticResource LabelText}"
+                        Text="2026-12-23 10:30:00" />
                 </StackPanel>
             </DockPanel>
         </Border>
 
-        <!-- 主内容区 -->
+        <!--  主内容区  -->
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="420"/>
-                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="420" />
+                <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <!-- 左侧：环形温度刻度盘 + 湿度条 -->
-            <Border Grid.Column="0" Style="{StaticResource CardBorder}" Margin="0,0,12,0">
+            <!--  左侧：环形温度刻度盘 + 湿度条  -->
+            <Border
+                Grid.Column="0"
+                Margin="0,0,12,0"
+                Style="{StaticResource CardBorder}">
                 <Grid>
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="*"/>
-                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
-                    <!-- 环形刻度盘 -->
-                    <Viewbox Grid.Row="0" Stretch="Uniform" Margin="0,4,0,0">
+                    <!--  环形刻度盘  -->
+                    <Viewbox
+                        Grid.Row="0"
+                        Margin="0,4,0,0"
+                        Stretch="Uniform">
                         <Grid Width="360" Height="360">
-                            <!-- 外圈背景弧：270度，从 -225 到 45 -->
-                            <Path Stroke="#E0E0E0" StrokeThickness="22"
-                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round"
-                                  Data="M 62,270 A 150,150 0 1 1 298,270"/>
-                            <!-- 当前值弧：约 60% 位置，温度 24.5/50 -->
-                            <Path Stroke="#1565C0" StrokeThickness="22"
-                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round"
-                                  Data="M 62,270 A 150,150 0 0 1 262,120"/>
-                            <!-- 刻度文字 -->
-                            <TextBlock Text="0" Foreground="#999999" FontSize="14"
-                                       FontFamily="Consolas"
-                                       HorizontalAlignment="Left" VerticalAlignment="Bottom"
-                                       Margin="40,0,0,52"/>
-                            <TextBlock Text="50" Foreground="#999999" FontSize="14"
-                                       FontFamily="Consolas"
-                                       HorizontalAlignment="Right" VerticalAlignment="Bottom"
-                                       Margin="0,0,40,52"/>
-                            <TextBlock Text="25" Foreground="#999999" FontSize="14"
-                                       FontFamily="Consolas"
-                                       HorizontalAlignment="Center" VerticalAlignment="Top"
-                                       Margin="0,14,0,0"/>
-                            <!-- 中心数值 -->
-                            <StackPanel HorizontalAlignment="Center"
-                                        VerticalAlignment="Center" Margin="0,20,0,0">
-                                <StackPanel Orientation="Horizontal"
-                                            HorizontalAlignment="Center">
-                                    <TextBlock Text="24.5" Foreground="#000000"
-                                               FontSize="72" FontWeight="Bold"
-                                               FontFamily="Consolas"/>
-                                    <TextBlock Text="°C" Foreground="#1565C0"
-                                               FontSize="28" FontWeight="Bold"
-                                               FontFamily="Consolas"
-                                               VerticalAlignment="Bottom"
-                                               Margin="4,0,0,12"/>
+                            <!--  外圈背景弧：270度，从 -225 到 45  -->
+                            <Path
+                                Data="M 62,270 A 150,150 0 1 1 298,270"
+                                Stroke="#E0E0E0"
+                                StrokeEndLineCap="Round"
+                                StrokeStartLineCap="Round"
+                                StrokeThickness="22" />
+                            <!--  当前值弧：约 60% 位置，温度 24.5/50  -->
+                            <Path
+                                Data="M 62,270 A 150,150 0 0 1 262,120"
+                                Stroke="#1565C0"
+                                StrokeEndLineCap="Round"
+                                StrokeStartLineCap="Round"
+                                StrokeThickness="22" />
+                            <!--  刻度文字  -->
+                            <TextBlock
+                                Margin="40,0,0,52"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Bottom"
+                                FontFamily="Consolas"
+                                FontSize="14"
+                                Foreground="#999999"
+                                Text="0" />
+                            <TextBlock
+                                Margin="0,0,40,52"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Bottom"
+                                FontFamily="Consolas"
+                                FontSize="14"
+                                Foreground="#999999"
+                                Text="50" />
+                            <TextBlock
+                                Margin="0,14,0,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Top"
+                                FontFamily="Consolas"
+                                FontSize="14"
+                                Foreground="#999999"
+                                Text="25" />
+                            <!--  中心数值  -->
+                            <StackPanel
+                                Margin="0,20,0,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center">
+                                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                    <TextBlock
+                                        FontFamily="Consolas"
+                                        FontSize="72"
+                                        FontWeight="Bold"
+                                        Foreground="#000000"
+                                        Text="24.5" />
+                                    <TextBlock
+                                        Margin="4,0,0,12"
+                                        VerticalAlignment="Bottom"
+                                        FontFamily="Consolas"
+                                        FontSize="28"
+                                        FontWeight="Bold"
+                                        Foreground="#1565C0"
+                                        Text="°C" />
                                 </StackPanel>
-                                <TextBlock Text="温度" Style="{StaticResource LabelText}"
-                                           HorizontalAlignment="Center"
-                                           Margin="0,2,0,0"/>
+                                <TextBlock
+                                    Margin="0,2,0,0"
+                                    HorizontalAlignment="Center"
+                                    Style="{StaticResource LabelText}"
+                                    Text="温度" />
                             </StackPanel>
                         </Grid>
                     </Viewbox>
 
-                    <!-- 湿度条 -->
+                    <!--  湿度条  -->
                     <StackPanel Grid.Row="1" Margin="8,4,8,0">
                         <DockPanel>
-                            <TextBlock Text="湿度" Style="{StaticResource LabelText}"
-                                       VerticalAlignment="Center"/>
-                            <TextBlock Text="58 %RH" Foreground="#1A1A1A"
-                                       FontSize="20" FontWeight="Bold"
-                                       FontFamily="Consolas"
-                                       DockPanel.Dock="Right"/>
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource LabelText}"
+                                Text="湿度" />
+                            <TextBlock
+                                DockPanel.Dock="Right"
+                                FontFamily="Consolas"
+                                FontSize="20"
+                                FontWeight="Bold"
+                                Foreground="#1A1A1A"
+                                Text="58 %RH" />
                         </DockPanel>
-                        <ProgressBar Value="58" Maximum="100" Height="12"
-                                     Foreground="#0288D1" Background="#E0E0E0"
-                                     BorderThickness="0" Margin="0,6,0,0"/>
+                        <ProgressBar
+                            Height="12"
+                            Margin="0,6,0,0"
+                            Background="#E0E0E0"
+                            BorderThickness="0"
+                            Foreground="#0288D1"
+                            Maximum="100"
+                            Value="58" />
                         <DockPanel Margin="0,4,0,0">
-                            <TextBlock Text="干燥" Style="{StaticResource LabelText}"
-                                       FontSize="11"/>
-                            <TextBlock Text="舒适 40-70%" Foreground="#2E7D32"
-                                       FontSize="11" FontFamily="Microsoft YaHei"
-                                       HorizontalAlignment="Center"/>
-                            <TextBlock Text="潮湿" Style="{StaticResource LabelText}"
-                                       FontSize="11" DockPanel.Dock="Right"/>
+                            <TextBlock
+                                FontSize="11"
+                                Style="{StaticResource LabelText}"
+                                Text="干燥" />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                FontFamily="Microsoft YaHei"
+                                FontSize="11"
+                                Foreground="#2E7D32"
+                                Text="舒适 40-70%" />
+                            <TextBlock
+                                DockPanel.Dock="Right"
+                                FontSize="11"
+                                Style="{StaticResource LabelText}"
+                                Text="潮湿" />
                         </DockPanel>
                     </StackPanel>
                 </Grid>
             </Border>
 
-            <!-- 右侧：参数卡片 -->
+            <!--  右侧：参数卡片  -->
             <StackPanel Grid.Column="1">
-                <!-- 温度与湿度卡片 -->
+                <!--  温度与湿度卡片  -->
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
 
-                    <Border Grid.Column="0" Style="{StaticResource CardBorder}"
-                            Margin="0,0,6,12">
+                    <Border
+                        Grid.Column="0"
+                        Margin="0,0,6,12"
+                        Style="{StaticResource CardBorder}">
                         <StackPanel>
-                            <TextBlock Text="温度" Style="{StaticResource LabelText}"/>
-                            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                                <TextBlock Text="24.5" Foreground="#1A1A1A"
-                                           FontSize="34" FontWeight="Bold"
-                                           FontFamily="Consolas"/>
-                                <TextBlock Text="°C" Foreground="#666666"
-                                           FontSize="18" FontFamily="Consolas"
-                                           VerticalAlignment="Bottom" Margin="4,0,0,6"/>
+                            <TextBlock Style="{StaticResource LabelText}" Text="温度" />
+                            <StackPanel Margin="0,6,0,0" Orientation="Horizontal">
+                                <TextBlock
+                                    FontFamily="Consolas"
+                                    FontSize="34"
+                                    FontWeight="Bold"
+                                    Foreground="#1A1A1A"
+                                    Text="24.5" />
+                                <TextBlock
+                                    Margin="4,0,0,6"
+                                    VerticalAlignment="Bottom"
+                                    FontFamily="Consolas"
+                                    FontSize="18"
+                                    Foreground="#666666"
+                                    Text="°C" />
                             </StackPanel>
-                            <TextBlock Text="最高 26.1  ·  最低 22.3"
-                                       Style="{StaticResource LabelText}"
-                                       Margin="0,6,0,0"/>
+                            <TextBlock
+                                Margin="0,6,0,0"
+                                Style="{StaticResource LabelText}"
+                                Text="最高 26.1  ·  最低 22.3" />
                         </StackPanel>
                     </Border>
 
-                    <Border Grid.Column="1" Style="{StaticResource CardBorder}"
-                            Margin="6,0,0,12">
+                    <Border
+                        Grid.Column="1"
+                        Margin="6,0,0,12"
+                        Style="{StaticResource CardBorder}">
                         <StackPanel>
-                            <TextBlock Text="相对湿度" Style="{StaticResource LabelText}"/>
-                            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                                <TextBlock Text="58" Foreground="#1A1A1A"
-                                           FontSize="34" FontWeight="Bold"
-                                           FontFamily="Consolas"/>
-                                <TextBlock Text="%RH" Foreground="#666666"
-                                           FontSize="18" FontFamily="Consolas"
-                                           VerticalAlignment="Bottom" Margin="4,0,0,6"/>
+                            <TextBlock Style="{StaticResource LabelText}" Text="相对湿度" />
+                            <StackPanel Margin="0,6,0,0" Orientation="Horizontal">
+                                <TextBlock
+                                    FontFamily="Consolas"
+                                    FontSize="34"
+                                    FontWeight="Bold"
+                                    Foreground="#1A1A1A"
+                                    Text="58" />
+                                <TextBlock
+                                    Margin="4,0,0,6"
+                                    VerticalAlignment="Bottom"
+                                    FontFamily="Consolas"
+                                    FontSize="18"
+                                    Foreground="#666666"
+                                    Text="%RH" />
                             </StackPanel>
-                            <TextBlock Text="最高 62  ·  最低 51"
-                                       Style="{StaticResource LabelText}"
-                                       Margin="0,6,0,0"/>
+                            <TextBlock
+                                Margin="0,6,0,0"
+                                Style="{StaticResource LabelText}"
+                                Text="最高 62  ·  最低 51" />
                         </StackPanel>
                     </Border>
                 </Grid>
 
-                <!-- 舒适度与露点 -->
-                <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                <!--  舒适度与露点  -->
+                <Border Margin="0,0,0,12" Style="{StaticResource CardBorder}">
                     <Grid>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0">
-                            <TextBlock Text="舒适度" Style="{StaticResource LabelText}"/>
-                            <TextBlock Text="舒适" Foreground="#2E7D32"
-                                       FontSize="20" FontWeight="Bold"
-                                       FontFamily="Microsoft YaHei" Margin="0,4,0,0"/>
+                            <TextBlock Style="{StaticResource LabelText}" Text="舒适度" />
+                            <TextBlock
+                                Margin="0,4,0,0"
+                                FontFamily="Microsoft YaHei"
+                                FontSize="20"
+                                FontWeight="Bold"
+                                Foreground="#2E7D32"
+                                Text="舒适" />
                         </StackPanel>
                         <StackPanel Grid.Column="1">
-                            <TextBlock Text="露点" Style="{StaticResource LabelText}"/>
-                            <TextBlock Text="15.8 °C" Style="{StaticResource ValueText}"
-                                       FontFamily="Consolas" Margin="0,4,0,0"/>
+                            <TextBlock Style="{StaticResource LabelText}" Text="露点" />
+                            <TextBlock
+                                Margin="0,4,0,0"
+                                FontFamily="Consolas"
+                                Style="{StaticResource ValueText}"
+                                Text="15.8 °C" />
                         </StackPanel>
                         <StackPanel Grid.Column="2">
-                            <TextBlock Text="热指数" Style="{StaticResource LabelText}"/>
-                            <TextBlock Text="23.9 °C" Style="{StaticResource ValueText}"
-                                       FontFamily="Consolas" Margin="0,4,0,0"/>
+                            <TextBlock Style="{StaticResource LabelText}" Text="热指数" />
+                            <TextBlock
+                                Margin="0,4,0,0"
+                                FontFamily="Consolas"
+                                Style="{StaticResource ValueText}"
+                                Text="23.9 °C" />
                         </StackPanel>
                     </Grid>
                 </Border>
 
-                <!-- 告警阈值 -->
+                <!--  告警阈值  -->
                 <Border Style="{StaticResource CardBorder}">
                     <StackPanel>
-                        <TextBlock Text="告警阈值" Style="{StaticResource LabelText}"
-                                   Margin="0,0,0,8"/>
+                        <TextBlock
+                            Margin="0,0,0,8"
+                            Style="{StaticResource LabelText}"
+                            Text="告警阈值" />
                         <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
-                            <TextBlock Text="温度上限" Style="{StaticResource LabelText}"
-                                       VerticalAlignment="Center" Margin="0,0,8,8"/>
-                            <TextBox Grid.Column="1" Text="30.0" Height="30"
-                                     VerticalContentAlignment="Center"
-                                     HorizontalContentAlignment="Center"
-                                     FontFamily="Consolas" Margin="0,0,12,8"/>
-                            <TextBlock Grid.Column="2" Text="温度下限"
-                                       Style="{StaticResource LabelText}"
-                                       VerticalAlignment="Center" Margin="0,0,8,8"/>
-                            <TextBox Grid.Column="3" Text="18.0" Height="30"
-                                     VerticalContentAlignment="Center"
-                                     HorizontalContentAlignment="Center"
-                                     FontFamily="Consolas" Margin="0,0,0,8"/>
-                            <TextBlock Grid.Row="1" Text="湿度上限"
-                                       Style="{StaticResource LabelText}"
-                                       VerticalAlignment="Center" Margin="0,0,8,0"/>
-                            <TextBox Grid.Row="1" Grid.Column="1" Text="70" Height="30"
-                                     VerticalContentAlignment="Center"
-                                     HorizontalContentAlignment="Center"
-                                     FontFamily="Consolas" Margin="0,0,12,0"/>
-                            <TextBlock Grid.Row="1" Grid.Column="2" Text="湿度下限"
-                                       Style="{StaticResource LabelText}"
-                                       VerticalAlignment="Center" Margin="0,0,8,0"/>
-                            <TextBox Grid.Row="1" Grid.Column="3" Text="40" Height="30"
-                                     VerticalContentAlignment="Center"
-                                     HorizontalContentAlignment="Center"
-                                     FontFamily="Consolas"/>
+                            <TextBlock
+                                Margin="0,0,8,8"
+                                VerticalAlignment="Center"
+                                Style="{StaticResource LabelText}"
+                                Text="温度上限" />
+                            <TextBox
+                                Grid.Column="1"
+                                Height="30"
+                                Margin="0,0,12,8"
+                                HorizontalContentAlignment="Center"
+                                VerticalContentAlignment="Center"
+                                FontFamily="Consolas"
+                                Text="30.0" />
+                            <TextBlock
+                                Grid.Column="2"
+                                Margin="0,0,8,8"
+                                VerticalAlignment="Center"
+                                Style="{StaticResource LabelText}"
+                                Text="温度下限" />
+                            <TextBox
+                                Grid.Column="3"
+                                Height="30"
+                                Margin="0,0,0,8"
+                                HorizontalContentAlignment="Center"
+                                VerticalContentAlignment="Center"
+                                FontFamily="Consolas"
+                                Text="18.0" />
+                            <TextBlock
+                                Grid.Row="1"
+                                Margin="0,0,8,0"
+                                VerticalAlignment="Center"
+                                Style="{StaticResource LabelText}"
+                                Text="湿度上限" />
+                            <TextBox
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                Height="30"
+                                Margin="0,0,12,0"
+                                HorizontalContentAlignment="Center"
+                                VerticalContentAlignment="Center"
+                                FontFamily="Consolas"
+                                Text="70" />
+                            <TextBlock
+                                Grid.Row="1"
+                                Grid.Column="2"
+                                Margin="0,0,8,0"
+                                VerticalAlignment="Center"
+                                Style="{StaticResource LabelText}"
+                                Text="湿度下限" />
+                            <TextBox
+                                Grid.Row="1"
+                                Grid.Column="3"
+                                Height="30"
+                                HorizontalContentAlignment="Center"
+                                VerticalContentAlignment="Center"
+                                FontFamily="Consolas"
+                                Text="40" />
                         </Grid>
                     </StackPanel>
                 </Border>
             </StackPanel>
         </Grid>
 
-        <!-- 底部栏 -->
-        <Border Grid.Row="2" Style="{StaticResource CardBorder}" Margin="0,12,0,0">
+        <!--  底部栏  -->
+        <Border
+            Grid.Row="2"
+            Margin="0,12,0,0"
+            Style="{StaticResource CardBorder}">
             <DockPanel>
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="刷新间隔" Style="{StaticResource LabelText}"
-                               VerticalAlignment="Center" Margin="0,0,8,0"/>
-                    <ComboBox SelectedIndex="0" Width="90" Height="30"
-                              VerticalContentAlignment="Center">
-                        <ComboBoxItem Content="1 秒"/>
-                        <ComboBoxItem Content="5 秒"/>
-                        <ComboBoxItem Content="10 秒"/>
+                    <TextBlock
+                        Margin="0,0,8,0"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource LabelText}"
+                        Text="刷新间隔" />
+                    <ComboBox
+                        Width="90"
+                        Height="30"
+                        VerticalContentAlignment="Center"
+                        SelectedIndex="0">
+                        <ComboBoxItem Content="1 秒" />
+                        <ComboBoxItem Content="5 秒" />
+                        <ComboBoxItem Content="10 秒" />
                     </ComboBox>
-                    <TextBlock Text="单位" Style="{StaticResource LabelText}"
-                               VerticalAlignment="Center" Margin="20,0,8,0"/>
-                    <RadioButton Content="°C" IsChecked="True" Foreground="#1A1A1A"
-                                 FontFamily="Microsoft YaHei" VerticalAlignment="Center"
-                                 Margin="0,0,12,0"/>
-                    <RadioButton Content="°F" Foreground="#1A1A1A"
-                                 FontFamily="Microsoft YaHei" VerticalAlignment="Center"/>
+                    <TextBlock
+                        Margin="20,0,8,0"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource LabelText}"
+                        Text="单位" />
+                    <RadioButton
+                        Margin="0,0,12,0"
+                        VerticalAlignment="Center"
+                        Content="°C"
+                        FontFamily="Microsoft YaHei"
+                        Foreground="#1A1A1A"
+                        IsChecked="True" />
+                    <RadioButton
+                        VerticalAlignment="Center"
+                        Content="°F"
+                        FontFamily="Microsoft YaHei"
+                        Foreground="#1A1A1A" />
                 </StackPanel>
-                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
-                    <Button Content="记录清零" Style="{StaticResource FlatButton}" Width="100"/>
-                    <Button Content="导出数据" Style="{StaticResource FlatButton}" Width="100"/>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button
+                        Width="100"
+                        Content="记录清零"
+                        Style="{StaticResource FlatButton}" />
+                    <Button
+                        Width="100"
+                        Content="导出数据"
+                        Style="{StaticResource FlatButton}" />
                 </StackPanel>
             </DockPanel>
         </Border>

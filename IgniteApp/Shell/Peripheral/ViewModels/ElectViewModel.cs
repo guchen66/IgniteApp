@@ -95,6 +95,8 @@ namespace IgniteApp.Shell.Peripheral.ViewModels
         public ICommand CheckCommand { get; set; }
         public ICommand CheckPriceCommand { get; set; }
 
+        public ICommand StartMonitorCommand {  get; set; }
+
         public string PageTitle => DisplayName;
 
         public ElectViewModel(IContentAccess contentAccess)
@@ -106,6 +108,7 @@ namespace IgniteApp.Shell.Peripheral.ViewModels
             };
             CheckCommand = MinidaoCommand.Create(ExecuteCheck);
             CheckPriceCommand = MinidaoCommand.Create(ExecuteCheckPrice);
+            StartMonitorCommand = MinidaoCommand.Create<ElectricityModel>(StartMonitor);
             _electricityMotion = new ElectricityMotion();
             _electricityMotion.StateChanged += OnStateChanged;
         }

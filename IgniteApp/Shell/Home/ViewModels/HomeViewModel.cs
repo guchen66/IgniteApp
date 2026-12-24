@@ -86,9 +86,9 @@ namespace IgniteApp.Shell.Home.ViewModels
         //    base.ActivateItem(item);
         //}
 
+        
         protected override void OnViewLoaded()
         {
-
             ScreenExtensions.TryActivate(this);
         }
         /// <summary>

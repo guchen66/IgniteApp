@@ -32,8 +32,8 @@
             <TextBox
                 Width="100"
                 Margin="10,0,10,0"
-                HorizontalContentAlignment="Center"
                 VerticalAlignment="Center"
+                HorizontalContentAlignment="Center"
                 Text="{Binding PageText, UpdateSourceTrigger=PropertyChanged}">
                 <TextBox.InputBindings>
                     <!--  回车跳转到输入页码，越界则不动作  -->

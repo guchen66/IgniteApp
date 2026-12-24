@@ -1,30 +1,35 @@
-﻿<UserControl x:Class="IgniteApp.Shell.Set.Views.SystemSetView"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:IgniteApp.Shell.Set.Views"
-             xmlns:hc="https://handyorg.github.io/handycontrol"
-             mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+﻿<UserControl
+    x:Class="IgniteApp.Shell.Set.Views.SystemSetView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:local="clr-namespace:IgniteApp.Shell.Set.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
     <UserControl.Resources>
         <DataTemplate x:Key="SysDetail" DataType="hc:TabItem">
             <StackPanel>
-                <ContentControl Content="{Binding CurrentView}"/>
+                <ContentControl Content="{Binding CurrentView}" />
             </StackPanel>
         </DataTemplate>
     </UserControl.Resources>
     <Grid>
-        <hc:TabControl ItemsSource="{Binding SystemLists}" SelectedItem="{Binding SystemItem,Mode=OneWay}" Name="tab">
+        <hc:TabControl
+            Name="tab"
+            ItemsSource="{Binding SystemLists}"
+            SelectedItem="{Binding SystemItem, Mode=OneWay}">
             <hc:TabControl.ItemTemplate>
                 <DataTemplate>
-                    <TextBlock Text="{Binding Name}"/>
+                    <TextBlock Text="{Binding Name}" />
                 </DataTemplate>
             </hc:TabControl.ItemTemplate>
             <TabControl.ContentTemplate>
-                <!-- 直接使用资源中的DataTemplate -->
-                <StaticResource ResourceKey="SysDetail"/>
+                <!--  直接使用资源中的DataTemplate  -->
+                <StaticResource ResourceKey="SysDetail" />
             </TabControl.ContentTemplate>
-        </hc:TabControl>  
+        </hc:TabControl>
     </Grid>
 </UserControl>

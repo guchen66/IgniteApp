@@ -1,6 +1,7 @@
-﻿using IT.Tangdao.Framework.Abstractions.Navigation;
-using IT.Tangdao.Framework.Extensions;
+﻿using IgniteApp.Shell.Peripheral.Models;
+using IT.Tangdao.Framework.Abstractions.Navigation;
 using IT.Tangdao.Framework.Commands;
+using IT.Tangdao.Framework.Extensions;
 using Stylet;
 using System;
 using System.ComponentModel;
@@ -51,7 +52,6 @@ namespace IgniteApp.Shell.Peripheral.ViewModels
         public int PageCount => Group?.PageCount ?? 0;
 
         private readonly ITangdaoRouterGroup _group;
-
         public PowerSupplyViewModel(ITangdaoRouter router)
         {
             Router = router;

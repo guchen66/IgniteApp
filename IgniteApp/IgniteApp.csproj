@@ -244,11 +244,14 @@
     <Compile Include="Dialogs\ViewModels\GlobalPhotoViewModel.cs" />
     <Compile Include="Dialogs\ViewModels\ImageInfoCardViewModel.cs" />
     <Compile Include="Dialogs\ViewModels\LoadPrePhotoViewModel.cs" />
+    <Compile Include="Dialogs\ViewModels\MaterialLedgerViewModel.cs" />
+    <Compile Include="Dialogs\ViewModels\SafeDoorViewModel.cs" />
     <Compile Include="Dialogs\ViewModels\SafePopupViewModel.cs" />
     <Compile Include="Dialogs\ViewModels\SaveFormatViewModel.cs" />
     <Compile Include="Dialogs\ViewModels\SetCalibrationParameterViewModel.cs" />
     <Compile Include="Dialogs\ViewModels\TakePhotoViewModel.cs" />
     <Compile Include="Dialogs\ViewModels\TestViewModel.cs" />
+    <Compile Include="Dialogs\ViewModels\TTForgeViewModel.cs" />
     <Compile Include="Dialogs\Views\AddRecipeView.xaml.cs">
       <DependentUpon>AddRecipeView.xaml</DependentUpon>
     </Compile>
@@ -267,6 +270,12 @@
     <Compile Include="Dialogs\Views\LoadPrePhotoView.xaml.cs">
       <DependentUpon>LoadPrePhotoView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Dialogs\Views\MaterialLedgerView.xaml.cs">
+      <DependentUpon>MaterialLedgerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Views\SafeDoorView.xaml.cs">
+      <DependentUpon>SafeDoorView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Dialogs\Views\SafePopupView.xaml.cs">
       <DependentUpon>SafePopupView.xaml</DependentUpon>
     </Compile>
@@ -281,6 +290,9 @@
     </Compile>
     <Compile Include="Dialogs\Views\TestView.xaml.cs">
       <DependentUpon>TestView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Views\TTForgeView.xaml.cs">
+      <DependentUpon>TTForgeView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Events\CloseAlarmPopupEvent.cs" />
     <Compile Include="Events\CloseRegisterEvent.cs" />
@@ -317,12 +329,8 @@
     </Compile>
     <Compile Include="Shell\Footer\Models\FooterItem.cs" />
     <Compile Include="Shell\Footer\ViewModels\FooterViewModel.cs" />
-    <Compile Include="Shell\Footer\ViewModels\TTForgeViewModel.cs" />
     <Compile Include="Shell\Footer\Views\FooterView.xaml.cs">
       <DependentUpon>FooterView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Shell\Footer\Views\TTForgeView.xaml.cs">
-      <DependentUpon>TTForgeView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Shell\Header\Models\HeaderItem.cs" />
     <Compile Include="Shell\Header\ViewModels\HeaderViewModel.cs" />
@@ -595,6 +603,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Assets\Styles\IgniteDataGridStyleBase.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Assets\Styles\IgniteListStyleBase.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -647,6 +659,14 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Dialogs\Views\MaterialLedgerView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Dialogs\Views\SafeDoorView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Dialogs\Views\SafePopupView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -667,15 +687,15 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Dialogs\Views\TTForgeView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Shell\Aside\Views\AsideView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Shell\Footer\Views\FooterView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Shell\Footer\Views\TTForgeView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

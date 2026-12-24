@@ -71,11 +71,10 @@ namespace IgniteApp.Shell.Footer.ViewModels
         private readonly IActionTable _actionTable;
         private readonly ITangdaoPublisher _tangdaoPublisher;
 
-        public FooterViewModel(IWindowManager windowManager, Func<TTForgeViewModel> viewModelFactory, IContentAccess contentAccess, IActionTable actionTable, ITangdaoPublisher tangdaoPublisher)
+        public FooterViewModel(IWindowManager windowManager, IContentAccess contentAccess, IActionTable actionTable, ITangdaoPublisher tangdaoPublisher)
         {
             // _plcProvider = plcProvider;
             _windowManager = windowManager;
-            _viewModelFactory = viewModelFactory;
             _contentAccess = contentAccess;
 
             _actionTable = actionTable;
@@ -97,7 +96,6 @@ namespace IgniteApp.Shell.Footer.ViewModels
             //         .Subscribe(ex => MessageBox.Show(ex.Message));
             // QueryServerStatus();
 
-            TangdaoWeakEvent.Instance.OnHandlerTableReceived += Instance_OnHandlerTableReceived;
         }
 
         private void Instance_OnHandlerTableReceived(object sender, HandlerTableEventArgs e)
@@ -109,12 +107,6 @@ namespace IgniteApp.Shell.Footer.ViewModels
                 handler?.Invoke(result);               // 执行父之前注册的逻辑
             }
         }
-
-        private void ExecuteOpen()
-        {
-            MessageBox.Show("打开弹窗");
-        }
-
         #endregion
 
         //private async Task CheckPlcStatusAsync()
@@ -192,69 +184,15 @@ namespace IgniteApp.Shell.Footer.ViewModels
             TangdaoMessenger.Instance.NotifyObserverByKey("LightViewModel", Context);
         }
 
-        public void TestWindow()
-        {
-            Logger.WriteLocal($"FooterViewModel测试：{_actionTable.GetActionInfo().Count}");
-            _actionTable.Register("Open", x =>
-            {
-                if (x.Result == ActionStatus.Success)
-                {
-                    MessageBox.Show("成功返回");
-                    Logger.WriteLocal($"FooterViewModel测试弹窗成功返回后：{_actionTable.GetActionInfo().Count}");
-                }
-            });
-            _windowManager.ShowDialog(TestViewModel);
-            Logger.WriteLocal($"FooterViewModel测试打开后：{_actionTable.GetActionInfo().Count}");
-        }
 
-        public void Test()
-        {
-            _windowManager.ShowWindow(TTForgeViewModel);
-        }
-
-
-
-        public void OpenEQP()
-        {
-        }
 
         [Inject]
-        public TestViewModel TestViewModel { get; set; }
+        public SafeDoorViewModel SafeDoorViewModel { get; set; }
+        [Inject]
+        public TTForgeViewModel TTForgeViewModel { get; set; }
 
         [Inject]
-        public ImageInfoCardViewModel ImageInfoCardViewModel { get; set; }
-
-        [Inject]
-        public TTForgeViewModel TTForgeViewModel;
-
-        private readonly Func<TTForgeViewModel> _viewModelFactory;
-
-        public void OpenTTView()
-        {
-            var win = TTForgeViewModel.View as Window;
-
-            // 首次创建
-            if (win == null)
-            {
-                _windowManager.ShowWindow(TTForgeViewModel);
-                Logger.Info("FooterViewModel打开");
-                return;
-            }
-
-            // 已存在但未显示 → 恢复显示
-            if (!win.IsVisible)
-            {
-                win.Show();
-                win.Activate();
-                Logger.Info("FooterViewModel显示");
-                return;
-            }
-
-            // 可见 → 隐藏
-            win.Hide();
-            Logger.Info("FooterViewModel隐藏");
-        }
-
+        public MaterialLedgerViewModel MaterialLedgerViewModel { get; set; }
 
         [Inject]
         public GlobalPhotoViewModel GlobalPhotoViewModel { get; set; }
@@ -293,6 +231,84 @@ namespace IgniteApp.Shell.Footer.ViewModels
 
             // 5. 尝试获取焦点（双重保险）
             win.Focus();
+        }
+
+        /// <summary>
+        /// 打开安全门
+        /// </summary>
+        public void OpenSafeDoor()
+        {
+            var win = SafeDoorViewModel.View as Window;
+
+            // 首次创建
+            if (win == null)
+            {
+                _windowManager.ShowWindow(SafeDoorViewModel);
+                return;
+            }
+
+            // 已存在但未显示 → 恢复显示
+            if (!win.IsVisible)
+            {
+                win.Show();
+                win.Activate();
+                return;
+            }
+
+            // 可见 → 隐藏
+            win.Hide();
+        }
+
+        /// <summary>
+        /// 打开TT界面
+        /// </summary>
+        public void OpenTT()
+        {
+            var win = TTForgeViewModel.View as Window;
+
+            // 首次创建
+            if (win == null)
+            {
+                _windowManager.ShowWindow(TTForgeViewModel);
+                return;
+            }
+
+            // 已存在但未显示 → 恢复显示
+            if (!win.IsVisible)
+            {
+                win.Show();
+                win.Activate();
+                return;
+            }
+
+            // 可见 → 隐藏
+            win.Hide();
+        }
+
+        /// <summary>
+        /// 打开帐料界面
+        /// </summary>
+        public void OpenMaterialLedger()
+        {
+            var win = MaterialLedgerViewModel.View as Window;
+
+            // 首次创建
+            if (win == null)
+            {
+                _windowManager.ShowWindow(MaterialLedgerViewModel);
+                return;
+            }
+
+            // 已存在但未显示 → 恢复显示
+            if (!win.IsVisible)
+            {
+                win.Show();
+                win.Activate();
+                return;
+            }
+
+            // 可见 → 隐藏
+            win.Hide();
         }
 
         #region --命令--

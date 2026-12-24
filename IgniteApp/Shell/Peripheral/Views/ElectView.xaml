@@ -6,7 +6,7 @@
     xmlns:converter="clr-namespace:IT.Tangdao.Framework.Converters.Wpf;assembly=IT.Tangdao.Framework"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="clr-namespace:IgniteApp.Shell.Peripheral.Views"
-    xmlns:marup="clr-namespace:IT.Tangdao.Framework.Markup;assembly=IT.Tangdao.Framework"
+    xmlns:markup="clr-namespace:IT.Tangdao.Framework.Markup;assembly=IT.Tangdao.Framework"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:s="https://github.com/canton7/Stylet"
     xmlns:sys="clr-namespace:System;assembly=mscorlib"
@@ -29,6 +29,8 @@
         <DataGrid
             Name="dataGrid"
             AutoGenerateColumns="False"
+            CellStyle="{StaticResource CenterDataGridCellStyle}"
+            ColumnHeaderStyle="{StaticResource CenterColumnHeaderStyle}"
             IsReadOnly="True"
             ItemsSource="{Binding ELectModelList}"
             RowDetailsVisibilityMode="Collapsed"
@@ -40,11 +42,11 @@
                 </Style>
             </DataGrid.RowStyle>
             <DataGrid.Columns>
-                <DataGridTextColumn Binding="{Binding Id}" Header="Id" />
-                <DataGridTextColumn Binding="{Binding Name}" Header="电流表名称" />
-                <DataGridTextColumn Binding="{Binding CurrentValue}" Header="当前电流" />
-                <DataGridTextColumn Binding="{Binding Range}" Header="最大量程" />
-                <DataGridTextColumn Binding="{Binding Status, Converter={StaticResource SingleStateToBoolConverter}}" Header="状态" />
+                <DataGridTextColumn Width="80" Binding="{Binding Id}" Header="Id" ElementStyle="{StaticResource CellValueTextStyle}"/>
+                <DataGridTextColumn Width="120" Binding="{Binding Name}" Header="电流表名称" ElementStyle="{StaticResource CellValueTextStyle}"/>
+                <DataGridTextColumn Width="120" Binding="{Binding CurrentValue}" Header="当前电流" ElementStyle="{StaticResource CellValueTextStyle}"/>
+                <DataGridTextColumn Width="120" Binding="{Binding Range}" Header="最大量程" ElementStyle="{StaticResource CellValueTextStyle}"/>
+                <DataGridTextColumn Width="120" Binding="{Binding Status, Converter={StaticResource SingleStateToBoolConverter}}" Header="状态" ElementStyle="{StaticResource CellValueTextStyle}"/>
                 <DataGridTemplateColumn Header="操作">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
@@ -52,7 +54,7 @@
                                 <Button
                                     Width="100"
                                     Margin="0,0,5,0"
-                                    Command="{s:Action StartMonitor}"
+                                    Command="{markup:RelativeBinding Path=DataContext.StartMonitorCommand}"
                                     CommandParameter="{Binding}"
                                     Content="开启监控"
                                     IsEnabled="{Binding IsSelected}" />
@@ -118,7 +120,7 @@
                             Width="200"
                             Height="30"
                             Margin="5,30,0,0"
-                            Command="{Binding CheckCommand}"
+                            Command="{Binding CheckCommand}" 
                             Content="检测" />
 
                         <Button
@@ -128,7 +130,10 @@
                             Content="{Binding Tag}" />
                     </StackPanel>
                     <StackPanel>
-                        <TextBox Text="{Binding StatusMessage}" Width="200" Height="30" />
+                        <TextBox
+                            Width="200"
+                            Height="30"
+                            Text="{Binding StatusMessage}" />
                     </StackPanel>
                 </WrapPanel>
             </TabItem>
@@ -166,7 +171,7 @@
             VerticalAlignment="Top"
             Style="{StaticResource CustomStatusBarStyle}">
             <StatusBarItem>
-                <TextBlock Text="{marup:BoolToStringMode Binding={Binding BoolValue}, FalseValue='{x:Static textStatus:TextStatus.Falied}', TrueValue='{x:Static textStatus:TextStatus.Sucess}'}" />
+                <TextBlock Text="{markup:BoolToStringMode Binding={Binding BoolValue}, FalseValue='{x:Static textStatus:TextStatus.Falied}', TrueValue='{x:Static textStatus:TextStatus.Sucess}'}" />
             </StatusBarItem>
         </StatusBar>
     </Grid>

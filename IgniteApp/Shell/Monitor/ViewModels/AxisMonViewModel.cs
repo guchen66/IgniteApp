@@ -30,7 +30,7 @@ namespace IgniteApp.Shell.Monitor.ViewModels
         {
             AxisMonItems = new BindableCollection<AxisMonItem>()
             {
-                new AxisMonItem(){Id=1,Name="123",Status=string.Empty,CreateTime=DateTime.Now,Remark="备注"},
+                new AxisMonItem(){Id=1,Name="1288888888883",Status=string.Empty,CreateTime=DateTime.Now,Remark="备注"},
             };
             this.Bind(viewModel => viewModel.SelectItem, (obj, sender) => DoExecute());
 

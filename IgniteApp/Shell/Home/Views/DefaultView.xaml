@@ -22,7 +22,8 @@
 
             <ContextMenu
                 x:Key="ImageContextMenu"
-                Background="{x:Null}" DataContext="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource Self}}"
+                Background="{x:Null}"
+                DataContext="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource Self}}"
                 Foreground="White">
                 <MenuItem
                     Width="120"
@@ -107,12 +108,30 @@
         </Grid.RowDefinitions>
 
         <UniformGrid Columns="3" Rows="2">
-            <Image Tag="{Binding ImageContextMenuViewModel}" ContextMenu="{StaticResource ImageContextMenu}" Source="{Binding ImageURI, Converter={StaticResource ImageURIConverter}}" />
-            <Image Tag="{Binding ImageContextMenuViewModel}" ContextMenu="{StaticResource ImageContextMenu}" Source="{Binding ImageURI, Converter={StaticResource ImageURIConverter}}" />
-            <Image Tag="{Binding ImageContextMenuViewModel}" ContextMenu="{StaticResource ImageContextMenu}" Source="{Binding ImageURI, Converter={StaticResource ImageURIConverter}}" />
-            <Image Tag="{Binding ImageContextMenuViewModel}" ContextMenu="{StaticResource ImageContextMenu}" Source="{Binding ImageURI, Converter={StaticResource ImageURIConverter}}" />
-            <Image Tag="{Binding ImageContextMenuViewModel}" ContextMenu="{StaticResource ImageContextMenu}" Source="{Binding ImageURI, Converter={StaticResource ImageURIConverter}}" />
-            <Image Tag="{Binding ImageContextMenuViewModel}" ContextMenu="{StaticResource ImageContextMenu}" Source="{Binding ImageURI, Converter={StaticResource ImageURIConverter}}" />
+            <Image
+                ContextMenu="{StaticResource ImageContextMenu}"
+                Source="{Binding ImageURI, Converter={StaticResource ImageURIConverter}}"
+                Tag="{Binding ImageContextMenuViewModel}" />
+            <Image
+                ContextMenu="{StaticResource ImageContextMenu}"
+                Source="{Binding ImageURI, Converter={StaticResource ImageURIConverter}}"
+                Tag="{Binding ImageContextMenuViewModel}" />
+            <Image
+                ContextMenu="{StaticResource ImageContextMenu}"
+                Source="{Binding ImageURI, Converter={StaticResource ImageURIConverter}}"
+                Tag="{Binding ImageContextMenuViewModel}" />
+            <Image
+                ContextMenu="{StaticResource ImageContextMenu}"
+                Source="{Binding ImageURI, Converter={StaticResource ImageURIConverter}}"
+                Tag="{Binding ImageContextMenuViewModel}" />
+            <Image
+                ContextMenu="{StaticResource ImageContextMenu}"
+                Source="{Binding ImageURI, Converter={StaticResource ImageURIConverter}}"
+                Tag="{Binding ImageContextMenuViewModel}" />
+            <Image
+                ContextMenu="{StaticResource ImageContextMenu}"
+                Source="{Binding ImageURI, Converter={StaticResource ImageURIConverter}}"
+                Tag="{Binding ImageContextMenuViewModel}" />
         </UniformGrid>
         <Grid Grid.Row="1">
             <StackPanel Orientation="Horizontal">
@@ -241,7 +260,7 @@
                             <TextBlock Text="备注" />
                             <TextBlock Text="{Binding ProductDto.Remark}" />
                             <TextBlock Text="更新时间" />
-                            <TextBlock Text="{Binding ProductDto.UpdateTime,StringFormat='yyyy/MM/dd/HH/mm/ss'}" />
+                            <TextBlock Text="{Binding ProductDto.UpdateTime, StringFormat='yyyy/MM/dd/HH/mm/ss'}" />
                         </UniformGrid>
                     </GroupBox>
                     <GroupBox Grid.Column="1" Header="生产信息统计">

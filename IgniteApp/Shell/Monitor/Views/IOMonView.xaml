@@ -11,204 +11,591 @@
     d:DesignHeight="450"
     d:DesignWidth="800"
     mc:Ignorable="d">
-    <Grid>
+    <UserControl.Resources>
+        <!--  卡片  -->
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="#F7F7F7" />
+            <Setter Property="BorderBrush" Value="#D5D5D5" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="12" />
+        </Style>
+
+        <!--  标签 / 值  -->
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#666666" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+        <Style x:Key="Value" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#1A1A1A" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontFamily" Value="Consolas" />
+        </Style>
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#1A1A1A" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+
+        <!--  平按钮  -->
+        <Style x:Key="FlatButton" TargetType="Button">
+            <Setter Property="Background" Value="#E8E8E8" />
+            <Setter Property="Foreground" Value="#1A1A1A" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Height" Value="38" />
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#D8D8D8" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#C8C8C8" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style
+            x:Key="AccentButton"
+            BasedOn="{StaticResource FlatButton}"
+            TargetType="Button">
+            <Setter Property="Background" Value="#1565C0" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+
+        <!--  IO 状态指示点  -->
+        <Style x:Key="IoDot" TargetType="Ellipse">
+            <Setter Property="Width" Value="12" />
+            <Setter Property="Height" Value="12" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Fill" Value="#BDBDBD" />
+        </Style>
+
+        <!--  单个 IO 点卡片  -->
+        <Style x:Key="IoCell" TargetType="Border">
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="BorderBrush" Value="#E0E0E0" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="10,8" />
+            <Setter Property="Margin" Value="4" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="14">
         <Grid.RowDefinitions>
-            <RowDefinition Height="auto" />
-            <RowDefinition />
-            <RowDefinition />
-            <RowDefinition Height="auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
-        <Grid>
+
+        <!--  顶部：标题 + 连接/运行状态  -->
+        <Border
+            Grid.Row="0"
+            Margin="0,0,0,12"
+            Style="{StaticResource Card}">
+            <DockPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        Style="{StaticResource SectionTitle}"
+                        Text="IO 状态监控" />
+                    <TextBlock
+                        Margin="10,0,0,0"
+                        VerticalAlignment="Center"
+                        FontFamily="Consolas"
+                        FontSize="13"
+                        Foreground="#888888"
+                        Text="PLC-IO" />
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Ellipse
+                        Width="10"
+                        Height="10"
+                        VerticalAlignment="Center"
+                        Fill="#2E7D32" />
+                    <TextBlock
+                        Margin="6,0,16,0"
+                        VerticalAlignment="Center"
+                        FontSize="14"
+                        Foreground="#2E7D32"
+                        Text="已连接" />
+                    <Ellipse
+                        Width="10"
+                        Height="10"
+                        VerticalAlignment="Center"
+                        Fill="#2E7D32" />
+                    <TextBlock
+                        Margin="6,0,16,0"
+                        VerticalAlignment="Center"
+                        FontSize="14"
+                        Foreground="#2E7D32"
+                        Text="运行中" />
+                    <Ellipse
+                        Width="10"
+                        Height="10"
+                        VerticalAlignment="Center"
+                        Fill="#BDBDBD" />
+                    <TextBlock
+                        Margin="6,0,0,0"
+                        VerticalAlignment="Center"
+                        FontSize="14"
+                        Foreground="#666666"
+                        Text="无报警" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!--  中部：DI / DO 点阵  -->
+        <Grid Grid.Row="1" Margin="0,0,0,12">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="80" />
-                <ColumnDefinition Width="200" />
-                <ColumnDefinition />
-                <ColumnDefinition />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <TextBlock Margin="10,10" Text="筛选" />
-            <ComboBox
-                x:Name="com"
-                Grid.Column="1"
-                ItemsSource="{markup:OptionItemsSource}"
-                SelectedIndex="0" />
-            <TextBlock Text="" />
-        </Grid>
-        <DataGrid
-            Name="down"
-            Grid.Row="1"
-            Margin="5"
-            VerticalAlignment="Top"
-            AlternationCount="2"
-            AutoGenerateColumns="False"
-            CanUserAddRows="False"
-            CanUserReorderColumns="False"
-            CanUserResizeColumns="False"
-            CanUserResizeRows="False"
-            CanUserSortColumns="False"
-            IsReadOnly="True"
-            ItemsSource="{Binding IOMonItems}"
-            RowHeaderWidth="0"
-            SelectionMode="Single">
-            <DataGrid.Columns>
-                <DataGridTextColumn
-                    Width="150"
-                    Binding="{Binding Id}"
-                    Header="Id" />
 
-                <DataGridTextColumn
-                    Width="120"
-                    Binding="{Binding Name}"
-                    Header="名称" />
+            <!--  数字量输入 DI  -->
+            <Border
+                Grid.Column="0"
+                Margin="0,0,6,0"
+                Style="{StaticResource Card}">
+                <DockPanel>
+                    <TextBlock
+                        Margin="4,0,0,10"
+                        DockPanel.Dock="Top"
+                        Style="{StaticResource SectionTitle}"
+                        Text="数字量输入 (DI)" />
 
-                <DataGridTextColumn
-                    Width="*"
-                    Binding="{Binding Status}"
-                    Header="状态" />
-
-                <DataGridTextColumn
-                    Width="120"
-                    Binding="{Binding Remark}"
-                    Header="注释" />
-
-                <!--<DataGridTextColumn
-                    Width="120"
-                    Binding="{Binding CreateTime, StringFormat='yyyy/MM/dd'}"
-                    Header="创建日期" />
-
-                <DataGridTemplateColumn Width="200" Header="操作">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <StackPanel
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center"
-                                Orientation="Horizontal">
-                                <Button
-                                    Width="70"
-                                    Margin="0,0,15,0"
-                                    Background="LightGreen"
-                                    Command="{Binding DataContext.UpdateUserCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}}"
-                                    CommandParameter="{Binding Id}"
-                                    Content="修改"
-                                    FontSize="14"
-                                    Foreground="Black" />
-                                <Button
-                                    Width="70"
-                                    Background="Red"
-                                    Command="{Binding DataContext.DelUserCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}}"
-                                    CommandParameter="{Binding Id}"
-                                    Content="删除"
-                                    FontSize="14"
-                                    Foreground="Black" />
+                    <UniformGrid Columns="4" Rows="4">
+                        <!--  每格：通道名 + 状态点 + 状态文字  -->
+                        <Border Style="{StaticResource IoCell}">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Fill="#2E7D32" Style="{StaticResource IoDot}" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    Style="{StaticResource Label}"
+                                    Text="X0" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="13"
+                                    Foreground="#2E7D32"
+                                    Text="ON" />
                             </StackPanel>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>-->
-            </DataGrid.Columns>
-        </DataGrid>
+                        </Border>
+                        <Border Style="{StaticResource IoCell}">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Style="{StaticResource IoDot}" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    Style="{StaticResource Label}"
+                                    Text="X1" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="13"
+                                    Foreground="#666666"
+                                    Text="OFF" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource IoCell}">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Fill="#2E7D32" Style="{StaticResource IoDot}" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    Style="{StaticResource Label}"
+                                    Text="X2" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="13"
+                                    Foreground="#2E7D32"
+                                    Text="ON" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource IoCell}">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Style="{StaticResource IoDot}" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    Style="{StaticResource Label}"
+                                    Text="X3" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="13"
+                                    Foreground="#666666"
+                                    Text="OFF" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource IoCell}">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Style="{StaticResource IoDot}" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    Style="{StaticResource Label}"
+                                    Text="X4" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="13"
+                                    Foreground="#666666"
+                                    Text="OFF" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource IoCell}">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Fill="#2E7D32" Style="{StaticResource IoDot}" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    Style="{StaticResource Label}"
+                                    Text="X5" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="13"
+                                    Foreground="#2E7D32"
+                                    Text="ON" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource IoCell}">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Style="{StaticResource IoDot}" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    Style="{StaticResource Label}"
+                                    Text="X6" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="13"
+                                    Foreground="#666666"
+                                    Text="OFF" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource IoCell}">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Fill="#EF6C00" Style="{StaticResource IoDot}" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    Style="{StaticResource Label}"
+                                    Text="X7" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="13"
+                                    Foreground="#EF6C00"
+                                    Text="ERR" />
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+                </DockPanel>
+            </Border>
 
-        <StackPanel Grid.Row="2">
-            <Button
-                Width="100"
-                Height="30"
-                Margin="5"
-                Command="{s:Action Search}"
-                CommandParameter="{Binding Path=SelectedItem, ElementName=com}" />
-            <Button
-                Width="100"
-                Height="30"
-                Command="{s:Action Search}"
-                CommandParameter="{Binding Path=SelectedItem, ElementName=com}" />
-        </StackPanel>
+            <!--  数字量输出 DO  -->
+            <Border
+                Grid.Column="1"
+                Margin="6,0,0,0"
+                Style="{StaticResource Card}">
+                <DockPanel>
+                    <TextBlock
+                        Margin="4,0,0,10"
+                        DockPanel.Dock="Top"
+                        Style="{StaticResource SectionTitle}"
+                        Text="数字量输出 (DO)" />
 
-        <!--  受控按钮区：Managed=True 接入控制，Skip=True 豁免批量控制（执行期间仍需可用）  -->
-        <WrapPanel Grid.Row="3" Orientation="Horizontal">
-            <Button
-                x:Name="btnStartCamera"
-                Width="100"
-                Height="30"
-                Margin="5"
-                Command="{s:Action TestSwitch}"
-                Content="开始拍照"
-                test:ControlManager.Managed="True" />
-            <Button
-                x:Name="btnStop"
-                Width="100"
-                Height="30"
-                Margin="5"
-                Tag="1"
-                Content="停止"
-                test:ControlManager.Managed="True"
-                test:ControlManager.Skip="True" />
-            <Button
-                x:Name="btnSnapshot"
-                Width="100"
-                Height="30"
-                Margin="5"
-                Content="单帧采集"
-                test:ControlManager.Managed="True" />
-            <Button
-                x:Name="btnContinuous"
-                Width="100"
-                Height="30"
-                Margin="5"
-                Content="连续采集"
-                test:ControlManager.Managed="True" />
-            <Button
-                x:Name="btnSaveImage"
-                Width="100"
-                Height="30"
-                Margin="5"
-                Content="保存图像"
-                test:ControlManager.Managed="True" />
-            <Button
-                x:Name="btnLoadImage"
-                Width="100"
-                Height="30"
-                Margin="5"
-                Content="载入图像"
-                test:ControlManager.Managed="True" />
-            <Button
-                x:Name="btnCalibrate"
-                Width="100"
-                Height="30"
-                Margin="5"
-                Content="相机标定"
-                test:ControlManager.Managed="True" />
-            <Button
-                x:Name="btnExport"
-                Width="100"
-                Height="30"
-                Margin="5"
-                Content="导出数据"
-                test:ControlManager.Managed="True" />
-            <Button
-                x:Name="btnImport"
-                Width="100"
-                Height="30"
-                Margin="5"
-                Content="导入数据"
-                test:ControlManager.Managed="True" />
-            <Button
-                x:Name="btnSettings"
-                Width="100"
-                Height="30"
-                Margin="5"
-                Content="参数设置"
-                test:ControlManager.Managed="True" />
-            <Button
-                x:Name="btnReset"
-                Width="100"
-                Height="30"
-                Margin="5"
-                Content="复位"
-                test:ControlManager.Managed="True" />
-            <Button
-                x:Name="btnTest"
-                Width="100"
-                Height="30"
-                Margin="5"
-                Content="测试"
-                test:ControlManager.Managed="True" />
-        </WrapPanel>
+                    <UniformGrid Columns="4" Rows="4">
+                        <Border Style="{StaticResource IoCell}">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Fill="#2E7D32" Style="{StaticResource IoDot}" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    Style="{StaticResource Label}"
+                                    Text="Y0" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="13"
+                                    Foreground="#2E7D32"
+                                    Text="ON" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource IoCell}">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Style="{StaticResource IoDot}" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    Style="{StaticResource Label}"
+                                    Text="Y1" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="13"
+                                    Foreground="#666666"
+                                    Text="OFF" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource IoCell}">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Style="{StaticResource IoDot}" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    Style="{StaticResource Label}"
+                                    Text="Y2" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="13"
+                                    Foreground="#666666"
+                                    Text="OFF" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource IoCell}">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Fill="#2E7D32" Style="{StaticResource IoDot}" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    Style="{StaticResource Label}"
+                                    Text="Y3" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="13"
+                                    Foreground="#2E7D32"
+                                    Text="ON" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource IoCell}">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Style="{StaticResource IoDot}" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    Style="{StaticResource Label}"
+                                    Text="Y4" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="13"
+                                    Foreground="#666666"
+                                    Text="OFF" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource IoCell}">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Style="{StaticResource IoDot}" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    Style="{StaticResource Label}"
+                                    Text="Y5" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="13"
+                                    Foreground="#666666"
+                                    Text="OFF" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource IoCell}">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Style="{StaticResource IoDot}" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    Style="{StaticResource Label}"
+                                    Text="Y6" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="13"
+                                    Foreground="#666666"
+                                    Text="OFF" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource IoCell}">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Style="{StaticResource IoDot}" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    Style="{StaticResource Label}"
+                                    Text="Y7" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    FontSize="13"
+                                    Foreground="#666666"
+                                    Text="OFF" />
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <!--  底部：统计 + 操作  -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!--  通道统计  -->
+            <Border
+                Grid.Column="0"
+                Margin="0,0,6,0"
+                Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock
+                        Margin="0,0,0,8"
+                        Style="{StaticResource Label}"
+                        Text="通道统计" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock
+                            Margin="0,0,12,6"
+                            Style="{StaticResource Label}"
+                            Text="DI 总数" />
+                        <TextBlock
+                            Grid.Column="1"
+                            Margin="0,0,0,6"
+                            Style="{StaticResource Value}"
+                            Text="32" />
+                        <TextBlock
+                            Grid.Row="1"
+                            Margin="0,0,12,6"
+                            Style="{StaticResource Label}"
+                            Text="DO 总数" />
+                        <TextBlock
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Margin="0,0,0,6"
+                            Style="{StaticResource Value}"
+                            Text="32" />
+                        <TextBlock
+                            Grid.Row="2"
+                            Style="{StaticResource Label}"
+                            Text="刷新周期" />
+                        <TextBlock
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            Style="{StaticResource Value}"
+                            Text="100 ms" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!--  报警摘要  -->
+            <Border
+                Grid.Column="1"
+                Margin="6,0,6,0"
+                Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock
+                        Margin="0,0,0,8"
+                        Style="{StaticResource Label}"
+                        Text="报警摘要" />
+                    <TextBlock
+                        Margin="0,4,0,0"
+                        FontSize="14"
+                        Foreground="#2E7D32"
+                        Text="当前无活动报警" />
+                    <TextBlock
+                        Margin="0,6,0,0"
+                        FontSize="13"
+                        Foreground="#666666"
+                        Text="上次: X7 输入异常 (超量程)" />
+                    <TextBlock
+                        Margin="0,2,0,0"
+                        FontFamily="Consolas"
+                        FontSize="13"
+                        Foreground="#666666"
+                        Text="时间: 14:32:08" />
+                </StackPanel>
+            </Border>
+
+            <!--  操作按钮  -->
+            <Border
+                Grid.Column="2"
+                Margin="6,0,0,0"
+                Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock
+                        Margin="0,0,0,8"
+                        Style="{StaticResource Label}"
+                        Text="操作" />
+                    <UniformGrid Columns="2">
+                        <Button Content="刷新" Style="{StaticResource FlatButton}" />
+                        <Button Content="全部复位" Style="{StaticResource FlatButton}" />
+                        <Button Content="导出记录" Style="{StaticResource FlatButton}" />
+                        <Button Content="强制输出" Style="{StaticResource AccentButton}" />
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+        </Grid>
     </Grid>
 </UserControl>

@@ -7,8 +7,9 @@
     xmlns:local="clr-namespace:IgniteApp.Dialogs.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:s="https://github.com/canton7/Stylet"
+    Title="图像界面"
     Width="900"
-    Height="650"
+    Height="750"
     ResizeMode="CanResizeWithGrip"
     WindowStartupLocation="CenterOwner"
     mc:Ignorable="d">

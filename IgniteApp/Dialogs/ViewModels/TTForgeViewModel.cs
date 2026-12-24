@@ -1,11 +1,14 @@
 ﻿using IT.Tangdao.Framework.Abstractions.Loggers;
 using Stylet;
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Threading;
 
-namespace IgniteApp.Shell.Footer.ViewModels
+namespace IgniteApp.Dialogs.ViewModels
 {
     public class TTForgeViewModel : Screen
     {
@@ -61,7 +64,7 @@ namespace IgniteApp.Shell.Footer.ViewModels
             Number++;
         }
 
-       
+
 
         protected override void OnInitialActivate()
         {
@@ -90,42 +93,5 @@ namespace IgniteApp.Shell.Footer.ViewModels
             base.OnClose();
             _logger.Info("OnClose");
         }
-    }
-
-    public class LoadProcess
-    {
-        public void Execute()
-        {
-        }
-    }
-
-    public class PreProcess
-    {
-        public void Execute()
-        { }
-    }
-
-    public class UVCutProcess
-    {
-        public void Execute()
-        { }
-    }
-
-    public class CO2CutProcess
-    {
-        public void Execute()
-        { }
-    }
-
-    public class LineScanProcess
-    {
-        public void Execute()
-        { }
-    }
-
-    public class UnLoadProcess
-    {
-        public void Execute()
-        { }
     }
 }

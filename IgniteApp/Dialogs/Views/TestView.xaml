@@ -1,15 +1,25 @@
-﻿<Window x:Class="IgniteApp.Dialogs.Views.TestView"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:IgniteApp.Dialogs.Views"
-        mc:Ignorable="d"
-        xmlns:s="https://github.com/canton7/Stylet"
-        xmlns:hc="https://handyorg.github.io/handycontrol"
-         Height="450" Width="800">
+﻿<Window
+    x:Class="IgniteApp.Dialogs.Views.TestView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:local="clr-namespace:IgniteApp.Dialogs.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:s="https://github.com/canton7/Stylet"
+    Width="800"
+    Height="450"
+    mc:Ignorable="d">
     <StackPanel Orientation="Horizontal">
-        <ToggleButton  Width="300" IsChecked="{Binding IsChecked}"  Style="{StaticResource ToggleButtonSwitch}" />
-        <Button Command="{s:Action Open}" Content="父窗体命令" Width="200" Height="30" Margin="5" />
+        <ToggleButton
+            Width="300"
+            IsChecked="{Binding IsChecked}"
+            Style="{StaticResource ToggleButtonSwitch}" />
+        <Button
+            Width="200"
+            Height="30"
+            Margin="5"
+            Command="{s:Action Open}"
+            Content="父窗体命令" />
     </StackPanel>
 </Window>

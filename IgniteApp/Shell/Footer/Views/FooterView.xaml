@@ -23,7 +23,6 @@
         </ResourceDictionary>
     </UserControl.Resources>
     <Grid>
-
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="200" />
             <ColumnDefinition />
@@ -63,45 +62,28 @@
             </StatusBarItem>
         </StatusBar>
 
-        <StackPanel Grid.Column="1" Orientation="Horizontal">
+        <StackPanel
+            Grid.Column="1"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Center"
+            Orientation="Horizontal">
             <Button
+                Width="100"
                 Margin="5"
-                Background="{Binding BgColor, Converter={StaticResource bg}}"
-                Command="{s:Action TestColor}"
-                Content="测试颜色转换" />
+                Command="{s:Action OpenSafeDoor}"
+                Content="安全门" />
             <Button
+                Width="100"
                 Margin="5"
-                Command="{s:Action TestMessage}"
-                Content="测试弱引用组件" />
-            <Button
-                Margin="5"
-                Command="{s:Action TestObserver}"
-                Content="测试观察者模式组件" />
-            <Button
-                Margin="5"
-                Command="{s:Action TestNoticeAll}"
-                Content="测试一键通知" />
-            <Button
-                Margin="5"
-                Command="{s:Action TestNotice}"
-                Content="测试单个通知" />
-            <Button
-                Margin="5"
-                Command="{s:Action TestWindow}"
-                Content="测试窗体" />
-            <Button
-                Margin="5"
-                Command="{s:Action Test}"
-                Content="测试" />
-            <Button
-                Margin="5"
-                Command="{s:Action OpenEQP}"
-                Content="账料" />
-            <Button
-                Margin="5"
-                Command="{s:Action OpenTTView}"
+                Command="{s:Action OpenTT}"
                 Content="TT" />
             <Button
+                Width="100"
+                Margin="5"
+                Command="{s:Action OpenMaterialLedger}"
+                Content="帐料" />
+            <Button
+                Width="100"
                 Margin="5"
                 Command="{s:Action OpenPhotoView}"
                 Content="拍照" />

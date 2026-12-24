@@ -13,190 +13,259 @@
     mc:Ignorable="d">
     <UserControl.Resources>
         <Style x:Key="PanelBorder" TargetType="Border">
-            <Setter Property="Background" Value="#F5F5F5"/>
-            <Setter Property="BorderBrush" Value="#D0D0D0"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="6"/>
-            <Setter Property="Padding" Value="12"/>
+            <Setter Property="Background" Value="#F5F5F5" />
+            <Setter Property="BorderBrush" Value="#D0D0D0" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="12" />
         </Style>
         <Style x:Key="LabelText" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#666666"/>
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="FontFamily" Value="Microsoft YaHei"/>
+            <Setter Property="Foreground" Value="#666666" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontFamily" Value="Microsoft YaHei" />
         </Style>
         <Style x:Key="ValueText" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#1A1A1A"/>
-            <Setter Property="FontSize" Value="15"/>
-            <Setter Property="FontFamily" Value="Microsoft YaHei"/>
+            <Setter Property="Foreground" Value="#1A1A1A" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontFamily" Value="Microsoft YaHei" />
         </Style>
         <Style x:Key="FuncButton" TargetType="Button">
-            <Setter Property="Background" Value="#E8E8E8"/>
-            <Setter Property="Foreground" Value="#1A1A1A"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="FontFamily" Value="Microsoft YaHei"/>
-            <Setter Property="Height" Value="44"/>
-            <Setter Property="Margin" Value="4"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="#E8E8E8" />
+            <Setter Property="Foreground" Value="#1A1A1A" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontFamily" Value="Microsoft YaHei" />
+            <Setter Property="Height" Value="44" />
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}"
-                                CornerRadius="4">
-                            <ContentPresenter HorizontalAlignment="Center"
-                                              VerticalAlignment="Center"/>
+                        <Border Background="{TemplateBinding Background}" CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#D8D8D8"/>
+                                <Setter Property="Background" Value="#D8D8D8" />
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter Property="Background" Value="#C8C8C8"/>
+                                <Setter Property="Background" Value="#C8C8C8" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
-        <Style x:Key="StartButton" TargetType="Button" BasedOn="{StaticResource FuncButton}">
-            <Setter Property="Background" Value="#1F6F43"/>
-            <Setter Property="Foreground" Value="#FFFFFF"/>
-            <Setter Property="FontSize" Value="16"/>
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="Height" Value="56"/>
+        <Style
+            x:Key="StartButton"
+            BasedOn="{StaticResource FuncButton}"
+            TargetType="Button">
+            <Setter Property="Background" Value="#1F6F43" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Height" Value="56" />
         </Style>
     </UserControl.Resources>
 
     <Grid Margin="16">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!-- 顶部状态栏 -->
-        <Border Grid.Row="0" Style="{StaticResource PanelBorder}" Margin="0,0,0,12">
+        <!--  顶部状态栏  -->
+        <Border
+            Grid.Row="0"
+            Margin="0,0,0,12"
+            Style="{StaticResource PanelBorder}">
             <DockPanel>
-                <TextBlock Text="R 电阻测试仪" Foreground="#1A1A1A"
-                           FontSize="18" FontWeight="Bold" FontFamily="Microsoft YaHei"/>
-                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
-                    <TextBlock Text="四线制" Foreground="#0277BD" FontSize="14"
-                               FontFamily="Microsoft YaHei" VerticalAlignment="Center" Margin="0,0,16,0"/>
-                    <TextBlock Text="量程: 自动" Foreground="#666666" FontSize="14"
-                               FontFamily="Microsoft YaHei" VerticalAlignment="Center" Margin="0,0,16,0"/>
-                    <Ellipse Width="10" Height="10" Fill="#2E7D32" VerticalAlignment="Center"/>
-                    <TextBlock Text="就绪" Foreground="#2E7D32" FontSize="14"
-                               FontFamily="Microsoft YaHei" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                <TextBlock
+                    FontFamily="Microsoft YaHei"
+                    FontSize="18"
+                    FontWeight="Bold"
+                    Foreground="#1A1A1A"
+                    Text="R 电阻测试仪" />
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <TextBlock
+                        Margin="0,0,16,0"
+                        VerticalAlignment="Center"
+                        FontFamily="Microsoft YaHei"
+                        FontSize="14"
+                        Foreground="#0277BD"
+                        Text="四线制" />
+                    <TextBlock
+                        Margin="0,0,16,0"
+                        VerticalAlignment="Center"
+                        FontFamily="Microsoft YaHei"
+                        FontSize="14"
+                        Foreground="#666666"
+                        Text="量程: 自动" />
+                    <Ellipse
+                        Width="10"
+                        Height="10"
+                        VerticalAlignment="Center"
+                        Fill="#2E7D32" />
+                    <TextBlock
+                        Margin="6,0,0,0"
+                        VerticalAlignment="Center"
+                        FontFamily="Microsoft YaHei"
+                        FontSize="14"
+                        Foreground="#2E7D32"
+                        Text="就绪" />
                 </StackPanel>
             </DockPanel>
         </Border>
 
-        <!-- 主内容区 -->
+        <!--  主内容区  -->
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="280"/>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="280" />
             </Grid.ColumnDefinitions>
 
-            <!-- 左侧：读数与参数 -->
+            <!--  左侧：读数与参数  -->
             <StackPanel Grid.Column="0" Margin="0,0,12,0">
-                <!-- 主读数 -->
-                <Border Style="{StaticResource PanelBorder}" Margin="0,0,0,12">
+                <!--  主读数  -->
+                <Border Margin="0,0,0,12" Style="{StaticResource PanelBorder}">
                     <StackPanel>
-                        <TextBlock Text="测量值" Style="{StaticResource LabelText}"/>
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
-                                    Margin="0,8,0,0">
-                            <TextBlock Text="12.345" Foreground="#000000"
-                                       FontSize="88" FontWeight="Bold"
-                                       FontFamily="Consolas"/>
-                            <TextBlock Text="Ω" Foreground="#0277BD"
-                                       FontSize="40" FontWeight="Bold"
-                                       FontFamily="Consolas" VerticalAlignment="Bottom"
-                                       Margin="8,0,0,12"/>
+                        <TextBlock Style="{StaticResource LabelText}" Text="测量值" />
+                        <StackPanel
+                            Margin="0,8,0,0"
+                            HorizontalAlignment="Center"
+                            Orientation="Horizontal">
+                            <TextBlock
+                                FontFamily="Consolas"
+                                FontSize="88"
+                                FontWeight="Bold"
+                                Foreground="#000000"
+                                Text="12.345" />
+                            <TextBlock
+                                Margin="8,0,0,12"
+                                VerticalAlignment="Bottom"
+                                FontFamily="Consolas"
+                                FontSize="40"
+                                FontWeight="Bold"
+                                Foreground="#0277BD"
+                                Text="Ω" />
                         </StackPanel>
-                        <TextBlock Text="量程 100Ω  ·  速度 中  ·  NPLC 1"
-                                   Style="{StaticResource LabelText}"
-                                   HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                        <TextBlock
+                            Margin="0,4,0,0"
+                            HorizontalAlignment="Center"
+                            Style="{StaticResource LabelText}"
+                            Text="量程 100Ω  ·  速度 中  ·  NPLC 1" />
                     </StackPanel>
                 </Border>
 
-                <!-- 比较结果 -->
-                <Border Style="{StaticResource PanelBorder}" Margin="0,0,0,12">
+                <!--  比较结果  -->
+                <Border Margin="0,0,0,12" Style="{StaticResource PanelBorder}">
                     <Grid>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0">
-                            <TextBlock Text="下限" Style="{StaticResource LabelText}"/>
-                            <TextBlock Text="10.000 Ω" Style="{StaticResource ValueText}"/>
+                            <TextBlock Style="{StaticResource LabelText}" Text="下限" />
+                            <TextBlock Style="{StaticResource ValueText}" Text="10.000 Ω" />
                         </StackPanel>
                         <StackPanel Grid.Column="1">
-                            <TextBlock Text="上限" Style="{StaticResource LabelText}"/>
-                            <TextBlock Text="15.000 Ω" Style="{StaticResource ValueText}"/>
+                            <TextBlock Style="{StaticResource LabelText}" Text="上限" />
+                            <TextBlock Style="{StaticResource ValueText}" Text="15.000 Ω" />
                         </StackPanel>
                         <StackPanel Grid.Column="2">
-                            <TextBlock Text="判定" Style="{StaticResource LabelText}"/>
-                            <TextBlock Text="PASS" Foreground="#2E7D32"
-                                       FontSize="18" FontWeight="Bold"
-                                       FontFamily="Consolas"/>
+                            <TextBlock Style="{StaticResource LabelText}" Text="判定" />
+                            <TextBlock
+                                FontFamily="Consolas"
+                                FontSize="18"
+                                FontWeight="Bold"
+                                Foreground="#2E7D32"
+                                Text="PASS" />
                         </StackPanel>
                     </Grid>
                 </Border>
 
-                <!-- 设置区 -->
+                <!--  设置区  -->
                 <Border Style="{StaticResource PanelBorder}">
                     <StackPanel>
-                        <TextBlock Text="测量设置" Style="{StaticResource LabelText}" Margin="0,0,0,8"/>
+                        <TextBlock
+                            Margin="0,0,0,8"
+                            Style="{StaticResource LabelText}"
+                            Text="测量设置" />
                         <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
-                            <TextBlock Text="测试速度" Style="{StaticResource LabelText}"
-                                       VerticalAlignment="Center" Margin="0,0,12,6"/>
-                            <ComboBox Grid.Column="1" SelectedIndex="1" Height="30"
-                                      Margin="0,0,0,6">
-                                <ComboBoxItem Content="快"/>
-                                <ComboBoxItem Content="中"/>
-                                <ComboBoxItem Content="慢"/>
+                            <TextBlock
+                                Margin="0,0,12,6"
+                                VerticalAlignment="Center"
+                                Style="{StaticResource LabelText}"
+                                Text="测试速度" />
+                            <ComboBox
+                                Grid.Column="1"
+                                Height="30"
+                                Margin="0,0,0,6"
+                                SelectedIndex="1">
+                                <ComboBoxItem Content="快" />
+                                <ComboBoxItem Content="中" />
+                                <ComboBoxItem Content="慢" />
                             </ComboBox>
-                            <TextBlock Grid.Row="1" Text="导线补偿" Style="{StaticResource LabelText}"
-                                       VerticalAlignment="Center" Margin="0,0,12,0"/>
-                            <CheckBox Grid.Row="1" Grid.Column="1" Content="启用 REL 清零"
-                                      Foreground="#1A1A1A" VerticalAlignment="Center"/>
+                            <TextBlock
+                                Grid.Row="1"
+                                Margin="0,0,12,0"
+                                VerticalAlignment="Center"
+                                Style="{StaticResource LabelText}"
+                                Text="导线补偿" />
+                            <CheckBox
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                Content="启用 REL 清零"
+                                Foreground="#1A1A1A" />
                         </Grid>
                     </StackPanel>
                 </Border>
             </StackPanel>
 
-            <!-- 右侧：功能按键 -->
+            <!--  右侧：功能按键  -->
             <Border Grid.Column="1" Style="{StaticResource PanelBorder}">
                 <StackPanel>
-                    <TextBlock Text="操作" Style="{StaticResource LabelText}" Margin="0,0,0,8"/>
-                    <Button Content="开始测试" Style="{StaticResource StartButton}"/>
-                    <Button Content="停止" Style="{StaticResource FuncButton}"/>
-                    <Button Content="量程 自动/手动" Style="{StaticResource FuncButton}"/>
-                    <Button Content="REL 清零" Style="{StaticResource FuncButton}"/>
-                    <Button Content="比较 开/关" Style="{StaticResource FuncButton}"/>
-                    <Button Content="保存数据" Style="{StaticResource FuncButton}"/>
-                    <Button Content="系统设置" Style="{StaticResource FuncButton}"/>
+                    <TextBlock
+                        Margin="0,0,0,8"
+                        Style="{StaticResource LabelText}"
+                        Text="操作" />
+                    <Button Content="开始测试" Style="{StaticResource StartButton}" />
+                    <Button Content="停止" Style="{StaticResource FuncButton}" />
+                    <Button Content="量程 自动/手动" Style="{StaticResource FuncButton}" />
+                    <Button Content="REL 清零" Style="{StaticResource FuncButton}" />
+                    <Button Content="比较 开/关" Style="{StaticResource FuncButton}" />
+                    <Button Content="保存数据" Style="{StaticResource FuncButton}" />
+                    <Button Content="系统设置" Style="{StaticResource FuncButton}" />
                 </StackPanel>
             </Border>
         </Grid>
 
-        <!-- 底部状态栏 -->
-        <Border Grid.Row="2" Style="{StaticResource PanelBorder}" Margin="0,12,0,0">
+        <!--  底部状态栏  -->
+        <Border
+            Grid.Row="2"
+            Margin="0,12,0,0"
+            Style="{StaticResource PanelBorder}">
             <DockPanel>
-                <TextBlock Text="四线制开尔文连接  ·  温度补偿 25°C"
-                           Style="{StaticResource LabelText}" VerticalAlignment="Center"/>
-                <TextBlock Text="2026-12-22 10:30:00" Style="{StaticResource LabelText}"
-                           DockPanel.Dock="Right" VerticalAlignment="Center"/>
+                <TextBlock
+                    VerticalAlignment="Center"
+                    Style="{StaticResource LabelText}"
+                    Text="四线制开尔文连接  ·  温度补偿 25°C" />
+                <TextBlock
+                    VerticalAlignment="Center"
+                    DockPanel.Dock="Right"
+                    Style="{StaticResource LabelText}"
+                    Text="2026-12-22 10:30:00" />
             </DockPanel>
         </Border>
     </Grid>
