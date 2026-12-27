@@ -78,16 +78,14 @@ namespace IgniteApp.Shell.Home.ViewModels
 
         private readonly IMaterialRepository _materialRepository;
         private readonly IProductRepository _productRepository;
-        private readonly IContentAccess _contentAccess;
         private readonly IEventAggregator _eventAggregator;
         #endregion
 
         #region--ctor--
 
-        public DefaultViewModel(IMaterialRepository materialRepository, IContentAccess contentAccess, IProductRepository productRepository, IEventAggregator eventAggregator)
+        public DefaultViewModel(IMaterialRepository materialRepository, IProductRepository productRepository, IEventAggregator eventAggregator)
         {
             _materialRepository = materialRepository;
-            _contentAccess = contentAccess;
             _productRepository = productRepository;
             _eventAggregator = eventAggregator;
             _eventAggregator.Subscribe(this);
@@ -162,7 +160,8 @@ namespace IgniteApp.Shell.Home.ViewModels
             if (message == null)
             {
                 string path = Path.Combine(IgniteInfoLocation.Cache, "ProductDto.xml");
-                _contentAccess.Default.Read(path).AsXml().SelectNodes<ProductUpdateEvent>();
+                ContentAccess.Reader.Load(path);
+                return;
             }
             ProductDto.ProductId = message.ProductId;
             ProductDto.ProductName = message.ProductName;

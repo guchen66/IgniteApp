@@ -24,6 +24,7 @@ using Stylet;
 using StyletIoC;
 using System;
 using System.Linq;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
@@ -46,7 +47,7 @@ namespace IgniteApp
             RegisterAutoMapper();
             LoggerRecord.RegisterHandler();
             ComboboxOptions.SetTheme();
-            // throw new NotImplementedException();
+           
         }
 
         protected override void ConfigureIoC(IStyletIoCBuilder builder)

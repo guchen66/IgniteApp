@@ -11,6 +11,7 @@ using Stylet;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
@@ -28,7 +29,6 @@ namespace IgniteApp.Bases
         /// </summary>
         protected readonly IViewFactory _viewFactory;
 
-        protected static IContentAccess _contentAccess;
         /// <summary>
         /// 懒加载缓存：key = IViewFactory 工厂方法名, value = IScreen 实例
         /// </summary>
@@ -43,7 +43,6 @@ namespace IgniteApp.Bases
         protected NavigatViewModel(IViewFactory viewFactory)
         {
             _viewFactory = viewFactory;
-            _contentAccess=ServiceLocator.GetService<IContentAccess>();
             // 从类的 [ConfigSection] Attribute 反射读取配置 Section 名称
             // 没标记则为 null，子类需要自己处理配置加载
             HandlerName = GetType().GetCustomAttribute<ConfigSectionAttribute>()?.SectionName;
@@ -62,8 +61,18 @@ namespace IgniteApp.Bases
             {
                 throw new InvalidOperationException("调用了 LoadMenuFromConfig，但 HandlerName 为空（未声明 [ConfigSection]）");
             }
-            // 步骤 1：读配置原始数据
-            var raw = _contentAccess.Default.Empty().AsConfig().SelectAppSection(handlerName).ToList();
+            // 步骤 1：读配置原始数据（App.config 中该 Section 由 DictionarySectionHandler 提供 key/value）
+            var raw = new List<KeyValuePair<string, string>>();
+            var section = ConfigurationManager.GetSection(handlerName) as System.Collections.IDictionary;
+            if (section != null)
+            {
+                foreach (System.Collections.DictionaryEntry entry in section)
+                {
+                    raw.Add(new KeyValuePair<string, string>(
+                        entry.Key?.ToString(),
+                        entry.Value?.ToString()));
+                }
+            }
 
             // 步骤 2：按 key 数字排序（DictionarySectionHandler 不保证遍历顺序）
             raw.Sort(CompareKeyNumeric);

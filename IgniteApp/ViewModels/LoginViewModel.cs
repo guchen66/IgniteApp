@@ -27,7 +27,6 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 using System.Xml.Linq;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using MessageBox = HandyControl.Controls.MessageBox;
 using Path = System.IO.Path;
 using Window = System.Windows.Window;
@@ -39,7 +38,6 @@ namespace IgniteApp.ViewModels
         #region--字段--
 
         private INavigationService _navigationService;
-        private readonly IContentAccess _contentAccess;
         private readonly IWindowManager _windowManager;
         private readonly IEventAggregator _eventAggregator;
         private static readonly ITangdaoLogger Logger = TangdaoLogger.Get(typeof(LoginViewModel));
@@ -63,7 +61,6 @@ namespace IgniteApp.ViewModels
         public Action<LoginDto> Changed { get; set; }
         public LoginViewModel(INavigationService navigationService, IEventAggregator eventAggregator)
         {
-            _contentAccess = ServiceLocator.GetService<IContentAccess>();
             _windowManager = ServiceLocator.GetService<IWindowManager>();
             _navigationService = navigationService;
             _eventAggregator = eventAggregator;
@@ -132,11 +129,23 @@ namespace IgniteApp.ViewModels
             {
                 var foldPath = Path.Combine(IgniteInfoLocation.Cache, "LoginInfo.xml");
 
-                string isRememberValue = _contentAccess.Default.Read(foldPath).AsXml().SelectNode("IsRemember").Value;
+                // 读取缓存文件，LoginInfo.xml 只有一条记录，根元素 LoginDto 解析后作为对象的一个属性保留。
+                // 空文件或非结构化内容不具备树能力，LoadTree 直接返回失败，视为没有缓存
+                var cache = ContentAccess.Reader.LoadTree(foldPath);
+                if (!cache.IsSuccess || cache.Data == null)
+                {
+                    LoginDto = null;
+                    return;
+                }
+                var isRememberNodes = cache.Data.Nodes("$.LoginDto.IsRemember");
+                var isRememberValue = isRememberNodes.IsSuccess && isRememberNodes.Data != null && isRememberNodes.Data.Count > 0
+                    ? (isRememberNodes.Data[0].Value ?? string.Empty)
+                    : string.Empty;
                 _ = isRememberValue.TryToBool(out var value);
                 if (value)
                 {
-                    LoginDto = _contentAccess.Cache.DeserializeCache<LoginDto>(foldPath, DaoFileType.Xml);
+                    var cached = cache.Data.SelectNode<LoginDto>("$.LoginDto");
+                    LoginDto = cached.IsSuccess ? cached.Data : null;
                 }
                 else
                     LoginDto = null;

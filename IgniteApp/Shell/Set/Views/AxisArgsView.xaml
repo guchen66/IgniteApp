@@ -10,122 +10,120 @@
     d:DesignWidth="800"
     mc:Ignorable="d">
     <UserControl.Resources>
-
-        <ObjectDataProvider x:Key="MyAxis" ObjectType="{x:Type model:AxisProvider}" />
-        <DataTemplate x:Key="DetailTemplate">
-            <GroupBox Header="参数区间">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="auto" />
-                        <RowDefinition Height="auto" />
-                        <RowDefinition Height="auto" />
-                    </Grid.RowDefinitions>
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock Margin="80,0,0,0" Text="速度1" />
-                        <TextBlock Margin="80,0,0,0" Text="速度2" />
-                        <TextBlock Margin="80,0,0,0" Text="速度3" />
-                        <TextBlock Margin="80,0,0,0" Text="速度4" />
-                    </StackPanel>
-                    <WrapPanel Grid.Row="1" Margin="5">
-                        <TextBlock
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            FontWeight="Bold"
-                            Text="Min" />
-                        <TextBox
-                            Width="100"
-                            Margin="10,0,0,0"
-                            Text="{Binding AxisMinValue}" />
-                        <TextBox
-                            Width="100"
-                            Margin="10,0,0,0"
-                            Text="{Binding AxisMinValue}" />
-                        <TextBox
-                            Width="100"
-                            Margin="10,0,0,0"
-                            Text="{Binding AxisMinValue}" />
-                        <TextBox
-                            Width="100"
-                            Margin="10,0,0,0"
-                            Text="{Binding AxisMinValue}" />
-                    </WrapPanel>
-                    <WrapPanel Grid.Row="2" Margin="5">
-                        <TextBlock
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            FontWeight="Bold"
-                            Text="Max" />
-                        <TextBox
-                            Width="100"
-                            Margin="10,0,0,0"
-                            Text="{Binding AxisMaxValue}" />
-                        <TextBox
-                            Width="100"
-                            Margin="10,0,0,0"
-                            Text="{Binding AxisMaxValue}" />
-                        <TextBox
-                            Width="100"
-                            Margin="10,0,0,0"
-                            Text="{Binding AxisMaxValue}" />
-                        <TextBox
-                            Width="100"
-                            Margin="10,0,0,0"
-                            Text="{Binding AxisMaxValue}" />
-                    </WrapPanel>
-                </Grid>
-            </GroupBox>
-        </DataTemplate>
+        <!--
+            ObjectDataProvider 作为数据源使用，两个属性缺一不可：
+              ObjectType —— 目标类型，写 clr-namespace 前缀一次即可（写成 model: model:AxisProvider 会报 MC3050）
+              MethodName —— 该类上的 public static 方法，ObjectDataProvider 会把它的返回值当作 Data
+            没有 MethodName 时，WPF 在解析该资源时会抛「ObjectDataProvider 需要方法名」的异常。
+            这里取 AxisProvider.CreateInstance()，得到进程内唯一实例，与视图模型中的 Axes 是同一个对象。
+        -->
+        <ObjectDataProvider
+            x:Key="MyAxis"
+            MethodName="CreateInstance"
+            ObjectType="{x:Type model:AxisProvider}" />
     </UserControl.Resources>
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="100" />
-            <ColumnDefinition />
-        </Grid.ColumnDefinitions>
-        <ListBox
-            Width="100"
-            HorizontalAlignment="Center"
-            VerticalAlignment="Stretch"
-            IsSynchronizedWithCurrentItem="True"
-            ItemsSource="{Binding Source={StaticResource MyAxis}}"
-            ScrollViewer.VerticalScrollBarVisibility="Disabled"
-            SelectedIndex="0"
-            SelectionMode="Single">
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <TextBlock
-                        Margin="10"
-                        FontSize="16"
-                        Text="{Binding AxisName}" />
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-            <ListBox.ItemContainerStyle>
-                <Style TargetType="ListBoxItem">
-                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                    <Setter Property="VerticalAlignment" Value="Stretch" />
-                    <!--  注意这里是VerticalContentAlignment  -->
-                    <Setter Property="BorderThickness" Value="0" />
-                    <Setter Property="Background" Value="Transparent" />
-                    <Setter Property="Template">
-                        <Setter.Value>
-                            <ControlTemplate TargetType="{x:Type ListBoxItem}">
-                                <Border Name="border">
-                                    <ContentPresenter />
-                                </Border>
-                                <ControlTemplate.Triggers>
-                                    <Trigger Property="IsSelected" Value="True">
-                                        <Setter TargetName="border" Property="Background" Value="#F0F0F0" />
-                                    </Trigger>
-                                </ControlTemplate.Triggers>
-                            </ControlTemplate>
-                        </Setter.Value>
-                    </Setter>
-                </Style>
-            </ListBox.ItemContainerStyle>
-        </ListBox>
 
-        <ContentControl
-            Grid.Column="1"
-            Content="{Binding Source={StaticResource MyAxis}}"
-            ContentTemplate="{StaticResource DetailTemplate}" />
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="轴参数设置" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding Summary}" Foreground="#888" Margin="16,0,0,0"
+                       VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <!--
+            数据源来自上面的 ObjectDataProvider，不再依赖 DataContext.Axes。
+            列式呈现：轴号/名称/使能可直接就地编辑，移动按钮按行下发命令。
+        -->
+        <DataGrid Grid.Row="1"
+                  AutoGenerateColumns="False" CellStyle="{StaticResource CenterDataGridCellStyle}"
+                  ItemsSource="{Binding Source={StaticResource MyAxis}}" ColumnHeaderStyle="{StaticResource CenterColumnHeaderStyle}"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal"
+                  HorizontalGridLinesBrush="#EEEEEE"
+                  BorderBrush="#DDDDDD"
+                  BorderThickness="1"
+                  Background="White"
+                  RowHeight="32"
+                  ColumnHeaderHeight="32"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  CanUserResizeRows="False"
+                  CanUserReorderColumns="False"
+                  EnableRowVirtualization="True"
+                  VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Auto">
+            <DataGrid.Columns>
+                <!-- 轴号由数据源分配，只读 -->
+                <DataGridTextColumn Width="60"
+                                    Header="轴号"
+                                    IsReadOnly="True"
+                                    Binding="{Binding AxisNo, Mode=OneWay}" ElementStyle="{StaticResource CellValueTextStyle}"/>
+
+                <DataGridTextColumn Width="150"
+                                    Header="名称"
+                                    Binding="{Binding AxisName, UpdateSourceTrigger=PropertyChanged}" ElementStyle="{StaticResource CellValueTextStyle}"/>
+
+                <!-- 使能：勾选即回写数据源，视图模型据此刷新汇总 -->
+                <DataGridTemplateColumn Width="60" Header="使能">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <CheckBox HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"
+                                      IsChecked="{Binding Enabled, UpdateSourceTrigger=PropertyChanged}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTextColumn Width="90"
+                                    Header="下限"
+                                    Binding="{Binding MinLimit, UpdateSourceTrigger=PropertyChanged, StringFormat=0.###}" ElementStyle="{StaticResource CellValueTextStyle}"/>
+
+                <DataGridTextColumn Width="90"
+                                    Header="上限"
+                                    Binding="{Binding MaxLimit, UpdateSourceTrigger=PropertyChanged, StringFormat=0.###}" ElementStyle="{StaticResource CellValueTextStyle}"/>
+
+                <DataGridTextColumn Width="110"
+                                    Header="目标位置"
+                                    Binding="{Binding TargetPosition, UpdateSourceTrigger=PropertyChanged, StringFormat=0.###}" ElementStyle="{StaticResource CellValueTextStyle}"/>
+
+                <!--
+                    模板列的 DataContext 是 AxisItem，命令在视图模型上，
+                    因此沿可视化树向上找到 AxisArgsView（UserControl）取它的 DataContext。
+                -->
+                <DataGridTemplateColumn Width="90" Header="操作">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="移动"
+                                    Width="70" Height="26"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Command="{Binding DataContext.MoveCommand,
+                                              RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                    CommandParameter="{Binding}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <!-- 状态由命令回写，只在列内展示，不参与编辑 -->
+                <DataGridTextColumn Width="*"
+                                    Header="状态"
+                                    IsReadOnly="True"
+                                    Binding="{Binding Status, Mode=OneWay}" ElementStyle="{StaticResource CellValueTextStyle}">
+                </DataGridTextColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="重新装载" Width="100" Height="30"
+                    Command="{Binding ReloadCommand}"/>
+        </StackPanel>
     </Grid>
 </UserControl>

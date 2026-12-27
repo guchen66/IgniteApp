@@ -73,8 +73,6 @@ namespace IgniteApp.Modules
             Bind<IFileMonitor>().To<FileMonitor>().InSingletonScope();
 
             Bind<IFileLocator>().To<FileLocator>().InSingletonScope();
-            //注册Tangdao读写服务
-            Bind<IContentAccess>().To<ContentAccess>();
 
             Bind<IPlcProvider>().To<PlcProvider>();
             //  Bind<IDeviceProvider>().To<DeviceProvider>().InSingletonScope();
@@ -109,11 +107,29 @@ namespace IgniteApp.Modules
         {
             TangdaoMessenger.Instance.SetResolver(reg => context.Get(reg.RegisterType) as IMessageObserver);
 
-            return TangdaoMessenger.Instance.ChainRegister()
-                .Add(typeof(LightViewModel))
-                .Add(typeof(ElectViewModel))
-                .Add(typeof(TempAndHumViewModel))
-                .Add(typeof(ResistiveViewModel));
+            // 框架的 ObserverBuilder.Add 内置运行时防呆：类型未实现 IMessageObserver 就直接抛异常。
+            // 当前只有 LightViewModel（继承 MsgObserverViewModel）实现了该接口，其余三个页面并不消费设备消息，
+            // 直接注册会让首页导航在创建视图模型时崩溃，因此按框架契约过滤，只注册真正的观察者。
+            var builder = TangdaoMessenger.Instance.ChainRegister();
+            var candidateTypes = new[]
+            {
+                typeof(LightViewModel),
+                typeof(ElectViewModel),
+                typeof(TempAndHumViewModel),
+                typeof(ResistiveViewModel)
+            };
+
+            foreach (var type in candidateTypes)
+            {
+                if (!typeof(IMessageObserver).IsAssignableFrom(type))
+                {
+                    continue;
+                }
+
+                builder.Add(type);
+            }
+
+            return builder;
         }
 
         private ITangdaoMessage Builder(IRegistrationContext context)

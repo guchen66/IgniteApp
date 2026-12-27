@@ -21,9 +21,6 @@ namespace IgniteAdmin.Workers
         [Inject]
         public IEventAggregator eventAggregator;
 
-        [Inject]
-        public IContentAccess contentAccess;
-
         protected override async Task ExecuteWorkAsync(CancellationToken token)
         {
             while (!token.IsCancellationRequested)

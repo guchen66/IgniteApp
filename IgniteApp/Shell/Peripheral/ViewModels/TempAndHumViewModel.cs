@@ -56,7 +56,6 @@ namespace IgniteApp.Shell.Peripheral.ViewModels
 
         private TempAndHumClient _tempAndHumClient;
 
-        public IContentAccess _contentAccess;
         // public IDeviceProvider _deviceProvider;
 
         public TempAndHumViewModel() 

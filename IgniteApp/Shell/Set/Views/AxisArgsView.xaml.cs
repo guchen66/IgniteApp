@@ -1,4 +1,5 @@
-﻿using System.Windows.Controls;
+﻿using IgniteApp.Shell.Set.ViewModels;
+using System.Windows.Controls;
 
 namespace IgniteApp.Shell.Set.Views
 {
@@ -10,6 +11,12 @@ namespace IgniteApp.Shell.Set.Views
         public AxisArgsView()
         {
             InitializeComponent();
+
+            //Stylet 管道注入视图模型时会覆盖 DataContext；这里只兜底直接实例化的场景（设计器、临时挂载）
+            if (DataContext == null)
+            {
+                DataContext = new AxisArgsViewModel();
+            }
         }
     }
 }

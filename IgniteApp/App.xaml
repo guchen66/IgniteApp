@@ -17,6 +17,8 @@
                 <ResourceDictionary Source="Assets/Styles/IgniteListStyleBase.xaml" />
                 <ResourceDictionary Source="Assets/Styles/IgniteDataGridStyleBase.xaml" />
                 <ResourceDictionary Source="Assets/Styles/CustomDeviceStatusBarStyle.xaml" />
+                <ResourceDictionary Source="Assets/Styles/IgniteBrushBaseStyle.xaml" />
+                <ResourceDictionary Source="Assets/Styles/IgniteCardThemeStyle.xaml" />
 
                 <ResourceDictionary Source="Assets/DataTemplates/DataTemplateBase.xaml" />
             </s:ApplicationLoader.MergedDictionaries>

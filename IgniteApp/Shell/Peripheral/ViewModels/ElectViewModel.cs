@@ -99,7 +99,7 @@ namespace IgniteApp.Shell.Peripheral.ViewModels
 
         public string PageTitle => DisplayName;
 
-        public ElectViewModel(IContentAccess contentAccess)
+        public ElectViewModel()
         {
             ELectModelList = new ObservableCollection<ElectricityModel>()
             {

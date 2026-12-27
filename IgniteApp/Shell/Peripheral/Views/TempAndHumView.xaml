@@ -14,52 +14,6 @@
     d:DesignHeight="450"
     d:DesignWidth="800"
     mc:Ignorable="d">
-    <UserControl.Resources>
-        <Style x:Key="CardBorder" TargetType="Border">
-            <Setter Property="Background" Value="#F7F7F7" />
-            <Setter Property="BorderBrush" Value="#D5D5D5" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="8" />
-            <Setter Property="Padding" Value="12" />
-        </Style>
-        <Style x:Key="LabelText" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#666666" />
-            <Setter Property="FontSize" Value="13" />
-            <Setter Property="FontFamily" Value="Microsoft YaHei" />
-        </Style>
-        <Style x:Key="ValueText" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#1A1A1A" />
-            <Setter Property="FontSize" Value="15" />
-            <Setter Property="FontFamily" Value="Microsoft YaHei" />
-        </Style>
-        <Style x:Key="FlatButton" TargetType="Button">
-            <Setter Property="Background" Value="#E8E8E8" />
-            <Setter Property="Foreground" Value="#1A1A1A" />
-            <Setter Property="FontSize" Value="14" />
-            <Setter Property="FontFamily" Value="Microsoft YaHei" />
-            <Setter Property="Height" Value="40" />
-            <Setter Property="Margin" Value="4" />
-            <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}" CornerRadius="5">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#D8D8D8" />
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter Property="Background" Value="#C8C8C8" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-    </UserControl.Resources>
 
     <Grid Margin="14">
         <Grid.RowDefinitions>
@@ -72,7 +26,7 @@
         <Border
             Grid.Row="0"
             Margin="0,0,0,12"
-            Style="{StaticResource CardBorder}">
+            Style="{StaticResource TempAndHum.Card}">
             <DockPanel>
                 <StackPanel Orientation="Horizontal">
                     <TextBlock
@@ -114,7 +68,7 @@
                     <TextBlock
                         VerticalAlignment="Center"
                         FontFamily="Consolas"
-                        Style="{StaticResource LabelText}"
+                        Style="{StaticResource TempAndHum.Label}"
                         Text="2026-12-23 10:30:00" />
                 </StackPanel>
             </DockPanel>
@@ -131,7 +85,7 @@
             <Border
                 Grid.Column="0"
                 Margin="0,0,12,0"
-                Style="{StaticResource CardBorder}">
+                Style="{StaticResource TempAndHum.Card}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*" />
@@ -207,7 +161,7 @@
                                 <TextBlock
                                     Margin="0,2,0,0"
                                     HorizontalAlignment="Center"
-                                    Style="{StaticResource LabelText}"
+                                    Style="{StaticResource TempAndHum.Label}"
                                     Text="温度" />
                             </StackPanel>
                         </Grid>
@@ -218,7 +172,7 @@
                         <DockPanel>
                             <TextBlock
                                 VerticalAlignment="Center"
-                                Style="{StaticResource LabelText}"
+                                Style="{StaticResource TempAndHum.Label}"
                                 Text="湿度" />
                             <TextBlock
                                 DockPanel.Dock="Right"
@@ -239,7 +193,7 @@
                         <DockPanel Margin="0,4,0,0">
                             <TextBlock
                                 FontSize="11"
-                                Style="{StaticResource LabelText}"
+                                Style="{StaticResource TempAndHum.Label}"
                                 Text="干燥" />
                             <TextBlock
                                 HorizontalAlignment="Center"
@@ -250,7 +204,7 @@
                             <TextBlock
                                 DockPanel.Dock="Right"
                                 FontSize="11"
-                                Style="{StaticResource LabelText}"
+                                Style="{StaticResource TempAndHum.Label}"
                                 Text="潮湿" />
                         </DockPanel>
                     </StackPanel>
@@ -269,9 +223,9 @@
                     <Border
                         Grid.Column="0"
                         Margin="0,0,6,12"
-                        Style="{StaticResource CardBorder}">
+                        Style="{StaticResource TempAndHum.Card}">
                         <StackPanel>
-                            <TextBlock Style="{StaticResource LabelText}" Text="温度" />
+                            <TextBlock Style="{StaticResource TempAndHum.Label}" Text="温度" />
                             <StackPanel Margin="0,6,0,0" Orientation="Horizontal">
                                 <TextBlock
                                     FontFamily="Consolas"
@@ -289,7 +243,7 @@
                             </StackPanel>
                             <TextBlock
                                 Margin="0,6,0,0"
-                                Style="{StaticResource LabelText}"
+                                Style="{StaticResource TempAndHum.Label}"
                                 Text="最高 26.1  ·  最低 22.3" />
                         </StackPanel>
                     </Border>
@@ -297,9 +251,9 @@
                     <Border
                         Grid.Column="1"
                         Margin="6,0,0,12"
-                        Style="{StaticResource CardBorder}">
+                        Style="{StaticResource TempAndHum.Card}">
                         <StackPanel>
-                            <TextBlock Style="{StaticResource LabelText}" Text="相对湿度" />
+                            <TextBlock Style="{StaticResource TempAndHum.Label}" Text="相对湿度" />
                             <StackPanel Margin="0,6,0,0" Orientation="Horizontal">
                                 <TextBlock
                                     FontFamily="Consolas"
@@ -317,14 +271,14 @@
                             </StackPanel>
                             <TextBlock
                                 Margin="0,6,0,0"
-                                Style="{StaticResource LabelText}"
+                                Style="{StaticResource TempAndHum.Label}"
                                 Text="最高 62  ·  最低 51" />
                         </StackPanel>
                     </Border>
                 </Grid>
 
                 <!--  舒适度与露点  -->
-                <Border Margin="0,0,0,12" Style="{StaticResource CardBorder}">
+                <Border Margin="0,0,0,12" Style="{StaticResource TempAndHum.Card}">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
@@ -332,7 +286,7 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0">
-                            <TextBlock Style="{StaticResource LabelText}" Text="舒适度" />
+                            <TextBlock Style="{StaticResource TempAndHum.Label}" Text="舒适度" />
                             <TextBlock
                                 Margin="0,4,0,0"
                                 FontFamily="Microsoft YaHei"
@@ -342,30 +296,30 @@
                                 Text="舒适" />
                         </StackPanel>
                         <StackPanel Grid.Column="1">
-                            <TextBlock Style="{StaticResource LabelText}" Text="露点" />
+                            <TextBlock Style="{StaticResource TempAndHum.Label}" Text="露点" />
                             <TextBlock
                                 Margin="0,4,0,0"
                                 FontFamily="Consolas"
-                                Style="{StaticResource ValueText}"
+                                Style="{StaticResource TempAndHum.Value}"
                                 Text="15.8 °C" />
                         </StackPanel>
                         <StackPanel Grid.Column="2">
-                            <TextBlock Style="{StaticResource LabelText}" Text="热指数" />
+                            <TextBlock Style="{StaticResource TempAndHum.Label}" Text="热指数" />
                             <TextBlock
                                 Margin="0,4,0,0"
                                 FontFamily="Consolas"
-                                Style="{StaticResource ValueText}"
+                                Style="{StaticResource TempAndHum.Value}"
                                 Text="23.9 °C" />
                         </StackPanel>
                     </Grid>
                 </Border>
 
                 <!--  告警阈值  -->
-                <Border Style="{StaticResource CardBorder}">
+                <Border Style="{StaticResource TempAndHum.Card}">
                     <StackPanel>
                         <TextBlock
                             Margin="0,0,0,8"
-                            Style="{StaticResource LabelText}"
+                            Style="{StaticResource TempAndHum.Label}"
                             Text="告警阈值" />
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -381,7 +335,7 @@
                             <TextBlock
                                 Margin="0,0,8,8"
                                 VerticalAlignment="Center"
-                                Style="{StaticResource LabelText}"
+                                Style="{StaticResource TempAndHum.Label}"
                                 Text="温度上限" />
                             <TextBox
                                 Grid.Column="1"
@@ -395,7 +349,7 @@
                                 Grid.Column="2"
                                 Margin="0,0,8,8"
                                 VerticalAlignment="Center"
-                                Style="{StaticResource LabelText}"
+                                Style="{StaticResource TempAndHum.Label}"
                                 Text="温度下限" />
                             <TextBox
                                 Grid.Column="3"
@@ -409,7 +363,7 @@
                                 Grid.Row="1"
                                 Margin="0,0,8,0"
                                 VerticalAlignment="Center"
-                                Style="{StaticResource LabelText}"
+                                Style="{StaticResource TempAndHum.Label}"
                                 Text="湿度上限" />
                             <TextBox
                                 Grid.Row="1"
@@ -425,7 +379,7 @@
                                 Grid.Column="2"
                                 Margin="0,0,8,0"
                                 VerticalAlignment="Center"
-                                Style="{StaticResource LabelText}"
+                                Style="{StaticResource TempAndHum.Label}"
                                 Text="湿度下限" />
                             <TextBox
                                 Grid.Row="1"
@@ -445,13 +399,13 @@
         <Border
             Grid.Row="2"
             Margin="0,12,0,0"
-            Style="{StaticResource CardBorder}">
+            Style="{StaticResource TempAndHum.Card}">
             <DockPanel>
                 <StackPanel Orientation="Horizontal">
                     <TextBlock
                         Margin="0,0,8,0"
                         VerticalAlignment="Center"
-                        Style="{StaticResource LabelText}"
+                        Style="{StaticResource TempAndHum.Label}"
                         Text="刷新间隔" />
                     <ComboBox
                         Width="90"
@@ -465,7 +419,7 @@
                     <TextBlock
                         Margin="20,0,8,0"
                         VerticalAlignment="Center"
-                        Style="{StaticResource LabelText}"
+                        Style="{StaticResource TempAndHum.Label}"
                         Text="单位" />
                     <RadioButton
                         Margin="0,0,12,0"
@@ -484,11 +438,11 @@
                     <Button
                         Width="100"
                         Content="记录清零"
-                        Style="{StaticResource FlatButton}" />
+                        Style="{StaticResource TempAndHum.FlatButton}" />
                     <Button
                         Width="100"
                         Content="导出数据"
-                        Style="{StaticResource FlatButton}" />
+                        Style="{StaticResource TempAndHum.FlatButton}" />
                 </StackPanel>
             </DockPanel>
         </Border>

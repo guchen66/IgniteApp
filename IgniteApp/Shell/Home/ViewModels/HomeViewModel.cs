@@ -46,7 +46,6 @@ namespace IgniteApp.Shell.Home.ViewModels
 
         private ITangdaoLogger _logger = TangdaoLogger.Get(typeof(HomeViewModel));
         private IViewFactory _viewFactory;
-        private IContentAccess _contentAccess;
         #endregion
 
         #region--.ctor--
@@ -54,18 +53,14 @@ namespace IgniteApp.Shell.Home.ViewModels
         public HomeViewModel(IViewFactory viewFactory)
         {
             _viewFactory = viewFactory;
-            _contentAccess = ServiceLocator.GetService<IContentAccess>();
 
-            var responseResult = _contentAccess.Default
-                .Read(NavigationSettings.UnityConfigPath)
-                .AsConfig()
-                .SelectSection(NavigationSettings.PrimaryMenuSection)
-                .ToList(kv => new HomeMenuItem()
+            // 一级菜单与导航自检共用同一份解析结果，避免两处口径不一致
+            var pairs = NavigationKernal.ReadUnitySection(NavigationSettings.PrimaryMenuSection);
+            HomeMenuItems = new BindableCollection<HomeMenuItem>(pairs.Select(kv => new HomeMenuItem()
             {
                 Title = kv.Key,
                 ViewModelName = kv.Value,
-            });
-            HomeMenuItems = new BindableCollection<HomeMenuItem>(responseResult);
+            }));
         }
 
         #endregion

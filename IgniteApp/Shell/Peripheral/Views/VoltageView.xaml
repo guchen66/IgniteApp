@@ -8,60 +8,6 @@
     d:DesignHeight="450"
     d:DesignWidth="800"
     mc:Ignorable="d">
-    <UserControl.Resources>
-        <Style x:Key="CardBorder" TargetType="Border">
-            <Setter Property="Background" Value="#F7F7F7" />
-            <Setter Property="BorderBrush" Value="#D5D5D5" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="8" />
-            <Setter Property="Padding" Value="12" />
-        </Style>
-        <Style x:Key="LabelText" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#666666" />
-            <Setter Property="FontSize" Value="13" />
-            <Setter Property="FontFamily" Value="Microsoft YaHei" />
-        </Style>
-        <Style x:Key="ValueText" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#1A1A1A" />
-            <Setter Property="FontSize" Value="15" />
-            <Setter Property="FontFamily" Value="Microsoft YaHei" />
-        </Style>
-        <Style x:Key="FlatButton" TargetType="Button">
-            <Setter Property="Background" Value="#E8E8E8" />
-            <Setter Property="Foreground" Value="#1A1A1A" />
-            <Setter Property="FontSize" Value="14" />
-            <Setter Property="FontFamily" Value="Microsoft YaHei" />
-            <Setter Property="Height" Value="40" />
-            <Setter Property="Margin" Value="4" />
-            <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}" CornerRadius="5">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#D8D8D8" />
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter Property="Background" Value="#C8C8C8" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style
-            x:Key="AccentButton"
-            BasedOn="{StaticResource FlatButton}"
-            TargetType="Button">
-            <Setter Property="Background" Value="#1565C0" />
-            <Setter Property="Foreground" Value="#FFFFFF" />
-            <Setter Property="FontWeight" Value="Bold" />
-        </Style>
-    </UserControl.Resources>
 
     <Grid Margin="14">
         <Grid.RowDefinitions>
@@ -74,7 +20,7 @@
         <Border
             Grid.Row="0"
             Margin="0,0,0,12"
-            Style="{StaticResource CardBorder}">
+            Style="{StaticResource Voltage.Card}">
             <DockPanel>
                 <StackPanel Orientation="Horizontal">
                     <TextBlock
@@ -128,7 +74,7 @@
         <Border
             Grid.Row="1"
             Margin="0,0,0,12"
-            Style="{StaticResource CardBorder}">
+            Style="{StaticResource Voltage.Card}">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
@@ -160,7 +106,7 @@
                     <TextBlock
                         Margin="0,2,0,0"
                         HorizontalAlignment="Center"
-                        Style="{StaticResource LabelText}"
+                        Style="{StaticResource Voltage.Label}"
                         Text="量程 20 V  ·  输入阻抗 10 MΩ  ·  精度 ±0.05%" />
                 </StackPanel>
 
@@ -206,30 +152,30 @@
                     <DockPanel Grid.Row="2" Margin="0,6,0,0">
                         <TextBlock
                             FontFamily="Consolas"
-                            Style="{StaticResource LabelText}"
+                            Style="{StaticResource Voltage.Label}"
                             Text="0" />
                         <TextBlock
                             Margin="120,0,0,0"
                             HorizontalAlignment="Center"
                             FontFamily="Consolas"
-                            Style="{StaticResource LabelText}"
+                            Style="{StaticResource Voltage.Label}"
                             Text="5" />
                         <TextBlock
                             Margin="0,0,0,0"
                             HorizontalAlignment="Center"
                             FontFamily="Consolas"
-                            Style="{StaticResource LabelText}"
+                            Style="{StaticResource Voltage.Label}"
                             Text="10" />
                         <TextBlock
                             Margin="0,0,100,0"
                             HorizontalAlignment="Right"
                             FontFamily="Consolas"
-                            Style="{StaticResource LabelText}"
+                            Style="{StaticResource Voltage.Label}"
                             Text="15" />
                         <TextBlock
                             DockPanel.Dock="Right"
                             FontFamily="Consolas"
-                            Style="{StaticResource LabelText}"
+                            Style="{StaticResource Voltage.Label}"
                             Text="20 V" />
                     </DockPanel>
                 </Grid>
@@ -273,17 +219,17 @@
             <Border
                 Grid.Column="0"
                 Margin="0,0,6,0"
-                Style="{StaticResource CardBorder}">
+                Style="{StaticResource Voltage.Card}">
                 <StackPanel>
                     <TextBlock
                         Margin="0,0,0,8"
-                        Style="{StaticResource LabelText}"
+                        Style="{StaticResource Voltage.Label}"
                         Text="量程" />
                     <UniformGrid Columns="2">
-                        <Button Content="200 mV" Style="{StaticResource FlatButton}" />
-                        <Button Content="2 V" Style="{StaticResource FlatButton}" />
-                        <Button Content="20 V" Style="{StaticResource AccentButton}" />
-                        <Button Content="200 V" Style="{StaticResource FlatButton}" />
+                        <Button Content="200 mV" Style="{StaticResource Voltage.FlatButton}" />
+                        <Button Content="2 V" Style="{StaticResource Voltage.FlatButton}" />
+                        <Button Content="20 V" Style="{StaticResource Voltage.AccentButton}" />
+                        <Button Content="200 V" Style="{StaticResource Voltage.FlatButton}" />
                     </UniformGrid>
                     <CheckBox
                         Margin="4,8,0,0"
@@ -298,11 +244,11 @@
             <Border
                 Grid.Column="1"
                 Margin="6,0,6,0"
-                Style="{StaticResource CardBorder}">
+                Style="{StaticResource Voltage.Card}">
                 <StackPanel>
                     <TextBlock
                         Margin="0,0,0,8"
-                        Style="{StaticResource LabelText}"
+                        Style="{StaticResource Voltage.Label}"
                         Text="统计" />
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -316,36 +262,36 @@
                         </Grid.RowDefinitions>
                         <TextBlock
                             Margin="0,0,12,6"
-                            Style="{StaticResource LabelText}"
+                            Style="{StaticResource Voltage.Label}"
                             Text="最大" />
                         <TextBlock
                             Grid.Column="1"
                             Margin="0,0,0,6"
                             FontFamily="Consolas"
-                            Style="{StaticResource ValueText}"
+                            Style="{StaticResource Voltage.Value}"
                             Text="+12.480 V" />
                         <TextBlock
                             Grid.Row="1"
                             Margin="0,0,12,6"
-                            Style="{StaticResource LabelText}"
+                            Style="{StaticResource Voltage.Label}"
                             Text="最小" />
                         <TextBlock
                             Grid.Row="1"
                             Grid.Column="1"
                             Margin="0,0,0,6"
                             FontFamily="Consolas"
-                            Style="{StaticResource ValueText}"
+                            Style="{StaticResource Voltage.Value}"
                             Text="+12.210 V" />
                         <TextBlock
                             Grid.Row="2"
                             Margin="0,0,12,0"
-                            Style="{StaticResource LabelText}"
+                            Style="{StaticResource Voltage.Label}"
                             Text="平均" />
                         <TextBlock
                             Grid.Row="2"
                             Grid.Column="1"
                             FontFamily="Consolas"
-                            Style="{StaticResource ValueText}"
+                            Style="{StaticResource Voltage.Value}"
                             Text="+12.345 V" />
                     </Grid>
                 </StackPanel>
@@ -355,11 +301,11 @@
             <Border
                 Grid.Column="2"
                 Margin="6,0,0,0"
-                Style="{StaticResource CardBorder}">
+                Style="{StaticResource Voltage.Card}">
                 <StackPanel>
                     <TextBlock
                         Margin="0,0,0,8"
-                        Style="{StaticResource LabelText}"
+                        Style="{StaticResource Voltage.Label}"
                         Text="比较判定" />
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -373,7 +319,7 @@
                         <TextBlock
                             Margin="0,0,8,6"
                             VerticalAlignment="Center"
-                            Style="{StaticResource LabelText}"
+                            Style="{StaticResource Voltage.Label}"
                             Text="下限" />
                         <TextBox
                             Grid.Column="1"
@@ -387,7 +333,7 @@
                             Grid.Row="1"
                             Margin="0,0,8,0"
                             VerticalAlignment="Center"
-                            Style="{StaticResource LabelText}"
+                            Style="{StaticResource Voltage.Label}"
                             Text="上限" />
                         <TextBox
                             Grid.Row="1"

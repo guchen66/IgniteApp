@@ -6,108 +6,17 @@
     xmlns:local="clr-namespace:IgniteApp.Shell.Monitor.Views"
     xmlns:markup="clr-namespace:IT.Tangdao.Framework.Markup;assembly=IT.Tangdao.Framework"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:model="clr-namespace:IgniteApp.Shell.Set.Models"
     xmlns:s="https://github.com/canton7/Stylet"
     d:DesignHeight="450"
     d:DesignWidth="800"
     mc:Ignorable="d">
     <UserControl.Resources>
-        <!--  卡片  -->
-        <Style x:Key="Card" TargetType="Border">
-            <Setter Property="Background" Value="#F7F7F7" />
-            <Setter Property="BorderBrush" Value="#D5D5D5" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="8" />
-            <Setter Property="Padding" Value="12" />
-        </Style>
-
-        <!--  标签 / 值 / 标题  -->
-        <Style x:Key="Label" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#666666" />
-            <Setter Property="FontSize" Value="13" />
-        </Style>
-        <Style x:Key="Value" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#1A1A1A" />
-            <Setter Property="FontSize" Value="15" />
-            <Setter Property="FontFamily" Value="Consolas" />
-        </Style>
-        <Style x:Key="SectionTitle" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#1A1A1A" />
-            <Setter Property="FontSize" Value="16" />
-            <Setter Property="FontWeight" Value="Bold" />
-        </Style>
-
-        <!--  平按钮  -->
-        <Style x:Key="FlatButton" TargetType="Button">
-            <Setter Property="Background" Value="#E8E8E8" />
-            <Setter Property="Foreground" Value="#1A1A1A" />
-            <Setter Property="FontSize" Value="14" />
-            <Setter Property="Height" Value="38" />
-            <Setter Property="Margin" Value="4" />
-            <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}" CornerRadius="5">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#D8D8D8" />
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter Property="Background" Value="#C8C8C8" />
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter Property="Opacity" Value="0.45" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style
-            x:Key="AccentButton"
-            BasedOn="{StaticResource FlatButton}"
-            TargetType="Button">
-            <Setter Property="Background" Value="#1565C0" />
-            <Setter Property="Foreground" Value="#FFFFFF" />
-            <Setter Property="FontWeight" Value="Bold" />
-        </Style>
-        <Style
-            x:Key="DangerButton"
-            BasedOn="{StaticResource FlatButton}"
-            TargetType="Button">
-            <Setter Property="Background" Value="#C62828" />
-            <Setter Property="Foreground" Value="#FFFFFF" />
-            <Setter Property="FontWeight" Value="Bold" />
-        </Style>
-
-        <!--  状态小点  -->
-        <Style x:Key="Dot" TargetType="Ellipse">
-            <Setter Property="Width" Value="10" />
-            <Setter Property="Height" Value="10" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="Fill" Value="#BDBDBD" />
-        </Style>
-
-        <!--  状态胶囊标签  -->
-        <Style x:Key="Pill" TargetType="Border">
-            <Setter Property="CornerRadius" Value="10" />
-            <Setter Property="Padding" Value="8,2" />
-            <Setter Property="Margin" Value="0,0,8,0" />
-            <Setter Property="Background" Value="#E8E8E8" />
-        </Style>
-
-        <!--  轴列表项  -->
-        <Style x:Key="AxisItem" TargetType="Border">
-            <Setter Property="Background" Value="#FFFFFF" />
-            <Setter Property="BorderBrush" Value="#E0E0E0" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="6" />
-            <Setter Property="Padding" Value="10,8" />
-            <Setter Property="Margin" Value="0,0,0,6" />
-        </Style>
+        <!--  轴数据源：与 AxisArgsView 共用 AxisProvider.Instance 同一实例  -->
+        <ObjectDataProvider
+            x:Key="MyAxis"
+            MethodName="CreateInstance"
+            ObjectType="{x:Type model:AxisProvider}" />
     </UserControl.Resources>
 
     <Grid Margin="14">
@@ -121,12 +30,12 @@
         <Border
             Grid.Row="0"
             Margin="0,0,0,12"
-            Style="{StaticResource Card}">
+            Style="{StaticResource AxisMon.Card}">
             <DockPanel>
                 <StackPanel Orientation="Horizontal">
                     <TextBlock
                         VerticalAlignment="Center"
-                        Style="{StaticResource SectionTitle}"
+                        Style="{StaticResource AxisMon.SectionTitle}"
                         Text="轴状态监控" />
                     <TextBlock
                         Margin="10,0,0,0"
@@ -138,34 +47,20 @@
                 </StackPanel>
 
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                    <Ellipse Fill="#2E7D32" Style="{StaticResource Dot}" />
+                    <Ellipse Fill="#2E7D32" Style="{StaticResource AxisMon.Dot}" />
                     <TextBlock
                         Margin="6,0,16,0"
                         VerticalAlignment="Center"
                         FontSize="14"
                         Foreground="#2E7D32"
                         Text="已使能" />
-                    <Ellipse Fill="#2E7D32" Style="{StaticResource Dot}" />
-                    <TextBlock
-                        Margin="6,0,16,0"
-                        VerticalAlignment="Center"
-                        FontSize="14"
-                        Foreground="#2E7D32"
-                        Text="全部回零" />
-                    <Ellipse Fill="#BDBDBD" Style="{StaticResource Dot}" />
-                    <TextBlock
-                        Margin="6,0,16,0"
-                        VerticalAlignment="Center"
-                        FontSize="14"
-                        Foreground="#666666"
-                        Text="无报警" />
-                    <Ellipse Fill="#1565C0" Style="{StaticResource Dot}" />
+                    <Ellipse Style="{StaticResource AxisMon.Dot}" />
                     <TextBlock
                         Margin="6,0,0,0"
                         VerticalAlignment="Center"
                         FontSize="14"
-                        Foreground="#1565C0"
-                        Text="运行中" />
+                        Foreground="#666666"
+                        Text="未使能" />
                 </StackPanel>
             </DockPanel>
         </Border>
@@ -177,164 +72,66 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <!--  左：轴列表  -->
+            <!--  左：轴列表（数据源 AxisProvider.Instance）  -->
             <Border
                 Grid.Column="0"
                 Margin="0,0,6,0"
-                Style="{StaticResource Card}">
+                Style="{StaticResource AxisMon.Card}">
                 <DockPanel>
                     <TextBlock
                         Margin="4,0,0,10"
                         DockPanel.Dock="Top"
-                        Style="{StaticResource SectionTitle}"
+                        Style="{StaticResource AxisMon.SectionTitle}"
                         Text="轴列表" />
-                    <ScrollViewer VerticalScrollBarVisibility="Auto">
-                        <StackPanel>
-                            <!--  选中轴（蓝边高亮）  -->
-                            <Border
-                                BorderBrush="#1565C0"
-                                BorderThickness="2"
-                                Style="{StaticResource AxisItem}">
-                                <DockPanel>
-                                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
-                                        <Ellipse Fill="#2E7D32" Style="{StaticResource Dot}" />
+                    <ListBox
+                        Background="Transparent"
+                        BorderThickness="0"
+                        ItemsSource="{Binding Source={StaticResource MyAxis}}"
+                        ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                        ScrollViewer.VerticalScrollBarVisibility="Auto"
+                        ItemContainerStyle="{StaticResource AxisMon.ListBoxItem}"
+                        SelectedItem="{Binding SelectedAxis, Mode=TwoWay}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <!--  选中轴蓝边高亮  -->
+                                <Border Style="{StaticResource AxisMon.AxisItemRow}">
+                                    <DockPanel>
+                                        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                                            <Ellipse Style="{StaticResource AxisMon.DotEnabled}"/>
+                                            <TextBlock
+                                                Margin="8,0,0,0"
+                                                VerticalAlignment="Center"
+                                                FontFamily="Consolas"
+                                                FontSize="15"
+                                                FontWeight="Bold"
+                                                Foreground="#1A1A1A"
+                                                Text="{Binding AxisName}" />
+                                        </StackPanel>
+                                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                            <TextBlock
+                                                Style="{StaticResource AxisMon.Value}"
+                                                Text="{Binding TargetPosition, StringFormat={}{0:0.###}}" />
+                                        </StackPanel>
                                         <TextBlock
-                                            Margin="8,0,0,0"
+                                            Margin="0,0,6,0"
+                                            HorizontalAlignment="Right"
                                             VerticalAlignment="Center"
-                                            FontFamily="Consolas"
-                                            FontSize="15"
-                                            FontWeight="Bold"
-                                            Foreground="#1A1A1A"
-                                            Text="X1" />
-                                    </StackPanel>
-                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                                        <TextBlock
-                                            Margin="0,0,8,0"
-                                            Style="{StaticResource Value}"
-                                            Text="123.45" />
-                                        <TextBlock
-                                            VerticalAlignment="Center"
-                                            Style="{StaticResource Label}"
-                                            Text="mm" />
-                                    </StackPanel>
-                                    <TextBlock
-                                        Margin="0,0,6,0"
-                                        HorizontalAlignment="Right"
-                                        VerticalAlignment="Center"
-                                        FontSize="13"
-                                        Foreground="#1565C0"
-                                        Text="运行" />
-                                </DockPanel>
-                            </Border>
-
-                            <Border Style="{StaticResource AxisItem}">
-                                <DockPanel>
-                                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
-                                        <Ellipse Fill="#2E7D32" Style="{StaticResource Dot}" />
-                                        <TextBlock
-                                            Margin="8,0,0,0"
-                                            VerticalAlignment="Center"
-                                            FontFamily="Consolas"
-                                            FontSize="15"
-                                            FontWeight="Bold"
-                                            Foreground="#1A1A1A"
-                                            Text="X2" />
-                                    </StackPanel>
-                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                                        <TextBlock
-                                            Margin="0,0,8,0"
-                                            Style="{StaticResource Value}"
-                                            Text="0.00" />
-                                        <TextBlock
-                                            VerticalAlignment="Center"
-                                            Style="{StaticResource Label}"
-                                            Text="mm" />
-                                    </StackPanel>
-                                    <TextBlock
-                                        Margin="0,0,6,0"
-                                        HorizontalAlignment="Right"
-                                        VerticalAlignment="Center"
-                                        FontSize="13"
-                                        Foreground="#2E7D32"
-                                        Text="就绪" />
-                                </DockPanel>
-                            </Border>
-
-                            <Border Style="{StaticResource AxisItem}">
-                                <DockPanel>
-                                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
-                                        <Ellipse Fill="#EF6C00" Style="{StaticResource Dot}" />
-                                        <TextBlock
-                                            Margin="8,0,0,0"
-                                            VerticalAlignment="Center"
-                                            FontFamily="Consolas"
-                                            FontSize="15"
-                                            FontWeight="Bold"
-                                            Foreground="#1A1A1A"
-                                            Text="X3" />
-                                    </StackPanel>
-                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                                        <TextBlock
-                                            Margin="0,0,8,0"
-                                            Style="{StaticResource Value}"
-                                            Text="—" />
-                                        <TextBlock
-                                            VerticalAlignment="Center"
-                                            Style="{StaticResource Label}"
-                                            Text="mm" />
-                                    </StackPanel>
-                                    <TextBlock
-                                        Margin="0,0,6,0"
-                                        HorizontalAlignment="Right"
-                                        VerticalAlignment="Center"
-                                        FontSize="13"
-                                        Foreground="#EF6C00"
-                                        Text="未回零" />
-                                </DockPanel>
-                            </Border>
-
-                            <Border Style="{StaticResource AxisItem}">
-                                <DockPanel>
-                                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
-                                        <Ellipse Style="{StaticResource Dot}" />
-                                        <TextBlock
-                                            Margin="8,0,0,0"
-                                            VerticalAlignment="Center"
-                                            FontFamily="Consolas"
-                                            FontSize="15"
-                                            FontWeight="Bold"
-                                            Foreground="#1A1A1A"
-                                            Text="X4" />
-                                    </StackPanel>
-                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                                        <TextBlock
-                                            Margin="0,0,8,0"
-                                            Style="{StaticResource Value}"
-                                            Text="45.20" />
-                                        <TextBlock
-                                            VerticalAlignment="Center"
-                                            Style="{StaticResource Label}"
-                                            Text="mm" />
-                                    </StackPanel>
-                                    <TextBlock
-                                        Margin="0,0,6,0"
-                                        HorizontalAlignment="Right"
-                                        VerticalAlignment="Center"
-                                        FontSize="13"
-                                        Foreground="#666666"
-                                        Text="禁用" />
-                                </DockPanel>
-                            </Border>
-                        </StackPanel>
-                    </ScrollViewer>
+                                            Style="{StaticResource AxisMon.StatusText}"
+                                            Text="{Binding Status}" />
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
                 </DockPanel>
             </Border>
 
-            <!--  右：当前轴详情  -->
+            <!--  右：当前轴详情（DataContext = SelectedAxis）  -->
             <Border
                 Grid.Column="1"
                 Margin="6,0,0,0"
-                Style="{StaticResource Card}">
+                DataContext="{Binding SelectedAxis}"
+                Style="{StaticResource AxisMon.Card}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -348,37 +145,34 @@
                             <TextBlock
                                 VerticalAlignment="Center"
                                 FontFamily="Consolas"
-                                Style="{StaticResource SectionTitle}"
-                                Text="X1" />
+                                Style="{StaticResource AxisMon.SectionTitle}"
+                                Text="{Binding AxisName}" />
                             <TextBlock
                                 Margin="10,0,0,0"
                                 VerticalAlignment="Center"
-                                Style="{StaticResource Label}"
-                                Text="伺服轴 · 单位 mm" />
+                                Style="{StaticResource AxisMon.Label}"
+                                Text="{Binding AxisNo, StringFormat={}轴号 {0}}" />
                         </StackPanel>
                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                            <Border Background="#E3F2FD" Style="{StaticResource Pill}">
-                                <TextBlock
-                                    FontSize="12"
-                                    Foreground="#1565C0"
-                                    Text="使能" />
+                            <Border Style="{StaticResource AxisMon.PillEnabled}">
+                                <TextBlock Style="{StaticResource AxisMon.PillText}" />
                             </Border>
-                            <Border Background="#E8F5E9" Style="{StaticResource Pill}">
-                                <TextBlock
-                                    FontSize="12"
-                                    Foreground="#2E7D32"
-                                    Text="已回零" />
-                            </Border>
-                            <Border Style="{StaticResource Pill}">
+                            <Border Style="{StaticResource AxisMon.Pill}">
                                 <TextBlock
                                     FontSize="12"
                                     Foreground="#666666"
-                                    Text="限位正常" />
+                                    Text="{Binding MinLimit, StringFormat={}下限 {0:0.###}}" />
+                            </Border>
+                            <Border Style="{StaticResource AxisMon.Pill}">
+                                <TextBlock
+                                    FontSize="12"
+                                    Foreground="#666666"
+                                    Text="{Binding MaxLimit, StringFormat={}上限 {0:0.###}}" />
                             </Border>
                         </StackPanel>
                     </DockPanel>
 
-                    <!--  大位置读数 + 速度/扭矩条  -->
+                    <!--  大目标位置读数 + 加速度/减速度条  -->
                     <Grid Grid.Row="1">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
@@ -386,47 +180,38 @@
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
 
-                        <!--  位置大读数  -->
+                        <!--  目标位置大读数  -->
                         <StackPanel
                             Grid.Row="0"
                             Margin="0,6,0,0"
                             HorizontalAlignment="Center">
-                            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                                <TextBlock
-                                    FontFamily="Consolas"
-                                    FontSize="84"
-                                    FontWeight="Bold"
-                                    Foreground="#000000"
-                                    Text="123.45" />
-                                <TextBlock
-                                    Margin="8,0,0,14"
-                                    VerticalAlignment="Bottom"
-                                    FontFamily="Consolas"
-                                    FontSize="34"
-                                    FontWeight="Bold"
-                                    Foreground="#1565C0"
-                                    Text="mm" />
-                            </StackPanel>
                             <TextBlock
-                                Margin="0,2,0,0"
                                 HorizontalAlignment="Center"
-                                Style="{StaticResource Label}"
-                                Text="目标 125.00 mm  ·  跟随误差 0.02 mm" />
+                                FontFamily="Consolas"
+                                FontSize="84"
+                                FontWeight="Bold"
+                                Foreground="#000000"
+                                Text="{Binding TargetPosition, StringFormat={}{0:0.###}}" />
+                            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource AxisMon.Label}" Text="{Binding MinLimit, StringFormat={}下限 {0:0.###}}" />
+                                <TextBlock Style="{StaticResource AxisMon.Label}" Text="  ·  " />
+                                <TextBlock Style="{StaticResource AxisMon.Label}" Text="{Binding MaxLimit, StringFormat={}上限 {0:0.###}}" />
+                            </StackPanel>
                         </StackPanel>
 
-                        <!--  速度条  -->
+                        <!--  加速度条（宽度写死，不随数据变化）  -->
                         <Grid Grid.Row="1" Margin="24,14,24,0">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
                             <DockPanel Grid.Row="0" Margin="0,0,0,6">
-                                <TextBlock Style="{StaticResource Label}" Text="速度" />
+                                <TextBlock Style="{StaticResource AxisMon.Label}" Text="加速度" />
                                 <TextBlock
                                     HorizontalAlignment="Right"
                                     DockPanel.Dock="Right"
-                                    Style="{StaticResource Value}"
-                                    Text="320 mm/s" />
+                                    Style="{StaticResource AxisMon.Value}"
+                                    Text="{Binding Acceleration, StringFormat={}{0:0.###}}" />
                             </DockPanel>
                             <Border
                                 Grid.Row="1"
@@ -445,19 +230,19 @@
                             </Border>
                         </Grid>
 
-                        <!--  扭矩条  -->
+                        <!--  减速度条（宽度写死，不随数据变化）  -->
                         <Grid Grid.Row="2" Margin="24,12,24,0">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
                             <DockPanel Grid.Row="0" Margin="0,0,0,6">
-                                <TextBlock Style="{StaticResource Label}" Text="扭矩" />
+                                <TextBlock Style="{StaticResource AxisMon.Label}" Text="减速度" />
                                 <TextBlock
                                     HorizontalAlignment="Right"
                                     DockPanel.Dock="Right"
-                                    Style="{StaticResource Value}"
-                                    Text="18 %" />
+                                    Style="{StaticResource AxisMon.Value}"
+                                    Text="{Binding Deceleration, StringFormat={}{0:0.###}}" />
                             </DockPanel>
                             <Border
                                 Grid.Row="1"
@@ -478,28 +263,34 @@
                     </Grid>
 
                     <!--  底部参数行  -->
-                    <DockPanel Grid.Row="2" Margin="4,8,4,0">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock
-                                Margin="0,0,20,0"
-                                Style="{StaticResource Label}"
-                                Text="加速度: 500 mm/s²" />
-                            <TextBlock
-                                Margin="0,0,20,0"
-                                Style="{StaticResource Label}"
-                                Text="最大速度: 1000 mm/s" />
-                            <TextBlock
-                                Margin="0,0,20,0"
-                                Style="{StaticResource Label}"
-                                Text="软限位: ±200 mm" />
-                            <TextBlock Style="{StaticResource Label}" Text="电机温度: 42 °C" />
+                    <StackPanel
+                        Grid.Row="2"
+                        Margin="4,8,4,0"
+                        Orientation="Horizontal">
+                        <StackPanel Margin="0,0,20,0" Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource AxisMon.Label}" Text="轴号: " />
+                            <TextBlock Style="{StaticResource AxisMon.Label}" Text="{Binding AxisNo}" />
                         </StackPanel>
-                    </DockPanel>
+                        <StackPanel Margin="0,0,20,0" Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource AxisMon.Label}" Text="状态: " />
+                            <TextBlock Style="{StaticResource AxisMon.Label}" Text="{Binding Status}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,20,0" Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource AxisMon.Label}" Text="软限位: " />
+                            <TextBlock Style="{StaticResource AxisMon.Label}" Text="{Binding MinLimit, StringFormat={}{0:0.###}}" />
+                            <TextBlock Style="{StaticResource AxisMon.Label}" Text=" ~ " />
+                            <TextBlock Style="{StaticResource AxisMon.Label}" Text="{Binding MaxLimit, StringFormat={}{0:0.###}}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource AxisMon.Label}" Text="使能: " />
+                            <TextBlock Style="{StaticResource AxisMon.EnableText}" />
+                        </StackPanel>
+                    </StackPanel>
                 </Grid>
             </Border>
         </Grid>
 
-        <!--  底部：操作 + 统计 + 报警  -->
+        <!--  底部：操作 + 统计 + 状态摘要  -->
         <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
@@ -511,24 +302,25 @@
             <Border
                 Grid.Column="0"
                 Margin="0,0,6,0"
-                Style="{StaticResource Card}">
+                Style="{StaticResource AxisMon.Card}">
                 <StackPanel>
                     <TextBlock
                         Margin="0,0,0,8"
-                        Style="{StaticResource Label}"
+                        Style="{StaticResource AxisMon.Label}"
                         Text="控制操作" />
                     <UniformGrid Columns="2">
-                        <Button Content="使能" Style="{StaticResource AccentButton}" />
-                        <Button Content="禁用" Style="{StaticResource FlatButton}" />
-                        <Button Content="回零" Style="{StaticResource FlatButton}" />
-                        <Button Content="停止" Style="{StaticResource FlatButton}" />
-                        <Button Content="正向点动" Style="{StaticResource FlatButton}" />
-                        <Button Content="反向点动" Style="{StaticResource FlatButton}" />
+                        <Button Command="{Binding EnableCommand}" Content="使能" Style="{StaticResource AxisMon.AccentButton}" />
+                        <Button Command="{Binding DisableCommand}" Content="禁用" Style="{StaticResource AxisMon.FlatButton}" />
+                        <Button Command="{Binding HomeCommand}" Content="回零" Style="{StaticResource AxisMon.FlatButton}" />
+                        <Button Command="{Binding StopCommand}" Content="停止" Style="{StaticResource AxisMon.FlatButton}" />
+                        <Button Command="{Binding JogPositiveCommand}" Content="正向点动" Style="{StaticResource AxisMon.FlatButton}" />
+                        <Button Command="{Binding JogNegativeCommand}" Content="反向点动" Style="{StaticResource AxisMon.FlatButton}" />
                     </UniformGrid>
                     <Button
                         Margin="4,6,4,0"
+                        Command="{Binding EmergencyStopCommand}"
                         Content="急停 E-STOP"
-                        Style="{StaticResource DangerButton}" />
+                        Style="{StaticResource AxisMon.DangerButton}" />
                 </StackPanel>
             </Border>
 
@@ -536,11 +328,11 @@
             <Border
                 Grid.Column="1"
                 Margin="6,0,6,0"
-                Style="{StaticResource Card}">
+                Style="{StaticResource AxisMon.Card}">
                 <StackPanel>
                     <TextBlock
                         Margin="0,0,0,8"
-                        Style="{StaticResource Label}"
+                        Style="{StaticResource AxisMon.Label}"
                         Text="轴统计" />
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -554,63 +346,69 @@
                         </Grid.RowDefinitions>
                         <TextBlock
                             Margin="0,0,12,6"
-                            Style="{StaticResource Label}"
+                            Style="{StaticResource AxisMon.Label}"
                             Text="轴总数" />
                         <TextBlock
                             Grid.Column="1"
                             Margin="0,0,0,6"
-                            Style="{StaticResource Value}"
-                            Text="4" />
+                            Style="{StaticResource AxisMon.Value}"
+                            Text="{Binding TotalCount}" />
                         <TextBlock
                             Grid.Row="1"
                             Margin="0,0,12,6"
-                            Style="{StaticResource Label}"
+                            Style="{StaticResource AxisMon.Label}"
                             Text="已使能" />
                         <TextBlock
                             Grid.Row="1"
                             Grid.Column="1"
                             Margin="0,0,0,6"
-                            Style="{StaticResource Value}"
-                            Text="3" />
+                            Style="{StaticResource AxisMon.Value}"
+                            Text="{Binding EnabledCount}" />
                         <TextBlock
                             Grid.Row="2"
-                            Style="{StaticResource Label}"
-                            Text="已回零" />
+                            Style="{StaticResource AxisMon.Label}"
+                            Text="未使能" />
                         <TextBlock
                             Grid.Row="2"
                             Grid.Column="1"
-                            Style="{StaticResource Value}"
-                            Text="2" />
+                            Style="{StaticResource AxisMon.Value}"
+                            Text="{Binding DisabledCount}" />
                     </Grid>
                 </StackPanel>
             </Border>
 
-            <!--  报警摘要  -->
+            <!--  状态摘要  -->
             <Border
                 Grid.Column="2"
                 Margin="6,0,0,0"
-                Style="{StaticResource Card}">
+                Style="{StaticResource AxisMon.Card}">
                 <StackPanel>
                     <TextBlock
                         Margin="0,0,0,8"
-                        Style="{StaticResource Label}"
-                        Text="报警摘要" />
-                    <TextBlock
-                        Margin="0,4,0,0"
-                        FontSize="14"
-                        Foreground="#2E7D32"
-                        Text="当前无活动报警" />
-                    <TextBlock
-                        Margin="0,6,0,0"
-                        FontSize="13"
-                        Foreground="#666666"
-                        Text="上次: X3 未回零提示" />
-                    <TextBlock
-                        Margin="0,2,0,0"
-                        FontFamily="Consolas"
-                        FontSize="13"
-                        Foreground="#666666"
-                        Text="时间: 14:32:08" />
+                        Style="{StaticResource AxisMon.Label}"
+                        Text="状态摘要" />
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource AxisMon.Label}" Text="当前状态: " />
+                        <TextBlock
+                            Style="{StaticResource AxisMon.SummaryStatusText}"
+                            Text="{Binding SelectedAxis.Status}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,6,0,0" Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource AxisMon.Label}" Text="当前轴: " />
+                        <TextBlock
+                            FontFamily="Consolas"
+                            FontSize="13"
+                            Foreground="#666666"
+                            Text="{Binding SelectedAxis.AxisName}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,2,0,0" Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource AxisMon.Label}" Text="目标位置: " />
+                        <TextBlock
+                            FontFamily="Consolas"
+                            FontSize="13"
+                            Foreground="#666666"
+                            Text="{Binding SelectedAxis.TargetPosition, StringFormat={}{0:0.###}}" />
+                    </StackPanel>
                 </StackPanel>
             </Border>
         </Grid>

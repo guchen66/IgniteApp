@@ -5,10 +5,13 @@ using IT.Tangdao.Framework.Abstractions.FileAccessor;
 using IT.Tangdao.Framework.Extensions;
 using IT.Tangdao.Framework.Infrastructure;
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Configuration;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Windows.Shapes;
 
 namespace IgniteApp.Infrastructure
 {
@@ -39,12 +42,6 @@ namespace IgniteApp.Infrastructure
 
             var problems = new List<string>();
 
-            var access = ServiceLocator.GetService<IContentAccess>();
-            if (access == null)
-            {
-                throw new InvalidOperationException("导航自检失败：IContentAccess 未注册，无法读取配置");
-            }
-
             // IViewFactory 的方法名集合，即运行期唯一可达的导航白名单
             var factoryMethods = typeof(IViewFactory)
                 .GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)
@@ -59,11 +56,11 @@ namespace IgniteApp.Infrastructure
 
             foreach (var type in navigatTypes)
             {
-                CheckNavigatType(access, type, factoryMethods, problems);
+                CheckNavigatType(type, factoryMethods, problems);
             }
 
             // 规则 5：一级菜单独立走 unity.config，与二级菜单数据源分离
-            CheckPrimaryMenu(access, factoryMethods, problems);
+            CheckPrimaryMenu(factoryMethods, problems);
 
             if (problems.Count > 0)
             {
@@ -81,12 +78,10 @@ namespace IgniteApp.Infrastructure
         /// <summary>
         /// 校验单个导航容器类型对应的二级菜单配置（规则 1 ~ 规则 4）。
         /// </summary>
-        /// <param name="access">配置访问器。</param>
         /// <param name="type">待校验的 ViewModel 类型。</param>
         /// <param name="factoryMethods">IViewFactory 的方法名白名单。</param>
         /// <param name="problems">问题收集列表。</param>
-        private static void CheckNavigatType(
-            IContentAccess access, Type type, List<string> factoryMethods, List<string> problems)
+        private static void CheckNavigatType(Type type, List<string> factoryMethods, List<string> problems)
         {
             var section = type.GetCustomAttribute<ConfigSectionAttribute>()?.SectionName;
 
@@ -99,7 +94,7 @@ namespace IgniteApp.Infrastructure
                 return;
             }
 
-            var pairs = ReadAppSection(access, section);
+            var pairs = ReadAppSection(section);
 
             // 规则 2：配置节必须真实存在且非空（抓「忘了配」）
             if (pairs.Count == 0)
@@ -137,15 +132,13 @@ namespace IgniteApp.Infrastructure
         /// <summary>
         /// 校验一级菜单：数据源固定为 unity.config，节名取 <see cref="NavigationSettings.PrimaryMenuSection"/>。
         /// </summary>
-        /// <param name="access">配置访问器。</param>
         /// <param name="factoryMethods">IViewFactory 的方法名白名单。</param>
         /// <param name="problems">问题收集列表。</param>
-        private static void CheckPrimaryMenu(
-            IContentAccess access, List<string> factoryMethods, List<string> problems)
+        private static void CheckPrimaryMenu(List<string> factoryMethods, List<string> problems)
         {
             var section = NavigationSettings.PrimaryMenuSection;
 
-            var pairs = ReadUnitySection(access, section);
+            var pairs = ReadUnitySection(section);
             if (pairs.Count == 0)
             {
                 problems.Add(string.Format(
@@ -215,79 +208,98 @@ namespace IgniteApp.Infrastructure
         /// <summary>
         /// 读取 App.config 中的 DictionarySectionHandler 节，供二级菜单校验使用。
         /// </summary>
-        /// <param name="access">配置访问器。</param>
         /// <param name="section">节名。</param>
         /// <returns>键值对集合；节不存在或为空时返回空集合。</returns>
-        private static Dictionary<string, string> ReadAppSection(IContentAccess access, string section)
+        private static Dictionary<string, string> ReadAppSection(string section)
         {
+            var result = new Dictionary<string, string>();
             if (string.IsNullOrWhiteSpace(section))
             {
-                return new Dictionary<string, string>();
+                return result;
             }
 
             try
             {
-                var app = access.Default.Empty().AsConfig().SelectAppSection(section);
-                if (app.Data != null && app.Data.Count > 0)
+                // MenuConfiguration 节为 DictionarySectionHandler，取回来是 IDictionary：
+                // 键=序号，值="显示名;工厂方法名"
+                var table = ConfigurationManager.GetSection(section) as IDictionary;
+                if (table == null)
                 {
-                    return new Dictionary<string, string>(app.Data);
+                    return result;
                 }
-            }
-            catch (ArgumentNullException)
-            {
-                // 节不存在时 ConfigurationManager.GetSection 返回 null，
-                // SelectAppSection 内部 Cast<DictionaryEntry>() 会抛此异常，属正常分支
-            }
-            catch (NullReferenceException)
-            {
-                // 兼容旧版框架在节缺失时的 NRE 行为
+
+                foreach (DictionaryEntry entry in table)
+                {
+                    var key = Convert.ToString(entry.Key);
+                    if (string.IsNullOrEmpty(key))
+                    {
+                        continue;
+                    }
+
+                    result[key] = Convert.ToString(entry.Value);
+                }
             }
             catch (InvalidCastException)
             {
                 // 节存在但非 DictionarySectionHandler 类型，视为不可用
             }
-
-            return new Dictionary<string, string>();
+            return result;
         }
 
         /// <summary>
         /// 读取 unity.config 中的一级菜单节，路径与节名均取自 <see cref="NavigationSettings"/>。
         /// </summary>
-        /// <param name="access">配置访问器。</param>
         /// <param name="section">节名。</param>
-        /// <returns>键值对集合；文件不存在、节不存在或为空时返回空集合。</returns>
-        private static Dictionary<string, string> ReadUnitySection(IContentAccess access, string section)
+        /// <returns>键值对集合，保持配置中的书写顺序；文件不存在、节不存在或为空时返回空集合。</returns>
+        internal static List<KeyValuePair<string, string>> ReadUnitySection(string section)
         {
+            var pairs = new List<KeyValuePair<string, string>>();
             if (string.IsNullOrWhiteSpace(section))
             {
-                return new Dictionary<string, string>();
+                return pairs;
             }
 
             var path = NavigationSettings.UnityConfigPath;
             if (!File.Exists(path))
             {
-                return new Dictionary<string, string>();
+                return pairs;
+            }
+            var content = ContentAccess.Reader.LoadTree(path);
+            if (!content.IsSuccess || content.Data == null)
+            {
+                // 文件为空或 XML 结构不合法时视为没有导航配置
+                return pairs;
             }
 
-            try
+            // unity.config 的 add 节点把 title/value 写成 XML 属性；真实层级是
+            // <configuration><节名><menus><add .../></menus></节名></configuration>，
+            // 也存在把 add 直接写在节下的配置，中间层不固定，故从节节点向下递归取全部 add
+            var sections = content.Data.Nodes("configuration." + section);
+            if (!sections.IsSuccess || sections.Data == null)
             {
-                var uni = access.Default.Read(path).AsConfig().SelectSection(section);
-                if (!uni.IsSuccess || uni.Data == null || uni.Data.Count == 0)
+                return pairs;
+            }
+
+            // Descendants 会抹平「同名元素合并成数组、只剩一个时退化为单个对象」的差异，
+            // 但数组容器与元素同名，需用 DescendantElements 排除容器后才是真正的条目
+            const string addNodeName = "add";
+            var adds = sections.Data
+                .SelectMany(sectionNode => sectionNode.DescendantElements(addNodeName));
+
+            foreach (var add in adds)
+            {
+                // title/value 是 XML 属性，统一模型里写作 @title/@value，这里按不带前缀的属性名取值
+                var title = add.Attribute("title");
+                var value = add.Attribute("value");
+                if (string.IsNullOrWhiteSpace(title) || value == null)
                 {
-                    return new Dictionary<string, string>();
+                    continue;
                 }
 
-                // 框架在节缺失时会写入 ("null", null) 这个哨兵项，必须剔除，
-                // 否则会伪造出一条「标题 null 缺少工厂方法名」的假问题
-                return uni.Data
-                    .Where(kv => kv.Key != "null" && kv.Value != null)
-                    .ToDictionary(kv => kv.Key, kv => kv.Value);
+                pairs.Add(new KeyValuePair<string, string>(title, value));
             }
-            catch (InvalidCastException)
-            {
-                // 节类型与 TangdaoMenuSection 不匹配，视为配置错误，由调用方统一报告
-                return new Dictionary<string, string>();
-            }
+
+            return pairs;
         }
 
         #endregion

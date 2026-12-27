@@ -142,41 +142,9 @@
                 </ListView.View>
             </ListView>
 
-            <DataGrid
-                x:Name="dataGrid"
-                Grid.Column="1"
-                AutoGenerateColumns="False"
-                ItemsSource="{Binding FakeLoginInfos}"
-                SelectionMode="Single"
-                SelectionUnit="Cell">
-                <DataGrid.Columns>
-                    <DataGridTextColumn Binding="{Binding UserName}" Header="UserName" />
-                    <DataGridTextColumn Binding="{Binding Password}" Header="Password" />
-                    <DataGridTextColumn Binding="{Binding IsAdmin}" Header="IsAdmin" />
-
-                    <DataGridTemplateColumn Header="IP">
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBlock Foreground="{Binding Path=DataContext.TextColor, RelativeSource={RelativeSource AncestorType=DataGrid}}" Text="{Binding IP}" />
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-
-                        <!--  双击后临时变成 TextBox，失焦即提交  -->
-                        <DataGridTemplateColumn.CellEditingTemplate>
-                            <DataTemplate>
-                                <TextBox Text="{Binding IP, UpdateSourceTrigger=LostFocus}" />
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellEditingTemplate>
-                    </DataGridTemplateColumn>
-                    <DataGridTemplateColumn Header="电话">
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBlock Foreground="{daoMarkup:RelativeBinding Path=DataContext.TextColor, AncestorTypeName=DataGrid}" Text="{Binding UserName}" />
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-                    </DataGridTemplateColumn>
-                </DataGrid.Columns>
-            </DataGrid>
+            <StackPanel Grid.Column="1">
+                <TextBox Width="200" Height="30" Text="{Binding Text}"/>
+            </StackPanel>
         </Grid>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal">

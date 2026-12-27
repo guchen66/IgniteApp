@@ -11,135 +11,23 @@
     mc:Ignorable="d">
     <Window.Resources>
         <!--  卡片  -->
-        <Style x:Key="Card" TargetType="Border">
-            <Setter Property="Background" Value="#F7F7F7" />
-            <Setter Property="BorderBrush" Value="#D5D5D5" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="8" />
-            <Setter Property="Padding" Value="12" />
-        </Style>
 
-        <Style x:Key="Label" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#666666" />
-            <Setter Property="FontSize" Value="13" />
-        </Style>
-        <Style x:Key="Value" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#1A1A1A" />
-            <Setter Property="FontSize" Value="15" />
-            <Setter Property="FontFamily" Value="Consolas" />
-        </Style>
-        <Style x:Key="SectionTitle" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#1A1A1A" />
-            <Setter Property="FontSize" Value="16" />
-            <Setter Property="FontWeight" Value="Bold" />
-        </Style>
 
         <!--  平按钮  -->
-        <Style x:Key="FlatButton" TargetType="Button">
-            <Setter Property="Background" Value="#E8E8E8" />
-            <Setter Property="Foreground" Value="#1A1A1A" />
-            <Setter Property="FontSize" Value="13" />
-            <Setter Property="Height" Value="32" />
-            <Setter Property="Margin" Value="3" />
-            <Setter Property="Padding" Value="10,0" />
-            <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}" CornerRadius="5">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#D8D8D8" />
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter Property="Background" Value="#C8C8C8" />
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter Property="Opacity" Value="0.45" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style
-            x:Key="AccentButton"
-            BasedOn="{StaticResource FlatButton}"
-            TargetType="Button">
-            <Setter Property="Background" Value="#1565C0" />
-            <Setter Property="Foreground" Value="#FFFFFF" />
-            <Setter Property="FontWeight" Value="Bold" />
-        </Style>
-        <Style
-            x:Key="DangerButton"
-            BasedOn="{StaticResource FlatButton}"
-            TargetType="Button">
-            <Setter Property="Background" Value="#C62828" />
-            <Setter Property="Foreground" Value="#FFFFFF" />
-            <Setter Property="FontWeight" Value="Bold" />
-        </Style>
 
         <!--  状态点  -->
-        <Style x:Key="Dot" TargetType="Ellipse">
-            <Setter Property="Width" Value="10" />
-            <Setter Property="Height" Value="10" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="Fill" Value="#BDBDBD" />
-        </Style>
 
         <!--  状态胶囊  -->
-        <Style x:Key="Pill" TargetType="Border">
-            <Setter Property="CornerRadius" Value="10" />
-            <Setter Property="Padding" Value="8,2" />
-            <Setter Property="Margin" Value="0,0,6,0" />
-            <Setter Property="Background" Value="#E8E8E8" />
-        </Style>
 
         <!--  行  -->
-        <Style x:Key="Row" TargetType="Border">
-            <Setter Property="Background" Value="#FFFFFF" />
-            <Setter Property="BorderBrush" Value="#E0E0E0" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="6" />
-            <Setter Property="Padding" Value="10,8" />
-            <Setter Property="Margin" Value="0,0,0,6" />
-        </Style>
 
         <!--  异常行（有账无料/有料无账：橙边）  -->
-        <Style
-            x:Key="RowWarn"
-            BasedOn="{StaticResource Row}"
-            TargetType="Border">
-            <Setter Property="BorderBrush" Value="#EF6C00" />
-            <Setter Property="BorderThickness" Value="2" />
-        </Style>
 
         <!--  严重异常行（有账无料：红边）  -->
-        <Style
-            x:Key="RowBad"
-            BasedOn="{StaticResource Row}"
-            TargetType="Border">
-            <Setter Property="BorderBrush" Value="#C62828" />
-            <Setter Property="BorderThickness" Value="2" />
-        </Style>
 
         <!--  表头  -->
-        <Style x:Key="HeaderCell" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#666666" />
-            <Setter Property="FontSize" Value="12" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-        </Style>
 
         <!--  在籍开关样式（CheckBox 做成小开关）  -->
-        <Style x:Key="EnableCheck" TargetType="CheckBox">
-            <Setter Property="Foreground" Value="#1A1A1A" />
-            <Setter Property="FontSize" Value="13" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="FontFamily" Value="Microsoft YaHei" />
-        </Style>
     </Window.Resources>
 
     <Grid Margin="14">
@@ -153,12 +41,12 @@
         <Border
             Grid.Row="0"
             Margin="0,0,0,12"
-            Style="{StaticResource Card}">
+            Style="{StaticResource MaterialLedger.Card}">
             <DockPanel>
                 <StackPanel Orientation="Horizontal">
                     <TextBlock
                         VerticalAlignment="Center"
-                        Style="{StaticResource SectionTitle}"
+                        Style="{StaticResource MaterialLedger.SectionTitle}"
                         Text="帐料状态" />
                     <TextBlock
                         Margin="10,0,0,0"
@@ -170,28 +58,28 @@
                 </StackPanel>
 
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                    <Ellipse Fill="#2E7D32" Style="{StaticResource Dot}" />
+                    <Ellipse Fill="#2E7D32" Style="{StaticResource MaterialLedger.Dot}" />
                     <TextBlock
                         Margin="6,0,14,0"
                         VerticalAlignment="Center"
                         FontSize="14"
                         Foreground="#2E7D32"
                         Text="有账有料 5" />
-                    <Ellipse Fill="#C62828" Style="{StaticResource Dot}" />
+                    <Ellipse Fill="#C62828" Style="{StaticResource MaterialLedger.Dot}" />
                     <TextBlock
                         Margin="6,0,14,0"
                         VerticalAlignment="Center"
                         FontSize="14"
                         Foreground="#C62828"
                         Text="有账无料 1" />
-                    <Ellipse Fill="#EF6C00" Style="{StaticResource Dot}" />
+                    <Ellipse Fill="#EF6C00" Style="{StaticResource MaterialLedger.Dot}" />
                     <TextBlock
                         Margin="6,0,14,0"
                         VerticalAlignment="Center"
                         FontSize="14"
                         Foreground="#EF6C00"
                         Text="有料无账 1" />
-                    <Ellipse Fill="#BDBDBD" Style="{StaticResource Dot}" />
+                    <Ellipse Fill="#BDBDBD" Style="{StaticResource MaterialLedger.Dot}" />
                     <TextBlock
                         Margin="6,0,0,0"
                         VerticalAlignment="Center"
@@ -206,18 +94,18 @@
         <Border
             Grid.Row="1"
             Margin="0,0,0,12"
-            Style="{StaticResource Card}">
+            Style="{StaticResource MaterialLedger.Card}">
             <DockPanel>
                 <DockPanel Margin="4,0,4,8" DockPanel.Dock="Top">
-                    <TextBlock Style="{StaticResource SectionTitle}" Text="工位帐料" />
+                    <TextBlock Style="{StaticResource MaterialLedger.SectionTitle}" Text="工位帐料" />
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                        <Border Background="#E8F5E9" Style="{StaticResource Pill}">
+                        <Border Background="#E8F5E9" Style="{StaticResource MaterialLedger.Pill}">
                             <TextBlock
                                 FontSize="12"
                                 Foreground="#2E7D32"
                                 Text="在籍 7" />
                         </Border>
-                        <Border Background="#FFF3E0" Style="{StaticResource Pill}">
+                        <Border Background="#FFF3E0" Style="{StaticResource MaterialLedger.Pill}">
                             <TextBlock
                                 FontSize="12"
                                 Foreground="#EF6C00"
@@ -239,38 +127,38 @@
                     </Grid.ColumnDefinitions>
                     <TextBlock
                         Grid.Column="0"
-                        Style="{StaticResource HeaderCell}"
+                        Style="{StaticResource MaterialLedger.HeaderCell}"
                         Text="#" />
                     <TextBlock
                         Grid.Column="1"
-                        Style="{StaticResource HeaderCell}"
+                        Style="{StaticResource MaterialLedger.HeaderCell}"
                         Text="工序" />
                     <TextBlock
                         Grid.Column="2"
-                        Style="{StaticResource HeaderCell}"
+                        Style="{StaticResource MaterialLedger.HeaderCell}"
                         Text="在籍(使能)" />
                     <TextBlock
                         Grid.Column="3"
-                        Style="{StaticResource HeaderCell}"
+                        Style="{StaticResource MaterialLedger.HeaderCell}"
                         Text="在席状态" />
                     <TextBlock
                         Grid.Column="4"
-                        Style="{StaticResource HeaderCell}"
+                        Style="{StaticResource MaterialLedger.HeaderCell}"
                         Text="料号 / 数量" />
                     <TextBlock
                         Grid.Column="5"
-                        Style="{StaticResource HeaderCell}"
+                        Style="{StaticResource MaterialLedger.HeaderCell}"
                         Text="说明" />
                     <TextBlock
                         Grid.Column="6"
-                        Style="{StaticResource HeaderCell}"
+                        Style="{StaticResource MaterialLedger.HeaderCell}"
                         Text="置位 / 清除" />
                 </Grid>
 
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel>
                         <!--  1 上料：有账有料  -->
-                        <Border Style="{StaticResource Row}">
+                        <Border Style="{StaticResource MaterialLedger.Row}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="36" />
@@ -284,7 +172,7 @@
                                 <TextBlock
                                     Grid.Column="0"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource MaterialLedger.Label}"
                                     Text="1" />
                                 <TextBlock
                                     Grid.Column="1"
@@ -297,13 +185,13 @@
                                     VerticalAlignment="Center"
                                     Content="在籍"
                                     IsChecked="True"
-                                    Style="{StaticResource EnableCheck}" />
+                                    Style="{StaticResource MaterialLedger.EnableCheck}" />
                                 <Border
                                     Grid.Column="3"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Center"
                                     Background="#E8F5E9"
-                                    Style="{StaticResource Pill}">
+                                    Style="{StaticResource MaterialLedger.Pill}">
                                     <TextBlock
                                         FontSize="12"
                                         Foreground="#2E7D32"
@@ -312,25 +200,25 @@
                                 <TextBlock
                                     Grid.Column="4"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Value}"
+                                    Style="{StaticResource MaterialLedger.Value}"
                                     Text="PCB-A01 ×20" />
                                 <TextBlock
                                     Grid.Column="5"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource MaterialLedger.Label}"
                                     Text="账料一致" />
                                 <StackPanel
                                     Grid.Column="6"
                                     VerticalAlignment="Center"
                                     Orientation="Horizontal">
-                                    <Button Content="置位" Style="{StaticResource AccentButton}" />
-                                    <Button Content="清除" Style="{StaticResource FlatButton}" />
+                                    <Button Content="置位" Style="{StaticResource MaterialLedger.AccentButton}" />
+                                    <Button Content="清除" Style="{StaticResource MaterialLedger.FlatButton}" />
                                 </StackPanel>
                             </Grid>
                         </Border>
 
                         <!--  2 电路板制造：有账有料  -->
-                        <Border Style="{StaticResource Row}">
+                        <Border Style="{StaticResource MaterialLedger.Row}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="36" />
@@ -344,7 +232,7 @@
                                 <TextBlock
                                     Grid.Column="0"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource MaterialLedger.Label}"
                                     Text="2" />
                                 <TextBlock
                                     Grid.Column="1"
@@ -357,13 +245,13 @@
                                     VerticalAlignment="Center"
                                     Content="在籍"
                                     IsChecked="True"
-                                    Style="{StaticResource EnableCheck}" />
+                                    Style="{StaticResource MaterialLedger.EnableCheck}" />
                                 <Border
                                     Grid.Column="3"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Center"
                                     Background="#E8F5E9"
-                                    Style="{StaticResource Pill}">
+                                    Style="{StaticResource MaterialLedger.Pill}">
                                     <TextBlock
                                         FontSize="12"
                                         Foreground="#2E7D32"
@@ -372,25 +260,25 @@
                                 <TextBlock
                                     Grid.Column="4"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Value}"
+                                    Style="{StaticResource MaterialLedger.Value}"
                                     Text="PCB-B02 ×18" />
                                 <TextBlock
                                     Grid.Column="5"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource MaterialLedger.Label}"
                                     Text="账料一致" />
                                 <StackPanel
                                     Grid.Column="6"
                                     VerticalAlignment="Center"
                                     Orientation="Horizontal">
-                                    <Button Content="置位" Style="{StaticResource AccentButton}" />
-                                    <Button Content="清除" Style="{StaticResource FlatButton}" />
+                                    <Button Content="置位" Style="{StaticResource MaterialLedger.AccentButton}" />
+                                    <Button Content="清除" Style="{StaticResource MaterialLedger.FlatButton}" />
                                 </StackPanel>
                             </Grid>
                         </Border>
 
                         <!--  3 电路板测试：有账无料（红边）  -->
-                        <Border Style="{StaticResource RowBad}">
+                        <Border Style="{StaticResource MaterialLedger.RowBad}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="36" />
@@ -404,7 +292,7 @@
                                 <TextBlock
                                     Grid.Column="0"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource MaterialLedger.Label}"
                                     Text="3" />
                                 <TextBlock
                                     Grid.Column="1"
@@ -417,13 +305,13 @@
                                     VerticalAlignment="Center"
                                     Content="在籍"
                                     IsChecked="True"
-                                    Style="{StaticResource EnableCheck}" />
+                                    Style="{StaticResource MaterialLedger.EnableCheck}" />
                                 <Border
                                     Grid.Column="3"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Center"
                                     Background="#FFEBEE"
-                                    Style="{StaticResource Pill}">
+                                    Style="{StaticResource MaterialLedger.Pill}">
                                     <TextBlock
                                         FontSize="12"
                                         Foreground="#C62828"
@@ -432,7 +320,7 @@
                                 <TextBlock
                                     Grid.Column="4"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Value}"
+                                    Style="{StaticResource MaterialLedger.Value}"
                                     Text="PCB-B02 ×0" />
                                 <TextBlock
                                     Grid.Column="5"
@@ -444,14 +332,14 @@
                                     Grid.Column="6"
                                     VerticalAlignment="Center"
                                     Orientation="Horizontal">
-                                    <Button Content="置位" Style="{StaticResource AccentButton}" />
-                                    <Button Content="清除" Style="{StaticResource DangerButton}" />
+                                    <Button Content="置位" Style="{StaticResource MaterialLedger.AccentButton}" />
+                                    <Button Content="清除" Style="{StaticResource MaterialLedger.DangerButton}" />
                                 </StackPanel>
                             </Grid>
                         </Border>
 
                         <!--  4 组装：有账有料  -->
-                        <Border Style="{StaticResource Row}">
+                        <Border Style="{StaticResource MaterialLedger.Row}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="36" />
@@ -465,7 +353,7 @@
                                 <TextBlock
                                     Grid.Column="0"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource MaterialLedger.Label}"
                                     Text="4" />
                                 <TextBlock
                                     Grid.Column="1"
@@ -478,13 +366,13 @@
                                     VerticalAlignment="Center"
                                     Content="在籍"
                                     IsChecked="True"
-                                    Style="{StaticResource EnableCheck}" />
+                                    Style="{StaticResource MaterialLedger.EnableCheck}" />
                                 <Border
                                     Grid.Column="3"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Center"
                                     Background="#E8F5E9"
-                                    Style="{StaticResource Pill}">
+                                    Style="{StaticResource MaterialLedger.Pill}">
                                     <TextBlock
                                         FontSize="12"
                                         Foreground="#2E7D32"
@@ -493,25 +381,25 @@
                                 <TextBlock
                                     Grid.Column="4"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Value}"
+                                    Style="{StaticResource MaterialLedger.Value}"
                                     Text="ASM-C03 ×12" />
                                 <TextBlock
                                     Grid.Column="5"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource MaterialLedger.Label}"
                                     Text="账料一致" />
                                 <StackPanel
                                     Grid.Column="6"
                                     VerticalAlignment="Center"
                                     Orientation="Horizontal">
-                                    <Button Content="置位" Style="{StaticResource AccentButton}" />
-                                    <Button Content="清除" Style="{StaticResource FlatButton}" />
+                                    <Button Content="置位" Style="{StaticResource MaterialLedger.AccentButton}" />
+                                    <Button Content="清除" Style="{StaticResource MaterialLedger.FlatButton}" />
                                 </StackPanel>
                             </Grid>
                         </Border>
 
                         <!--  5 装药：有料无账（橙边）  -->
-                        <Border Style="{StaticResource RowWarn}">
+                        <Border Style="{StaticResource MaterialLedger.RowWarn}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="36" />
@@ -525,7 +413,7 @@
                                 <TextBlock
                                     Grid.Column="0"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource MaterialLedger.Label}"
                                     Text="5" />
                                 <TextBlock
                                     Grid.Column="1"
@@ -538,13 +426,13 @@
                                     VerticalAlignment="Center"
                                     Content="在籍"
                                     IsChecked="False"
-                                    Style="{StaticResource EnableCheck}" />
+                                    Style="{StaticResource MaterialLedger.EnableCheck}" />
                                 <Border
                                     Grid.Column="3"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Center"
                                     Background="#FFF3E0"
-                                    Style="{StaticResource Pill}">
+                                    Style="{StaticResource MaterialLedger.Pill}">
                                     <TextBlock
                                         FontSize="12"
                                         Foreground="#EF6C00"
@@ -553,7 +441,7 @@
                                 <TextBlock
                                     Grid.Column="4"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Value}"
+                                    Style="{StaticResource MaterialLedger.Value}"
                                     Text="CHG-D04 ×6" />
                                 <TextBlock
                                     Grid.Column="5"
@@ -565,14 +453,14 @@
                                     Grid.Column="6"
                                     VerticalAlignment="Center"
                                     Orientation="Horizontal">
-                                    <Button Content="置位" Style="{StaticResource AccentButton}" />
-                                    <Button Content="清除" Style="{StaticResource FlatButton}" />
+                                    <Button Content="置位" Style="{StaticResource MaterialLedger.AccentButton}" />
+                                    <Button Content="清除" Style="{StaticResource MaterialLedger.FlatButton}" />
                                 </StackPanel>
                             </Grid>
                         </Border>
 
                         <!--  6 密封：无账无料（空位）  -->
-                        <Border Style="{StaticResource Row}">
+                        <Border Style="{StaticResource MaterialLedger.Row}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="36" />
@@ -586,7 +474,7 @@
                                 <TextBlock
                                     Grid.Column="0"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource MaterialLedger.Label}"
                                     Text="6" />
                                 <TextBlock
                                     Grid.Column="1"
@@ -599,12 +487,12 @@
                                     VerticalAlignment="Center"
                                     Content="在籍"
                                     IsChecked="False"
-                                    Style="{StaticResource EnableCheck}" />
+                                    Style="{StaticResource MaterialLedger.EnableCheck}" />
                                 <Border
                                     Grid.Column="3"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Pill}">
+                                    Style="{StaticResource MaterialLedger.Pill}">
                                     <TextBlock
                                         FontSize="12"
                                         Foreground="#666666"
@@ -613,25 +501,25 @@
                                 <TextBlock
                                     Grid.Column="4"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Value}"
+                                    Style="{StaticResource MaterialLedger.Value}"
                                     Text="—" />
                                 <TextBlock
                                     Grid.Column="5"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource MaterialLedger.Label}"
                                     Text="空位" />
                                 <StackPanel
                                     Grid.Column="6"
                                     VerticalAlignment="Center"
                                     Orientation="Horizontal">
-                                    <Button Content="置位" Style="{StaticResource AccentButton}" />
-                                    <Button Content="清除" Style="{StaticResource FlatButton}" />
+                                    <Button Content="置位" Style="{StaticResource MaterialLedger.AccentButton}" />
+                                    <Button Content="清除" Style="{StaticResource MaterialLedger.FlatButton}" />
                                 </StackPanel>
                             </Grid>
                         </Border>
 
                         <!--  7 安全测试：有账有料  -->
-                        <Border Style="{StaticResource Row}">
+                        <Border Style="{StaticResource MaterialLedger.Row}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="36" />
@@ -645,7 +533,7 @@
                                 <TextBlock
                                     Grid.Column="0"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource MaterialLedger.Label}"
                                     Text="7" />
                                 <TextBlock
                                     Grid.Column="1"
@@ -658,13 +546,13 @@
                                     VerticalAlignment="Center"
                                     Content="在籍"
                                     IsChecked="True"
-                                    Style="{StaticResource EnableCheck}" />
+                                    Style="{StaticResource MaterialLedger.EnableCheck}" />
                                 <Border
                                     Grid.Column="3"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Center"
                                     Background="#E8F5E9"
-                                    Style="{StaticResource Pill}">
+                                    Style="{StaticResource MaterialLedger.Pill}">
                                     <TextBlock
                                         FontSize="12"
                                         Foreground="#2E7D32"
@@ -673,25 +561,25 @@
                                 <TextBlock
                                     Grid.Column="4"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Value}"
+                                    Style="{StaticResource MaterialLedger.Value}"
                                     Text="ST-E05 ×10" />
                                 <TextBlock
                                     Grid.Column="5"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource MaterialLedger.Label}"
                                     Text="账料一致" />
                                 <StackPanel
                                     Grid.Column="6"
                                     VerticalAlignment="Center"
                                     Orientation="Horizontal">
-                                    <Button Content="置位" Style="{StaticResource AccentButton}" />
-                                    <Button Content="清除" Style="{StaticResource FlatButton}" />
+                                    <Button Content="置位" Style="{StaticResource MaterialLedger.AccentButton}" />
+                                    <Button Content="清除" Style="{StaticResource MaterialLedger.FlatButton}" />
                                 </StackPanel>
                             </Grid>
                         </Border>
 
                         <!--  8 装箱：有账有料  -->
-                        <Border Style="{StaticResource Row}">
+                        <Border Style="{StaticResource MaterialLedger.Row}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="36" />
@@ -705,7 +593,7 @@
                                 <TextBlock
                                     Grid.Column="0"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource MaterialLedger.Label}"
                                     Text="8" />
                                 <TextBlock
                                     Grid.Column="1"
@@ -718,13 +606,13 @@
                                     VerticalAlignment="Center"
                                     Content="在籍"
                                     IsChecked="True"
-                                    Style="{StaticResource EnableCheck}" />
+                                    Style="{StaticResource MaterialLedger.EnableCheck}" />
                                 <Border
                                     Grid.Column="3"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Center"
                                     Background="#E8F5E9"
-                                    Style="{StaticResource Pill}">
+                                    Style="{StaticResource MaterialLedger.Pill}">
                                     <TextBlock
                                         FontSize="12"
                                         Foreground="#2E7D32"
@@ -733,25 +621,25 @@
                                 <TextBlock
                                     Grid.Column="4"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Value}"
+                                    Style="{StaticResource MaterialLedger.Value}"
                                     Text="BOX-F06 ×24" />
                                 <TextBlock
                                     Grid.Column="5"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource MaterialLedger.Label}"
                                     Text="账料一致" />
                                 <StackPanel
                                     Grid.Column="6"
                                     VerticalAlignment="Center"
                                     Orientation="Horizontal">
-                                    <Button Content="置位" Style="{StaticResource AccentButton}" />
-                                    <Button Content="清除" Style="{StaticResource FlatButton}" />
+                                    <Button Content="置位" Style="{StaticResource MaterialLedger.AccentButton}" />
+                                    <Button Content="清除" Style="{StaticResource MaterialLedger.FlatButton}" />
                                 </StackPanel>
                             </Grid>
                         </Border>
 
                         <!--  9 下料：无账无料  -->
-                        <Border Style="{StaticResource Row}">
+                        <Border Style="{StaticResource MaterialLedger.Row}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="36" />
@@ -765,7 +653,7 @@
                                 <TextBlock
                                     Grid.Column="0"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource MaterialLedger.Label}"
                                     Text="9" />
                                 <TextBlock
                                     Grid.Column="1"
@@ -778,12 +666,12 @@
                                     VerticalAlignment="Center"
                                     Content="在籍"
                                     IsChecked="False"
-                                    Style="{StaticResource EnableCheck}" />
+                                    Style="{StaticResource MaterialLedger.EnableCheck}" />
                                 <Border
                                     Grid.Column="3"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Pill}">
+                                    Style="{StaticResource MaterialLedger.Pill}">
                                     <TextBlock
                                         FontSize="12"
                                         Foreground="#666666"
@@ -792,19 +680,19 @@
                                 <TextBlock
                                     Grid.Column="4"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Value}"
+                                    Style="{StaticResource MaterialLedger.Value}"
                                     Text="—" />
                                 <TextBlock
                                     Grid.Column="5"
                                     VerticalAlignment="Center"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource MaterialLedger.Label}"
                                     Text="空位" />
                                 <StackPanel
                                     Grid.Column="6"
                                     VerticalAlignment="Center"
                                     Orientation="Horizontal">
-                                    <Button Content="置位" Style="{StaticResource AccentButton}" />
-                                    <Button Content="清除" Style="{StaticResource FlatButton}" />
+                                    <Button Content="置位" Style="{StaticResource MaterialLedger.AccentButton}" />
+                                    <Button Content="清除" Style="{StaticResource MaterialLedger.FlatButton}" />
                                 </StackPanel>
                             </Grid>
                         </Border>
@@ -814,17 +702,17 @@
         </Border>
 
         <!--  底部：汇总操作  -->
-        <Border Grid.Row="2" Style="{StaticResource Card}">
+        <Border Grid.Row="2" Style="{StaticResource MaterialLedger.Card}">
             <DockPanel>
                 <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
-                    <Ellipse Fill="#C62828" Style="{StaticResource Dot}" />
+                    <Ellipse Fill="#C62828" Style="{StaticResource MaterialLedger.Dot}" />
                     <TextBlock
                         Margin="6,0,20,0"
                         VerticalAlignment="Center"
                         FontSize="14"
                         Foreground="#C62828"
                         Text="1 个工位有账无料（电路板测试）" />
-                    <Ellipse Fill="#EF6C00" Style="{StaticResource Dot}" />
+                    <Ellipse Fill="#EF6C00" Style="{StaticResource MaterialLedger.Dot}" />
                     <TextBlock
                         Margin="6,0,0,0"
                         VerticalAlignment="Center"
@@ -833,9 +721,9 @@
                         Text="1 个工位有料无账（装药）" />
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                    <Button Content="全部置位" Style="{StaticResource AccentButton}" />
-                    <Button Content="全部清除" Style="{StaticResource DangerButton}" />
-                    <Button Content="刷新" Style="{StaticResource FlatButton}" />
+                    <Button Content="全部置位" Style="{StaticResource MaterialLedger.AccentButton}" />
+                    <Button Content="全部清除" Style="{StaticResource MaterialLedger.DangerButton}" />
+                    <Button Content="刷新" Style="{StaticResource MaterialLedger.FlatButton}" />
                 </StackPanel>
             </DockPanel>
         </Border>

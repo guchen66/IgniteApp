@@ -1,11 +1,13 @@
 ﻿using HandyControl.Controls;
 using IgniteApp.Bases;
+using IgniteApp.Infrastructure;
 using IgniteShared.Dtos;
 using IgniteShared.Enums;
 using IgniteShared.Globals.Local;
 using IT.Tangdao.Framework.Abstractions.FileAccessor;
 using IT.Tangdao.Framework.Abstractions.Loggers;
 using IT.Tangdao.Framework.Abstractions.Results;
+using IT.Tangdao.Framework.Attributes;
 using IT.Tangdao.Framework.Commands;
 using IT.Tangdao.Framework.DaoTasks;
 using IT.Tangdao.Framework.Enums;
@@ -67,21 +69,28 @@ namespace IgniteApp.Shell.Home.ViewModels
             set => SetAndNotify(ref _textColor, value);
         }
 
+        private string _text;
+        [StringHandler(StringHandlerOption.Trim | StringHandlerOption.ToUpper)]
+        public string Text
+        {
+            get => _text;
+            set => SetAndNotify(ref _text, value);
+        }
+
         public IWindowManager windowManager;
-        public IContentAccess contentAccess;
         public ICommand UnlockCommand { get; set; }
         public ICommand GetCellInfoCommand { get; set; }
         public ICommand GetIlistCellInfoCommand { get; set; }
         private readonly ITangdaoLogger Logger = TangdaoLogger.Get(typeof(UserInfoViewModel));
 
-        public UserInfoViewModel(IWindowManager windowManager, IContentAccess contentAccess)
+        public UserInfoViewModel(IWindowManager windowManager)
         {
             this.windowManager = windowManager;
-            this.contentAccess = contentAccess;
             UnlockCommand = new TangdaoCommand<string>(ExecuteUnlock);
             GetCellInfoCommand = new TangdaoCommand<DataGridCellInfo>(ExecuteGetCellInfo);
             GetIlistCellInfoCommand = new TangdaoCommand<IList<DataGridCellInfo>>(ExecuteIListGetCellInfo);
             ShowUserInfo();
+            Text = " hello ";
         }
 
         private void ExecuteGetCellInfo(DataGridCellInfo info)
@@ -97,13 +106,92 @@ namespace IgniteApp.Shell.Home.ViewModels
         public void ShowUserInfo()
         {
             ObservableCollection<int> sss = new ObservableCollection<int>();
-            var loginList = contentAccess.Default.Read(Path.Combine(IgniteInfoLocation.User, "UserInfo.xml")).AsXml().SelectNodes<LoginDto>().ToList();
+
+            var userInfoPath = Path.Combine(IgniteInfoLocation.User, "UserInfo.xml");
+            var loginList = ReadLogins(userInfoPath);
             LoginInfos = new BindableCollection<LoginDto>(loginList);
 
             var tangdaoDataFaker = new TangdaoDataFaker<LoginDto>();
             var lists = tangdaoDataFaker.Build(200);
             FakeLoginInfos = new BindableCollection<LoginDto>(lists);
             // NotifyCollectionChangedEventArgs notifyCollectionChangedEventArgs = new NotifyCollectionChangedEventArgs();
+        }
+
+        /// <summary>
+        /// 读取 UserInfo.xml 中的登录账号集合。
+        /// 多个 Login 节点被解析成数组、只剩一个节点时退化为对象，节点视图由 Elements 统一平展。
+        /// </summary>
+        /// <param name="userInfoPath">UserInfo.xml 的完整路径。</param>
+        /// <returns>登录账号集合；文件为空、缺失或结构不符时返回空集合。</returns>
+        private static List<LoginDto> ReadLogins(string userInfoPath)
+        {
+            var loginList = new List<LoginDto>();
+
+            // 空文件或非结构化内容不具备树能力，LoadTree 直接返回失败，LoginInfos 保持空集合
+            var result = ContentAccess.Reader.LoadTree(userInfoPath);
+            if (!result.IsSuccess || result.Data == null)
+            {
+                return loginList;
+            }
+
+            // Role 由 UserName 的 setter 按内置规则重置，XML 属性 Id 业务上未使用，
+            // 因此只映射业务真正使用的字段，再组装成 LoginDto
+            const string path = "$.UserInfo.Login";
+            var rows = new List<UserInfoRow>();
+
+            // Elements 一次抹平「数组 / 单个对象」两种形态，不必再先试集合映射、失败再退单对象映射
+            var nodes = result.Data.Nodes(path);
+            if (nodes.IsSuccess && nodes.Data != null)
+            {
+                rows.AddRange(nodes.Data.SelectMany(node => node.Elements()).Select(ToUserInfoRow));
+            }
+
+            foreach (var row in rows)
+            {
+                if (row == null)
+                {
+                    continue;
+                }
+
+                var login = new LoginDto();
+                // UserName 的 setter 会按内置规则重置 Role/IsAdmin，故 Role/IsAdmin 在其后按文件值写回
+                login.UserName = row.UserName;
+                login.Password = row.Password;
+                login.IP = row.IP;
+
+                bool isAdmin;
+                if (bool.TryParse(row.IsAdmin, out isAdmin))
+                {
+                    login.IsAdmin = isAdmin;
+                }
+
+                DateTime loginTime;
+                if (DateTime.TryParse(row.LoginTime, out loginTime))
+                {
+                    login.LoginTime = loginTime;
+                }
+
+                loginList.Add(login);
+            }
+
+            return loginList;
+        }
+
+        /// <summary>
+        /// 把 Login 元素节点映射成 <see cref="UserInfoRow"/>。
+        /// </summary>
+        /// <param name="node">Login 元素节点。</param>
+        /// <returns>字段全部按文本读取的行对象。</returns>
+        private static UserInfoRow ToUserInfoRow(IContentNode node)
+        {
+            return new UserInfoRow
+            {
+                UserName = node.ChildText("UserName"),
+                Password = node.ChildText("Password"),
+                IP = node.ChildText("IP"),
+                IsAdmin = node.ChildText("IsAdmin"),
+                LoginTime = node.ChildText("LoginTime"),
+            };
         }
 
         public void GenerateReport()
@@ -142,6 +230,24 @@ namespace IgniteApp.Shell.Home.ViewModels
         {
             base.OnDeactivate();
         }
+    }
+
+    /// <summary>
+    /// UserInfo.xml 中 Login 节点的强类型载体。
+    /// 字段全部用字符串接收，避免 XML 文本（如 "True"、日期文本）在映射阶段抛异常；
+    /// XML 属性 Id（JSON 中表现为 @Id）不参与映射，业务上也未使用。
+    /// </summary>
+    public class UserInfoRow
+    {
+        public string UserName { get; set; }
+
+        public string Password { get; set; }
+
+        public string IsAdmin { get; set; }
+
+        public string IP { get; set; }
+
+        public string LoginTime { get; set; }
     }
 
     public class Animal

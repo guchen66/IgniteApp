@@ -11,87 +11,6 @@
     d:DesignHeight="450"
     d:DesignWidth="800"
     mc:Ignorable="d">
-    <UserControl.Resources>
-        <!--  卡片  -->
-        <Style x:Key="Card" TargetType="Border">
-            <Setter Property="Background" Value="#F7F7F7" />
-            <Setter Property="BorderBrush" Value="#D5D5D5" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="8" />
-            <Setter Property="Padding" Value="12" />
-        </Style>
-
-        <!--  标签 / 值  -->
-        <Style x:Key="Label" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#666666" />
-            <Setter Property="FontSize" Value="13" />
-        </Style>
-        <Style x:Key="Value" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#1A1A1A" />
-            <Setter Property="FontSize" Value="15" />
-            <Setter Property="FontFamily" Value="Consolas" />
-        </Style>
-        <Style x:Key="SectionTitle" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#1A1A1A" />
-            <Setter Property="FontSize" Value="16" />
-            <Setter Property="FontWeight" Value="Bold" />
-        </Style>
-
-        <!--  平按钮  -->
-        <Style x:Key="FlatButton" TargetType="Button">
-            <Setter Property="Background" Value="#E8E8E8" />
-            <Setter Property="Foreground" Value="#1A1A1A" />
-            <Setter Property="FontSize" Value="14" />
-            <Setter Property="Height" Value="38" />
-            <Setter Property="Margin" Value="4" />
-            <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}" CornerRadius="5">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#D8D8D8" />
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter Property="Background" Value="#C8C8C8" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style
-            x:Key="AccentButton"
-            BasedOn="{StaticResource FlatButton}"
-            TargetType="Button">
-            <Setter Property="Background" Value="#1565C0" />
-            <Setter Property="Foreground" Value="#FFFFFF" />
-            <Setter Property="FontWeight" Value="Bold" />
-        </Style>
-
-        <!--  IO 状态指示点  -->
-        <Style x:Key="IoDot" TargetType="Ellipse">
-            <Setter Property="Width" Value="12" />
-            <Setter Property="Height" Value="12" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="Fill" Value="#BDBDBD" />
-        </Style>
-
-        <!--  单个 IO 点卡片  -->
-        <Style x:Key="IoCell" TargetType="Border">
-            <Setter Property="Background" Value="#FFFFFF" />
-            <Setter Property="BorderBrush" Value="#E0E0E0" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="6" />
-            <Setter Property="Padding" Value="10,8" />
-            <Setter Property="Margin" Value="4" />
-        </Style>
-    </UserControl.Resources>
-
     <Grid Margin="14">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -103,12 +22,12 @@
         <Border
             Grid.Row="0"
             Margin="0,0,0,12"
-            Style="{StaticResource Card}">
+            Style="{StaticResource IOMon.Card}">
             <DockPanel>
                 <StackPanel Orientation="Horizontal">
                     <TextBlock
                         VerticalAlignment="Center"
-                        Style="{StaticResource SectionTitle}"
+                        Style="{StaticResource IOMon.SectionTitle}"
                         Text="IO 状态监控" />
                     <TextBlock
                         Margin="10,0,0,0"
@@ -168,24 +87,24 @@
             <Border
                 Grid.Column="0"
                 Margin="0,0,6,0"
-                Style="{StaticResource Card}">
+                Style="{StaticResource IOMon.Card}">
                 <DockPanel>
                     <TextBlock
                         Margin="4,0,0,10"
                         DockPanel.Dock="Top"
-                        Style="{StaticResource SectionTitle}"
+                        Style="{StaticResource IOMon.SectionTitle}"
                         Text="数字量输入 (DI)" />
 
                     <UniformGrid Columns="4" Rows="4">
                         <!--  每格：通道名 + 状态点 + 状态文字  -->
-                        <Border Style="{StaticResource IoCell}">
+                        <Border Style="{StaticResource IOMon.IoCell}">
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Fill="#2E7D32" Style="{StaticResource IoDot}" />
+                                <Ellipse Fill="#2E7D32" Style="{StaticResource IOMon.IoDot}" />
                                 <TextBlock
                                     Margin="8,0,0,0"
                                     VerticalAlignment="Center"
                                     FontFamily="Consolas"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource IOMon.Label}"
                                     Text="X0" />
                                 <TextBlock
                                     Margin="8,0,0,0"
@@ -196,14 +115,14 @@
                                     Text="ON" />
                             </StackPanel>
                         </Border>
-                        <Border Style="{StaticResource IoCell}">
+                        <Border Style="{StaticResource IOMon.IoCell}">
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Style="{StaticResource IoDot}" />
+                                <Ellipse Style="{StaticResource IOMon.IoDot}" />
                                 <TextBlock
                                     Margin="8,0,0,0"
                                     VerticalAlignment="Center"
                                     FontFamily="Consolas"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource IOMon.Label}"
                                     Text="X1" />
                                 <TextBlock
                                     Margin="8,0,0,0"
@@ -214,14 +133,14 @@
                                     Text="OFF" />
                             </StackPanel>
                         </Border>
-                        <Border Style="{StaticResource IoCell}">
+                        <Border Style="{StaticResource IOMon.IoCell}">
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Fill="#2E7D32" Style="{StaticResource IoDot}" />
+                                <Ellipse Fill="#2E7D32" Style="{StaticResource IOMon.IoDot}" />
                                 <TextBlock
                                     Margin="8,0,0,0"
                                     VerticalAlignment="Center"
                                     FontFamily="Consolas"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource IOMon.Label}"
                                     Text="X2" />
                                 <TextBlock
                                     Margin="8,0,0,0"
@@ -232,14 +151,14 @@
                                     Text="ON" />
                             </StackPanel>
                         </Border>
-                        <Border Style="{StaticResource IoCell}">
+                        <Border Style="{StaticResource IOMon.IoCell}">
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Style="{StaticResource IoDot}" />
+                                <Ellipse Style="{StaticResource IOMon.IoDot}" />
                                 <TextBlock
                                     Margin="8,0,0,0"
                                     VerticalAlignment="Center"
                                     FontFamily="Consolas"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource IOMon.Label}"
                                     Text="X3" />
                                 <TextBlock
                                     Margin="8,0,0,0"
@@ -250,14 +169,14 @@
                                     Text="OFF" />
                             </StackPanel>
                         </Border>
-                        <Border Style="{StaticResource IoCell}">
+                        <Border Style="{StaticResource IOMon.IoCell}">
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Style="{StaticResource IoDot}" />
+                                <Ellipse Style="{StaticResource IOMon.IoDot}" />
                                 <TextBlock
                                     Margin="8,0,0,0"
                                     VerticalAlignment="Center"
                                     FontFamily="Consolas"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource IOMon.Label}"
                                     Text="X4" />
                                 <TextBlock
                                     Margin="8,0,0,0"
@@ -268,14 +187,14 @@
                                     Text="OFF" />
                             </StackPanel>
                         </Border>
-                        <Border Style="{StaticResource IoCell}">
+                        <Border Style="{StaticResource IOMon.IoCell}">
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Fill="#2E7D32" Style="{StaticResource IoDot}" />
+                                <Ellipse Fill="#2E7D32" Style="{StaticResource IOMon.IoDot}" />
                                 <TextBlock
                                     Margin="8,0,0,0"
                                     VerticalAlignment="Center"
                                     FontFamily="Consolas"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource IOMon.Label}"
                                     Text="X5" />
                                 <TextBlock
                                     Margin="8,0,0,0"
@@ -286,14 +205,14 @@
                                     Text="ON" />
                             </StackPanel>
                         </Border>
-                        <Border Style="{StaticResource IoCell}">
+                        <Border Style="{StaticResource IOMon.IoCell}">
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Style="{StaticResource IoDot}" />
+                                <Ellipse Style="{StaticResource IOMon.IoDot}" />
                                 <TextBlock
                                     Margin="8,0,0,0"
                                     VerticalAlignment="Center"
                                     FontFamily="Consolas"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource IOMon.Label}"
                                     Text="X6" />
                                 <TextBlock
                                     Margin="8,0,0,0"
@@ -304,14 +223,14 @@
                                     Text="OFF" />
                             </StackPanel>
                         </Border>
-                        <Border Style="{StaticResource IoCell}">
+                        <Border Style="{StaticResource IOMon.IoCell}">
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Fill="#EF6C00" Style="{StaticResource IoDot}" />
+                                <Ellipse Fill="#EF6C00" Style="{StaticResource IOMon.IoDot}" />
                                 <TextBlock
                                     Margin="8,0,0,0"
                                     VerticalAlignment="Center"
                                     FontFamily="Consolas"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource IOMon.Label}"
                                     Text="X7" />
                                 <TextBlock
                                     Margin="8,0,0,0"
@@ -330,23 +249,23 @@
             <Border
                 Grid.Column="1"
                 Margin="6,0,0,0"
-                Style="{StaticResource Card}">
+                Style="{StaticResource IOMon.Card}">
                 <DockPanel>
                     <TextBlock
                         Margin="4,0,0,10"
                         DockPanel.Dock="Top"
-                        Style="{StaticResource SectionTitle}"
+                        Style="{StaticResource IOMon.SectionTitle}"
                         Text="数字量输出 (DO)" />
 
                     <UniformGrid Columns="4" Rows="4">
-                        <Border Style="{StaticResource IoCell}">
+                        <Border Style="{StaticResource IOMon.IoCell}">
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Fill="#2E7D32" Style="{StaticResource IoDot}" />
+                                <Ellipse Fill="#2E7D32" Style="{StaticResource IOMon.IoDot}" />
                                 <TextBlock
                                     Margin="8,0,0,0"
                                     VerticalAlignment="Center"
                                     FontFamily="Consolas"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource IOMon.Label}"
                                     Text="Y0" />
                                 <TextBlock
                                     Margin="8,0,0,0"
@@ -357,14 +276,14 @@
                                     Text="ON" />
                             </StackPanel>
                         </Border>
-                        <Border Style="{StaticResource IoCell}">
+                        <Border Style="{StaticResource IOMon.IoCell}">
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Style="{StaticResource IoDot}" />
+                                <Ellipse Style="{StaticResource IOMon.IoDot}" />
                                 <TextBlock
                                     Margin="8,0,0,0"
                                     VerticalAlignment="Center"
                                     FontFamily="Consolas"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource IOMon.Label}"
                                     Text="Y1" />
                                 <TextBlock
                                     Margin="8,0,0,0"
@@ -375,14 +294,14 @@
                                     Text="OFF" />
                             </StackPanel>
                         </Border>
-                        <Border Style="{StaticResource IoCell}">
+                        <Border Style="{StaticResource IOMon.IoCell}">
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Style="{StaticResource IoDot}" />
+                                <Ellipse Style="{StaticResource IOMon.IoDot}" />
                                 <TextBlock
                                     Margin="8,0,0,0"
                                     VerticalAlignment="Center"
                                     FontFamily="Consolas"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource IOMon.Label}"
                                     Text="Y2" />
                                 <TextBlock
                                     Margin="8,0,0,0"
@@ -393,14 +312,14 @@
                                     Text="OFF" />
                             </StackPanel>
                         </Border>
-                        <Border Style="{StaticResource IoCell}">
+                        <Border Style="{StaticResource IOMon.IoCell}">
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Fill="#2E7D32" Style="{StaticResource IoDot}" />
+                                <Ellipse Fill="#2E7D32" Style="{StaticResource IOMon.IoDot}" />
                                 <TextBlock
                                     Margin="8,0,0,0"
                                     VerticalAlignment="Center"
                                     FontFamily="Consolas"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource IOMon.Label}"
                                     Text="Y3" />
                                 <TextBlock
                                     Margin="8,0,0,0"
@@ -411,14 +330,14 @@
                                     Text="ON" />
                             </StackPanel>
                         </Border>
-                        <Border Style="{StaticResource IoCell}">
+                        <Border Style="{StaticResource IOMon.IoCell}">
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Style="{StaticResource IoDot}" />
+                                <Ellipse Style="{StaticResource IOMon.IoDot}" />
                                 <TextBlock
                                     Margin="8,0,0,0"
                                     VerticalAlignment="Center"
                                     FontFamily="Consolas"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource IOMon.Label}"
                                     Text="Y4" />
                                 <TextBlock
                                     Margin="8,0,0,0"
@@ -429,14 +348,14 @@
                                     Text="OFF" />
                             </StackPanel>
                         </Border>
-                        <Border Style="{StaticResource IoCell}">
+                        <Border Style="{StaticResource IOMon.IoCell}">
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Style="{StaticResource IoDot}" />
+                                <Ellipse Style="{StaticResource IOMon.IoDot}" />
                                 <TextBlock
                                     Margin="8,0,0,0"
                                     VerticalAlignment="Center"
                                     FontFamily="Consolas"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource IOMon.Label}"
                                     Text="Y5" />
                                 <TextBlock
                                     Margin="8,0,0,0"
@@ -447,14 +366,14 @@
                                     Text="OFF" />
                             </StackPanel>
                         </Border>
-                        <Border Style="{StaticResource IoCell}">
+                        <Border Style="{StaticResource IOMon.IoCell}">
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Style="{StaticResource IoDot}" />
+                                <Ellipse Style="{StaticResource IOMon.IoDot}" />
                                 <TextBlock
                                     Margin="8,0,0,0"
                                     VerticalAlignment="Center"
                                     FontFamily="Consolas"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource IOMon.Label}"
                                     Text="Y6" />
                                 <TextBlock
                                     Margin="8,0,0,0"
@@ -465,14 +384,14 @@
                                     Text="OFF" />
                             </StackPanel>
                         </Border>
-                        <Border Style="{StaticResource IoCell}">
+                        <Border Style="{StaticResource IOMon.IoCell}">
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Style="{StaticResource IoDot}" />
+                                <Ellipse Style="{StaticResource IOMon.IoDot}" />
                                 <TextBlock
                                     Margin="8,0,0,0"
                                     VerticalAlignment="Center"
                                     FontFamily="Consolas"
-                                    Style="{StaticResource Label}"
+                                    Style="{StaticResource IOMon.Label}"
                                     Text="Y7" />
                                 <TextBlock
                                     Margin="8,0,0,0"
@@ -500,11 +419,11 @@
             <Border
                 Grid.Column="0"
                 Margin="0,0,6,0"
-                Style="{StaticResource Card}">
+                Style="{StaticResource IOMon.Card}">
                 <StackPanel>
                     <TextBlock
                         Margin="0,0,0,8"
-                        Style="{StaticResource Label}"
+                        Style="{StaticResource IOMon.Label}"
                         Text="通道统计" />
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -518,32 +437,32 @@
                         </Grid.RowDefinitions>
                         <TextBlock
                             Margin="0,0,12,6"
-                            Style="{StaticResource Label}"
+                            Style="{StaticResource IOMon.Label}"
                             Text="DI 总数" />
                         <TextBlock
                             Grid.Column="1"
                             Margin="0,0,0,6"
-                            Style="{StaticResource Value}"
+                            Style="{StaticResource IOMon.Value}"
                             Text="32" />
                         <TextBlock
                             Grid.Row="1"
                             Margin="0,0,12,6"
-                            Style="{StaticResource Label}"
+                            Style="{StaticResource IOMon.Label}"
                             Text="DO 总数" />
                         <TextBlock
                             Grid.Row="1"
                             Grid.Column="1"
                             Margin="0,0,0,6"
-                            Style="{StaticResource Value}"
+                            Style="{StaticResource IOMon.Value}"
                             Text="32" />
                         <TextBlock
                             Grid.Row="2"
-                            Style="{StaticResource Label}"
+                            Style="{StaticResource IOMon.Label}"
                             Text="刷新周期" />
                         <TextBlock
                             Grid.Row="2"
                             Grid.Column="1"
-                            Style="{StaticResource Value}"
+                            Style="{StaticResource IOMon.Value}"
                             Text="100 ms" />
                     </Grid>
                 </StackPanel>
@@ -553,11 +472,11 @@
             <Border
                 Grid.Column="1"
                 Margin="6,0,6,0"
-                Style="{StaticResource Card}">
+                Style="{StaticResource IOMon.Card}">
                 <StackPanel>
                     <TextBlock
                         Margin="0,0,0,8"
-                        Style="{StaticResource Label}"
+                        Style="{StaticResource IOMon.Label}"
                         Text="报警摘要" />
                     <TextBlock
                         Margin="0,4,0,0"
@@ -582,17 +501,17 @@
             <Border
                 Grid.Column="2"
                 Margin="6,0,0,0"
-                Style="{StaticResource Card}">
+                Style="{StaticResource IOMon.Card}">
                 <StackPanel>
                     <TextBlock
                         Margin="0,0,0,8"
-                        Style="{StaticResource Label}"
+                        Style="{StaticResource IOMon.Label}"
                         Text="操作" />
                     <UniformGrid Columns="2">
-                        <Button Content="刷新" Style="{StaticResource FlatButton}" />
-                        <Button Content="全部复位" Style="{StaticResource FlatButton}" />
-                        <Button Content="导出记录" Style="{StaticResource FlatButton}" />
-                        <Button Content="强制输出" Style="{StaticResource AccentButton}" />
+                        <Button Content="刷新" Style="{StaticResource IOMon.FlatButton}" />
+                        <Button Content="全部复位" Style="{StaticResource IOMon.FlatButton}" />
+                        <Button Content="导出记录" Style="{StaticResource IOMon.FlatButton}" />
+                        <Button Content="强制输出" Style="{StaticResource IOMon.AccentButton}" />
                     </UniformGrid>
                 </StackPanel>
             </Border>

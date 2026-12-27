@@ -70,11 +70,9 @@ namespace IgniteApp.Shell.ProcessParame.ViewModels
         }
 
         public string PageTitle => "";
-        private readonly IContentAccess _contentAccess;
 
-        public CO2TeachViewModel(IContentAccess contentAccess)
+        public CO2TeachViewModel()
         {
-            _contentAccess = contentAccess;
             // _channel = channel;
             SetCommand = MinidaoCommand.Create(ExecuteSet);
             UnlockCommand = MinidaoCommand.Create<string>(ExecuteUnlock);
