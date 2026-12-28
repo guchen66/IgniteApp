@@ -9,7 +9,7 @@ using IgniteApp.Shell.Home.ViewModels;
 using IgniteApp.Tests;
 using IgniteDevices.PLC;
 using IgniteShared.Globals.Common;
-using IT.Tangdao.Framework.Abstractions.Messaging;
+using IT.Tangdao.Abstractions.Messaging;
 using Stylet;
 using StyletIoC;
 using System;
@@ -17,7 +17,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
-using TangdaoEvents = IT.Tangdao.Framework.Events;
+using TangdaoEvents = IT.Tangdao.Events;
 
 namespace IgniteApp.ViewModels
 {

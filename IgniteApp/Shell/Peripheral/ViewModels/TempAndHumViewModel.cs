@@ -2,7 +2,7 @@
 using IgniteApp.Bases;
 using IgniteDevices.TempAndHum;
 using IgniteShared.Globals.System;
-using IT.Tangdao.Framework.Abstractions.FileAccessor;
+using IT.Tangdao.Abstractions.FileAccessor;
 using Stylet;
 using System;
 using System.Collections.Generic;

@@ -1,5 +1,5 @@
 ﻿using IgniteApp.Shell.Peripheral.Args;
-using IT.Tangdao.Framework.Enums;
+using IT.Tangdao.Enums;
 using IT.Tangdao.Framework.Mvvm;
 using System;
 

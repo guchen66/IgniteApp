@@ -1,10 +1,10 @@
 ﻿using IgniteApp.Bases;
-using IT.Tangdao.Framework.Abstractions;
-using IT.Tangdao.Framework.Abstractions.Loggers;
-using IT.Tangdao.Framework.Abstractions.Messaging;
+using IT.Tangdao.Framework.Abstractions;using IT.Tangdao.Abstractions;
+using IT.Tangdao.Abstractions.Loggers;
+using IT.Tangdao.Abstractions.Messaging;
 using IT.Tangdao.Framework.Abstractions.Navigation;
-using IT.Tangdao.Framework.DaoTasks;
-using IT.Tangdao.Framework.Extensions;
+using IT.Tangdao.DaoTasks;
+using IT.Tangdao.Framework.Extensions;using IT.Tangdao.Extensions;
 using Stylet;
 using System;
 using System.IO;

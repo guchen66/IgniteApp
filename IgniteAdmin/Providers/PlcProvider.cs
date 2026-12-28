@@ -1,8 +1,8 @@
 ﻿using IgniteDevices.Connections;
 using IgniteDevices.Core.Models.Results;
-using IT.Tangdao.Framework.Abstractions.Loggers;
-using IT.Tangdao.Framework.Abstractions.Results;
-using IT.Tangdao.Framework.Extensions;
+using IT.Tangdao.Abstractions.Loggers;
+using IT.Tangdao.Abstractions.Results;
+using IT.Tangdao.Framework.Extensions;using IT.Tangdao.Extensions;
 using System;
 
 namespace IgniteAdmin.Providers

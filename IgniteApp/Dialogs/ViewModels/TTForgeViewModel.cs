@@ -1,4 +1,4 @@
-﻿using IT.Tangdao.Framework.Abstractions.Loggers;
+﻿using IT.Tangdao.Abstractions.Loggers;
 using Stylet;
 using System;
 using System.Collections.Generic;

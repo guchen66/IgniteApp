@@ -1,7 +1,7 @@
 ﻿using IgniteDevices.Connections.Interfaces;
 using IgniteDevices.PLC.Services;
-using IT.Tangdao.Framework.Abstractions.Loggers;
-using IT.Tangdao.Framework.Extensions;
+using IT.Tangdao.Abstractions.Loggers;
+using IT.Tangdao.Framework.Extensions;using IT.Tangdao.Extensions;
 using Modbus.Device;
 using System;
 using System.Collections.Generic;

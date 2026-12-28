@@ -35,9 +35,12 @@
     <Reference Include="halcondotnetxl">
       <HintPath>..\..\..\..\nuget\StartDll\halcondotnetxl.dll</HintPath>
     </Reference>
-    <Reference Include="IT.Tangdao.Framework, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+    <Reference Include="IT.Tangdao.Framework">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\..\nuget\MyPackages\.Netframework\IT.Tangdao.Framework.dll</HintPath>
+    </Reference>
+    <Reference Include="IT.Tangdao.Lite">
+      <HintPath>..\..\..\..\nuget\MyPackages\.Netframework\IT.Tangdao.Lite.dll</HintPath>
     </Reference>
     <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>

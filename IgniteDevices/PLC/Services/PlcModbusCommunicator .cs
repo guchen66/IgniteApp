@@ -1,8 +1,8 @@
 ﻿using IgniteDevices.Connections;
 using IgniteDevices.Connections.Interfaces;
 using IgniteDevices.Core.Models;
-using IT.Tangdao.Framework.Abstractions.Loggers;
-using IT.Tangdao.Framework.Abstractions.Results;
+using IT.Tangdao.Abstractions.Loggers;
+using IT.Tangdao.Abstractions.Results;
 using Modbus.Device;
 using System;
 

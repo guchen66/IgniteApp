@@ -1,7 +1,7 @@
 ﻿using IgniteAdmin.Interfaces;
 using IgniteShared.Globals.Common.Works;
-using IT.Tangdao.Framework.Abstractions.Loggers;
-using IT.Tangdao.Framework.Extensions;
+using IT.Tangdao.Abstractions.Loggers;
+using IT.Tangdao.Framework.Extensions;using IT.Tangdao.Extensions;
 using System;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;

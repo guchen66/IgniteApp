@@ -1,5 +1,5 @@
-﻿using IT.Tangdao.Framework.Infrastructure;
-using IT.Tangdao.Framework.Serializers;
+﻿using IT.Tangdao.Framework.Infrastructure;using IT.Tangdao.Infrastructure;
+using IT.Tangdao.Serializers;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;

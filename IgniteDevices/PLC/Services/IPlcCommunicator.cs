@@ -1,5 +1,5 @@
 ﻿using IgniteDevices.Core.Models;
-using IT.Tangdao.Framework.Abstractions.Results;
+using IT.Tangdao.Abstractions.Results;
 
 namespace IgniteDevices.PLC.Services
 {

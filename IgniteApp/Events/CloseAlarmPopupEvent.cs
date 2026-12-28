@@ -1,6 +1,6 @@
 ﻿using IgniteDevices.PLC;
 using IT.Tangdao.Framework.Attributes;
-using IT.Tangdao.Framework.Events;
+using IT.Tangdao.Framework.Events;using IT.Tangdao.Events;
 using System;
 
 namespace IgniteApp.Events

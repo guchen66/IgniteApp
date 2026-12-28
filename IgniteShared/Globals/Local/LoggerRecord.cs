@@ -1,6 +1,7 @@
-﻿using IT.Tangdao.Framework.Abstractions.Loggers;
-using IT.Tangdao.Framework.Extensions;
-using IT.Tangdao.Framework.Infrastructure;
+﻿using IT.Tangdao.Abstractions.Loggers;
+using IT.Tangdao.Framework.Extensions;using IT.Tangdao.Extensions;
+using IT.Tangdao.Extensions;
+using IT.Tangdao.Framework.Infrastructure;using IT.Tangdao.Infrastructure;
 using System;
 using System.Collections.Generic;
 using System.IO;

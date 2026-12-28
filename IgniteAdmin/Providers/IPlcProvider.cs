@@ -1,5 +1,5 @@
 ﻿using IgniteDevices.Connections;
-using IT.Tangdao.Framework.Abstractions.Results;
+using IT.Tangdao.Abstractions.Results;
 
 namespace IgniteAdmin.Providers
 {

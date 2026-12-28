@@ -1,6 +1,6 @@
 ﻿//using EntityFramework.DynamicFilters;
 using IgniteShared.Entitys;
-using IT.Tangdao.Framework.Infrastructure;
+using IT.Tangdao.Framework.Infrastructure;using IT.Tangdao.Infrastructure;
 using Newtonsoft.Json.Linq;
 using SQLite.CodeFirst;
 using System.Data.Entity;

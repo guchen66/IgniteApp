@@ -1,6 +1,6 @@
 ﻿using IgniteApp.Bases;
 using IgniteApp.Shell.Set.Models;
-using IT.Tangdao.Framework.Commands;
+using IT.Tangdao.Framework.Commands;using IT.Tangdao.Commands;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;

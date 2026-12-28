@@ -1,8 +1,8 @@
 using IgniteApp.Bases;
 using IgniteApp.Interfaces;
 using IgniteShared.Attributes;
-using IT.Tangdao.Framework.Abstractions;
-using IT.Tangdao.Framework.Abstractions.FileAccessor;
+using IT.Tangdao.Framework.Abstractions;using IT.Tangdao.Abstractions;
+using IT.Tangdao.Abstractions.FileAccessor;
 using Stylet;
 using System.Collections.Generic;
 

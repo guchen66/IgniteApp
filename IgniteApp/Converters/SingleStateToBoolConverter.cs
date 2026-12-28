@@ -1,5 +1,5 @@
 ﻿using IgniteApp.Shell.Peripheral.Models;
-using IT.Tangdao.Framework.Enums;
+using IT.Tangdao.Enums;
 using System;
 using System.Globalization;
 using System.Windows.Data;

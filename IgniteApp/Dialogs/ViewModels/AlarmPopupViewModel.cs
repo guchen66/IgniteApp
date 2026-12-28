@@ -1,9 +1,9 @@
 ﻿using IgniteApp.Events;
 using IgniteDevices.PLC;
 
-using IT.Tangdao.Framework.Abstractions.Loggers;
-using TangdaoEvents = IT.Tangdao.Framework.Events;
-using IT.Tangdao.Framework.Extensions;
+using IT.Tangdao.Abstractions.Loggers;
+using TangdaoEvents = IT.Tangdao.Events;
+using IT.Tangdao.Framework.Extensions;using IT.Tangdao.Extensions;
 using Stylet;
 using System;
 using System.Collections.ObjectModel;

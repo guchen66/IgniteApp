@@ -1,7 +1,7 @@
 ﻿using IgniteDb;
 using IgniteDb.IRepositorys;
 using IgniteDb.Repositorys;
-using IT.Tangdao.Framework.Abstractions.FileAccessor;
+using IT.Tangdao.Abstractions.FileAccessor;
 using StyletIoC;
 
 namespace IgniteApp.Modules

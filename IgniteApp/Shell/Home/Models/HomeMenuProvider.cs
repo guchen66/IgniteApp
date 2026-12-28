@@ -1,4 +1,4 @@
-﻿using IT.Tangdao.Framework.Extensions;
+﻿using IT.Tangdao.Framework.Extensions;using IT.Tangdao.Extensions;
 using System;
 using System.Collections.Generic;
 using System.Linq;

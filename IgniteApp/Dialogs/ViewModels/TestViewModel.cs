@@ -1,7 +1,7 @@
 ﻿using IgniteApp.Common;
 using IgniteApp.Extensions;
-using IT.Tangdao.Framework.Commands;
-using IT.Tangdao.Framework.Enums;
+using IT.Tangdao.Framework.Commands;using IT.Tangdao.Commands;
+using IT.Tangdao.Enums;
 using Stylet;
 using System;
 using System.Collections.Generic;
@@ -9,10 +9,10 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading;
 using System.Windows.Threading;
-using IT.Tangdao.Framework.Extensions;
-using IT.Tangdao.Framework.Events;
+using IT.Tangdao.Framework.Extensions;using IT.Tangdao.Extensions;
+using IT.Tangdao.Framework.Events;using IT.Tangdao.Events;
 using IgniteApp.Shell.Footer.ViewModels;
-using IT.Tangdao.Framework.Abstractions.Loggers;
+using IT.Tangdao.Abstractions.Loggers;
 
 namespace IgniteApp.Dialogs.ViewModels
 {

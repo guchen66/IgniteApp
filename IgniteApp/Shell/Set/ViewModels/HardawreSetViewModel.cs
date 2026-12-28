@@ -1,8 +1,8 @@
 ﻿using IgniteApp.Shell.Set.Models;
-using IT.Tangdao.Framework.Abstractions.Loggers;
-using IT.Tangdao.Framework.Abstractions.Messaging;
-using IT.Tangdao.Framework.Commands;
-using IT.Tangdao.Framework.Extensions;
+using IT.Tangdao.Abstractions.Loggers;
+using IT.Tangdao.Abstractions.Messaging;
+using IT.Tangdao.Framework.Commands;using IT.Tangdao.Commands;
+using IT.Tangdao.Framework.Extensions;using IT.Tangdao.Extensions;
 using Stylet;
 using System;
 using System.Windows.Input;

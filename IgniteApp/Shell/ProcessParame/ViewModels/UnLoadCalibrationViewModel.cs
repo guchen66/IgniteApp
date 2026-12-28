@@ -1,8 +1,8 @@
 ﻿using IgniteApp.Bases;
 using IgniteApp.Dialogs.ViewModels;
 using IgniteApp.Shell.ProcessParame.Models;
-using IT.Tangdao.Framework.Common;
-using IT.Tangdao.Framework.Extensions;
+using IT.Tangdao.Framework.Common;using IT.Tangdao.Common;
+using IT.Tangdao.Framework.Extensions;using IT.Tangdao.Extensions;
 using Stylet;
 using StyletIoC;
 using System;

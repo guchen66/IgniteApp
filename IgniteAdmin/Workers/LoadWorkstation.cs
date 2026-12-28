@@ -1,8 +1,8 @@
 ﻿using IgniteShared.Events;
 using IgniteShared.Globals.Common.Works;
-using IT.Tangdao.Framework.Abstractions.FileAccessor;
-using IT.Tangdao.Framework.Abstractions.Loggers;
-using IT.Tangdao.Framework.Extensions;
+using IT.Tangdao.Abstractions.FileAccessor;
+using IT.Tangdao.Abstractions.Loggers;
+using IT.Tangdao.Framework.Extensions;using IT.Tangdao.Extensions;
 using Stylet;
 using StyletIoC;
 using System;

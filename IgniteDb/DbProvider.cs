@@ -1,4 +1,4 @@
-﻿using IT.Tangdao.Framework.Infrastructure;
+﻿using IT.Tangdao.Framework.Infrastructure;using IT.Tangdao.Infrastructure;
 using System;
 using System.Configuration;
 using System.Data.SQLite;

@@ -83,6 +83,9 @@
     <Reference Include="IT.Tangdao.Framework">
       <HintPath>..\..\..\..\nuget\MyPackages\.Netframework\IT.Tangdao.Framework.dll</HintPath>
     </Reference>
+    <Reference Include="IT.Tangdao.Lite">
+      <HintPath>..\..\..\..\nuget\MyPackages\.Netframework\IT.Tangdao.Lite.dll</HintPath>
+    </Reference>
     <Reference Include="IT.Tangdao.Xaml">
       <HintPath>..\..\..\..\nuget\MyPackages\.Netframework\IT.Tangdao.Xaml.dll</HintPath>
     </Reference>

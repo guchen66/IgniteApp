@@ -1,7 +1,7 @@
 ﻿using IgniteAdmin.Managers.Main;
 using IgniteApp.Shell.Peripheral.ViewModels;
 using IT.Tangdao.Framework.Abstractions.Navigation;
-using IT.Tangdao.Framework.Attributes;
+using IT.Tangdao.Framework.Attributes;using IT.Tangdao.Attributes;
 using StyletIoC;
 using System;
 using System.Collections;

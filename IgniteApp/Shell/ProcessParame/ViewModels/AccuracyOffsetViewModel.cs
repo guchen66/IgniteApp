@@ -1,7 +1,7 @@
 ﻿using IgniteApp.Shell.ProcessParame.Models;
-using IT.Tangdao.Framework.Abstractions.Loggers;
-using IT.Tangdao.Framework.Extensions;
-using IT.Tangdao.Framework.Infrastructure;
+using IT.Tangdao.Abstractions.Loggers;
+using IT.Tangdao.Framework.Extensions;using IT.Tangdao.Extensions;
+using IT.Tangdao.Framework.Infrastructure;using IT.Tangdao.Infrastructure;
 using Stylet;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;

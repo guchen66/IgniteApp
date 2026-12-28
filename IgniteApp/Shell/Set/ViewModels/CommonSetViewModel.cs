@@ -1,6 +1,6 @@
 ﻿using IgniteApp.Assets.Themes;
 using IgniteApp.Bases;
-using IT.Tangdao.Framework.Commands;
+using IT.Tangdao.Framework.Commands;using IT.Tangdao.Commands;
 using System.Windows.Input;
 
 namespace IgniteApp.Shell.Set.ViewModels

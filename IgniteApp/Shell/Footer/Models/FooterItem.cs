@@ -1,4 +1,4 @@
-﻿using IT.Tangdao.Framework.Abstractions;
+﻿using IT.Tangdao.Framework.Abstractions;using IT.Tangdao.Abstractions;
 
 namespace IgniteApp.Shell.Footer.Models
 {

@@ -1,5 +1,5 @@
 ﻿using IgniteShared.Models;
-using IT.Tangdao.Framework.Infrastructure;
+using IT.Tangdao.Framework.Infrastructure;using IT.Tangdao.Infrastructure;
 using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;

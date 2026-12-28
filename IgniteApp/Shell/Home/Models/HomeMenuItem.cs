@@ -1,5 +1,5 @@
 ﻿using IgniteApp.Common;
-using IT.Tangdao.Framework.Extensions;
+using IT.Tangdao.Framework.Extensions;using IT.Tangdao.Extensions;
 using Stylet;
 using System;
 using System.Collections;

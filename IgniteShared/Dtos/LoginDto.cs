@@ -1,5 +1,6 @@
 ﻿using IgniteShared.Enums;
-using IT.Tangdao.Framework.Attributes;
+using IT.Tangdao.Framework.Attributes;using IT.Tangdao.Attributes;
+using IT.Tangdao.Attributes;
 using IT.Tangdao.Framework.Mvvm;
 using System;
 using System.Xml.Serialization;

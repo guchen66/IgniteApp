@@ -1,6 +1,6 @@
 ﻿using IgniteApp.Bases;
 using IgniteApp.Common;
-using IT.Tangdao.Framework.Commands;
+using IT.Tangdao.Framework.Commands;using IT.Tangdao.Commands;
 using Stylet;
 using System.Linq;
 using System.Windows.Input;

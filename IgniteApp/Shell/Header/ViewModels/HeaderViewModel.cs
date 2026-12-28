@@ -1,5 +1,5 @@
 ﻿using IgniteApp.Bases;
-using IT.Tangdao.Framework.Commands;
+using IT.Tangdao.Framework.Commands;using IT.Tangdao.Commands;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;

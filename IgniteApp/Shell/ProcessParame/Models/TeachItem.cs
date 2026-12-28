@@ -1,4 +1,4 @@
-﻿using IT.Tangdao.Framework.Attributes;
+﻿using IT.Tangdao.Framework.Attributes;using IT.Tangdao.Attributes;
 using IT.Tangdao.Framework.Mvvm;
 
 namespace IgniteApp.Shell.ProcessParame.Models

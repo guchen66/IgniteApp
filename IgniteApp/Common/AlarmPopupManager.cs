@@ -1,6 +1,6 @@
 ﻿using IgniteApp.Events;
 using IgniteDevices.PLC;
-using TangdaoEvents = IT.Tangdao.Framework.Events;
+using TangdaoEvents = IT.Tangdao.Events;
 using Stylet;
 using System;
 

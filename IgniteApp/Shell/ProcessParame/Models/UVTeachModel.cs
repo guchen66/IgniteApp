@@ -1,5 +1,5 @@
-﻿using IT.Tangdao.Framework.Attributes;
-using IT.Tangdao.Framework.Faker;
+﻿using IT.Tangdao.Framework.Attributes;using IT.Tangdao.Attributes;
+using IT.Tangdao.Faker;
 using IT.Tangdao.Framework.Mvvm;
 using System.Xml.Serialization;
 

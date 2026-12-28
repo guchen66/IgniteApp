@@ -1,6 +1,6 @@
-﻿using IT.Tangdao.Framework.Enums;
-using IT.Tangdao.Framework.Infrastructure;
-using IT.Tangdao.Framework.Paths;
+﻿using IT.Tangdao.Enums;
+using IT.Tangdao.Framework.Infrastructure;using IT.Tangdao.Infrastructure;
+using IT.Tangdao.Paths;
 using System;
 using System.Drawing;
 using System.Globalization;

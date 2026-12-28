@@ -1,7 +1,7 @@
 ﻿using IgniteShared.Args;
 using IgniteShared.Enums;
 using IgniteShared.Globals.Local;
-using IT.Tangdao.Framework.Infrastructure;
+using IT.Tangdao.Framework.Infrastructure;using IT.Tangdao.Infrastructure;
 using System;
 using System.Collections.Generic;
 using System.Linq;
