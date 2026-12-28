@@ -28,15 +28,7 @@ namespace IgniteApp.Interfaces
                     screen = new AccountSetView();
                     break;
 
-                case 3:
-                    screen = new NetSetView();
-                    break;
-
                 case 4:
-                    screen = new HardawreSetView();
-                    break;
-
-                case 5:
                     screen = new AssistSetView();
                     break;
 

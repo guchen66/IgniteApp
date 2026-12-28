@@ -1,10 +1,12 @@
 ﻿using IgniteApp.Bases;
-using IT.Tangdao.Framework.Abstractions;using IT.Tangdao.Abstractions;
+using IT.Tangdao.Framework.Abstractions;
+using IT.Tangdao.Abstractions;
 using IT.Tangdao.Abstractions.Loggers;
 using IT.Tangdao.Abstractions.Messaging;
 using IT.Tangdao.Framework.Abstractions.Navigation;
 using IT.Tangdao.DaoTasks;
-using IT.Tangdao.Framework.Extensions;using IT.Tangdao.Extensions;
+using IT.Tangdao.Framework.Extensions;
+using IT.Tangdao.Extensions;
 using Stylet;
 using System;
 using System.IO;
@@ -14,7 +16,7 @@ using System.Windows.Controls;
 
 namespace IgniteApp.Shell.Peripheral.ViewModels
 {
-    public class ResistiveViewModel : Screen,ITangdaoPage
+    public class ResistiveViewModel : RouteViewModelBase
     {
         private static readonly ITangdaoLogger Logger = TangdaoLogger.Get(typeof(ResistiveViewModel));
 
@@ -39,7 +41,6 @@ namespace IgniteApp.Shell.Peripheral.ViewModels
             set => SetAndNotify(ref _data, value);
         }
 
-        public string PageTitle =>DisplayName;
 
         public void BreakUI()
         {
@@ -61,21 +62,6 @@ namespace IgniteApp.Shell.Peripheral.ViewModels
                 string cache = "Hello";
                 Data = cache;
             });
-        }
-
-        public void OnNavigatedTo(ITangdaoParameter parameter = null)
-        {
-            
-        }
-
-        public void OnNavigatedFrom()
-        {
-            
-        }
-
-        public bool CanNavigateAway()
-        {
-            return true;
         }
     }
 }

@@ -1,8 +1,14 @@
 ﻿using IgniteApp.Bases;
 using IgniteApp.Shell.Set.Models;
-using IT.Tangdao.Framework.Commands;using IT.Tangdao.Commands;
+using IgniteShared.Globals.Local;
+using IT.Tangdao.Abstractions.FileAccessor;
+using IT.Tangdao.Commands;
+using IT.Tangdao.Framework.Commands;
+using Newtonsoft.Json.Linq;
+using System;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.IO;
 using System.Linq;
 using System.Windows.Input;
 
@@ -44,13 +50,14 @@ namespace IgniteApp.Shell.Set.ViewModels
         /// <summary>重新从配置文件装载坐标轴。</summary>
         public ICommand ReloadCommand { get; private set; }
 
+        public ICommand SaveCommand { get; set; }
+
         #endregion
 
         #region--.ctor--
 
         /// <summary>使用进程内共享的数据源构造。</summary>
-        public AxisArgsViewModel()
-            : this(AxisProvider.Instance)
+        public AxisArgsViewModel(): this(AxisProvider.Instance)
         {
         }
 
@@ -62,9 +69,11 @@ namespace IgniteApp.Shell.Set.ViewModels
 
             MoveCommand = new TangdaoCommand<AxisItem>(MoveAxis, CanMoveAxis);
             ReloadCommand = new TangdaoCommand<object>(parameter => Reload());
-
+            SaveCommand = new TangdaoCommand(ExecuteSave);
             Subscribe();
         }
+
+
 
         #endregion
 
@@ -164,6 +173,33 @@ namespace IgniteApp.Shell.Set.ViewModels
             }
         }
 
+        private void ExecuteSave()
+        {
+
+            var array = ContentElement.Array(CommonInfo.AxisElementName);
+            foreach (var item in _axes)
+            {
+                array.AddChild(ToElement(item));
+            }
+            var foldPath = Path.Combine(IgniteInfoLocation.Recipe, CommonInfo.AxisFileName);
+
+            var s1=ContentAccess.Reader.Load(foldPath);
+            var root = ContentElement.Root().AddChild(ContentElement.Object(CommonInfo.AxisRootName).AddChild(array));
+            var result = ContentAccess.Writer.Save(foldPath, root);
+        }
+        private static IContentElement ToElement(AxisItem item)
+        {
+            return ContentElement.AnonymousObject()
+                .AddChild(ContentElement.Value("AxisNo", item.AxisNo))
+                .AddChild(ContentElement.Value("AxisName", item.AxisName))
+                .AddChild(ContentElement.Value("Enabled", item.Enabled))
+                .AddChild(ContentElement.Value("MinLimit", item.MinLimit))
+                .AddChild(ContentElement.Value("MaxLimit", item.MaxLimit))
+                .AddChild(ContentElement.Value("TargetPosition", item.TargetPosition))
+                .AddChild(ContentElement.Value("Acceleration", item.Acceleration))
+                .AddChild(ContentElement.Value("Deceleration", item.Deceleration))
+                .AddChild(ContentElement.Value("Status", item.Status));
+        }
         #endregion
     }
 }

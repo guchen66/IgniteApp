@@ -8,16 +8,21 @@ using IgniteShared.Delegates;
 using IgniteShared.Dtos;
 using IgniteShared.Enums;
 using IgniteShared.Globals.Local;
-using IT.Tangdao.Framework.Abstractions;using IT.Tangdao.Abstractions;
+using IT.Tangdao.Framework.Abstractions;
+using IT.Tangdao.Abstractions;
 using IT.Tangdao.Abstractions.FileAccessor;
 using IT.Tangdao.Abstractions.Loggers;
-using IT.Tangdao.Framework.Attributes;using IT.Tangdao.Attributes;
-using IT.Tangdao.Framework.Commands;using IT.Tangdao.Commands;
+using IT.Tangdao.Framework.Attributes;
+using IT.Tangdao.Attributes;
+using IT.Tangdao.Framework.Commands;
+using IT.Tangdao.Commands;
 using IT.Tangdao.Enums;
-using IT.Tangdao.Framework.Extensions;using IT.Tangdao.Extensions;
+using IT.Tangdao.Framework.Extensions;
+using IT.Tangdao.Extensions;
 using IT.Tangdao.Paths;
 using IT.Tangdao.Serializers;
-using IT.Tangdao.Framework.Threading;using IT.Tangdao.Threading;
+using IT.Tangdao.Framework.Threading;
+using IT.Tangdao.Threading;
 using Stylet;
 using System;
 using System.Collections.Generic;
@@ -141,6 +146,7 @@ namespace IgniteApp.ViewModels
                 var isRememberValue = isRememberNodes.IsSuccess && isRememberNodes.Data != null && isRememberNodes.Data.Count > 0
                     ? (isRememberNodes.Data[0].Value ?? string.Empty)
                     : string.Empty;
+
                 _ = isRememberValue.TryToBool(out var value);
                 if (value)
                 {

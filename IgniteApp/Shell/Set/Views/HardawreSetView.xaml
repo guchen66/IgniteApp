@@ -10,66 +10,119 @@
     d:DesignWidth="800"
     mc:Ignorable="d">
     <UserControl.Resources>
-        <Style x:Key="Txt" TargetType="TextBlock">
-            <Setter Property="Width" Value="60" />
-            <Setter Property="MaxWidth" Value="60" />
+        <!--  分组卡片样式  -->
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="20" />
+            <Setter Property="Margin" Value="0,0,0,16" />
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect
+                        BlurRadius="8"
+                        Opacity="0.08"
+                        ShadowDepth="1"
+                        Color="Black" />
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!--  设置项标签  -->
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
             <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="Foreground" Value="#555" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Margin" Value="0,0,12,0" />
+        </Style>
+
+        <!--  导航按钮  -->
+        <Style x:Key="NavButton" TargetType="RadioButton">
+            <Setter Property="ContentTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <TextBlock Margin="16,10" Text="{Binding}" />
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Foreground" Value="#333" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border
+                            x:Name="bd"
+                            Margin="6,2"
+                            Background="Transparent"
+                            CornerRadius="4">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#E8F0FE" />
+                                <Setter Property="Foreground" Value="#1A73E8" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#F0F2F5" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
     </UserControl.Resources>
-    <UserControl.DataContext>
-        <vm:HardawreSetViewModel />
-    </UserControl.DataContext>
+
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-        </Grid.RowDefinitions>
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition />
-                <RowDefinition />
-            </Grid.RowDefinitions>
-            <TextBlock
-                Margin="5"
-                FontFamily="微软雅黑"
-                FontSize="16"
-                FontWeight="Bold"
-                Text="连接设置" />
-            <Grid
-                Grid.Row="1"
-                Width="600"
-                HorizontalAlignment="Left">
-                <Grid.RowDefinitions>
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
-                </Grid.RowDefinitions>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition />
-                    <ColumnDefinition />
-                    <ColumnDefinition />
-                    <ColumnDefinition />
-                </Grid.ColumnDefinitions>
-                <ToggleButton
-                    Command="{Binding ConnectionCommand}"
-                    Content="一键连接"
-                    IsChecked="{Binding IsChecked, Mode=OneWay}"
-                    Style="{StaticResource ToggleButtonSwitch}" />
-                <!--<TextBlock Text="类型" Style="{StaticResource Txt}" Margin="5" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" />
-                <TextBox  Margin="5" Grid.Row="0" Grid.Column="1" Text="{Binding NetSetItem.Type}" />
-                <TextBlock Text="地址" Style="{StaticResource Txt}" Margin="5" Grid.Row="0" Grid.Column="2" VerticalAlignment="Center" />
-                <TextBox  Margin="5" Grid.Row="0" Grid.Column="3" Text="{Binding NetSetItem.Address}" />
-                <TextBlock Text="用户名" Style="{StaticResource Txt}" Margin="5" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" />
-                <TextBox  Margin="5" Grid.Row="1" Grid.Column="1" Text="{Binding NetSetItem.Account}" />
-                <TextBlock Text="端口" Style="{StaticResource Txt}" Margin="5" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" />
-                <TextBox  Margin="5" Grid.Row="1" Grid.Column="3" Text="{Binding NetSetItem.Port}" />-->
-            </Grid>
-        </Grid>
-        <Separator Grid.Row="1" />
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="180" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!--  左侧分类导航  -->
+        <Border
+            Grid.Column="0"
+            Background="White"
+            BorderBrush="#E0E0E0"
+            BorderThickness="0,0,1,0">
+            <StackPanel Margin="0,12">
+                <TextBlock
+                    Margin="22,8,0,12"
+                    FontSize="12"
+                    Foreground="#999"
+                    Text="硬件分类" />
+                <RadioButton
+                    Command="{Binding OpenDetailSetViewCommand}"
+                    CommandParameter="SerialDeviceViewModel"
+                    Content="串口设备"
+                    GroupName="Nav"
+                    Style="{StaticResource NavButton}" />
+                <RadioButton
+                    Command="{Binding OpenDetailSetViewCommand}"
+                    CommandParameter="NetDeviceViewModel"
+                    Content="网络设备"
+                    GroupName="Nav"
+                    Style="{StaticResource NavButton}" />
+                <RadioButton
+                    Command="{Binding OpenDetailSetViewCommand}"
+                    CommandParameter="CaptureCardViewModel"
+                    Content="采集卡"
+                    GroupName="Nav"
+                    Style="{StaticResource NavButton}" />
+                <RadioButton
+                    Command="{Binding OpenDetailSetViewCommand}"
+                    CommandParameter="CameraViewModel"
+                    Content="相机"
+                    GroupName="Nav"
+                    Style="{StaticResource NavButton}" />
+                <RadioButton
+                    Command="{Binding OpenDetailSetViewCommand}"
+                    CommandParameter="SerialDeviceViewModel"
+                    Content="高级选项"
+                    GroupName="Nav"
+                    Style="{StaticResource NavButton}" />
+            </StackPanel>
+        </Border>
+
+        <!--  右侧设置面板  -->
+        <ContentControl Grid.Column="1" Content="{Binding Group.CurrentView}" />
     </Grid>
 </UserControl>

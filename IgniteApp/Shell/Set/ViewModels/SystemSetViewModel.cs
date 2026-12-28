@@ -38,8 +38,7 @@ namespace IgniteApp.Shell.Set.ViewModels
                 new SystemMenuItem(){ Id=1,Name="通用设置",CurrentView=SystemSetViewFactory.CreateView(1) },
                 new SystemMenuItem(){ Id=2,Name="账户设置",CurrentView=SystemSetViewFactory.CreateView(2)},
                 new SystemMenuItem(){ Id=3,Name="网络设置",CurrentView=SystemSetViewFactory.CreateView(3)},
-                new SystemMenuItem(){ Id=4,Name="硬件设置", CurrentView=SystemSetViewFactory.CreateView(4)},
-                new SystemMenuItem(){ Id=5,Name="辅助设置", CurrentView=SystemSetViewFactory.CreateView(5)},
+                new SystemMenuItem(){ Id=4,Name="辅助设置", CurrentView=SystemSetViewFactory.CreateView(4)},
             };
         }
 

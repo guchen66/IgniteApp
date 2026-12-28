@@ -143,6 +143,7 @@
     <Compile Include="Globals\Common\TextStatus.cs" />
     <Compile Include="Globals\Common\Works\ProductionLine.cs" />
     <Compile Include="Globals\Common\Works\WaferMessage.cs" />
+    <Compile Include="Globals\Local\CommonInfo.cs" />
     <Compile Include="Globals\Local\IgniteInfoLocation.cs" />
     <Compile Include="Globals\Local\LoggerRecord.cs" />
     <Compile Include="Globals\System\SysLoginInfo.cs" />

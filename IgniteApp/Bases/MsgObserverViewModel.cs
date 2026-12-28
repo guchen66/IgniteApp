@@ -1,5 +1,6 @@
 ﻿using IT.Tangdao.Abstractions.Messaging;
-using IT.Tangdao.Framework.Events;using IT.Tangdao.Events;
+using IT.Tangdao.Framework.Events;
+using IT.Tangdao.Events;
 using Stylet;
 using System;
 

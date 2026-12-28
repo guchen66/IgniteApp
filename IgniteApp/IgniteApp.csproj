@@ -203,6 +203,7 @@
     <Compile Include="Bases\MsgObserverViewModel.cs" />
     <Compile Include="Bases\BindViewMide.cs" />
     <Compile Include="Bases\NavigatViewModel.cs" />
+    <Compile Include="Bases\RouteViewModelBase.cs" />
     <Compile Include="Bases\ViewModelBase.cs" />
     <Compile Include="Behaviors\AdminBehavior.cs" />
     <Compile Include="Behaviors\CellDirtyStateBehavior.cs" />
@@ -491,10 +492,13 @@
     <Compile Include="Shell\Set\ViewModels\AccountSetViewModel.cs" />
     <Compile Include="Shell\Set\ViewModels\AssistSetViewModel.cs" />
     <Compile Include="Shell\Set\ViewModels\AxisArgsViewModel.cs" />
+    <Compile Include="Shell\Set\ViewModels\CameraViewModel.cs" />
+    <Compile Include="Shell\Set\ViewModels\CaptureCardViewModel.cs" />
     <Compile Include="Shell\Set\ViewModels\CommonSetViewModel.cs" />
     <Compile Include="Shell\Set\ViewModels\HardawreSetViewModel.cs" />
-    <Compile Include="Shell\Set\ViewModels\NetSetViewModel.cs" />
+    <Compile Include="Shell\Set\ViewModels\NetDeviceViewModel.cs" />
     <Compile Include="Shell\Set\ViewModels\ProcessViewModel.cs" />
+    <Compile Include="Shell\Set\ViewModels\SerialDeviceViewModel.cs" />
     <Compile Include="Shell\Set\ViewModels\SetViewModel.cs" />
     <Compile Include="Shell\Set\ViewModels\SystemSetViewModel.cs" />
     <Compile Include="Shell\Set\Views\AccountSetView.xaml.cs">
@@ -506,17 +510,26 @@
     <Compile Include="Shell\Set\Views\AxisArgsView.xaml.cs">
       <DependentUpon>AxisArgsView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Shell\Set\Views\CameraView.xaml.cs">
+      <DependentUpon>CameraView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Shell\Set\Views\CaptureCardView.xaml.cs">
+      <DependentUpon>CaptureCardView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Shell\Set\Views\CommonSetView.xaml.cs">
       <DependentUpon>CommonSetView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Shell\Set\Views\HardawreSetView.xaml.cs">
       <DependentUpon>HardawreSetView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Shell\Set\Views\NetSetView.xaml.cs">
-      <DependentUpon>NetSetView.xaml</DependentUpon>
+    <Compile Include="Shell\Set\Views\NetDeviceView.xaml.cs">
+      <DependentUpon>NetDeviceView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Shell\Set\Views\ProcessView.xaml.cs">
       <DependentUpon>ProcessView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Shell\Set\Views\SerialDeviceView.xaml.cs">
+      <DependentUpon>SerialDeviceView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Shell\Set\Views\SetView.xaml.cs">
       <DependentUpon>SetView.xaml</DependentUpon>
@@ -838,6 +851,14 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Shell\Set\Views\CameraView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Shell\Set\Views\CaptureCardView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Shell\Set\Views\CommonSetView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -846,11 +867,15 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Shell\Set\Views\NetSetView.xaml">
+    <Page Include="Shell\Set\Views\NetDeviceView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Shell\Set\Views\ProcessView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Shell\Set\Views\SerialDeviceView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

@@ -1,13 +1,12 @@
-<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <!--
         卡片主题样式字典（三层结构）
-
+        
         第一层  Ignite.*.Base        通用底座，只提供跨视图一致的部分，不写尺寸/间距/模板
         第二层  Ignite.*.Template    可共享的控件模板
         第三层  视图名.*             视图专用具名样式，视图内只写 Style="{StaticResource 视图名.Xxx}"
-
+        
         命名约定：键名 = 视图名前缀 . 用途，例如 AxisMon.Card、AxisMon.FlatButton。
         新增视图时在对应分区追加，不改动已有视图的键。
         所有颜色引用 IgniteBrushBaseStyle.xaml 中的画刷，禁止写字面量。
@@ -264,7 +263,7 @@
         </Style.Triggers>
     </Style>
 
-    <!--  详情面板「使能: 是/否」 -->
+    <!--  详情面板「使能: 是/否」  -->
     <Style
         x:Key="AxisMon.EnableText"
         BasedOn="{StaticResource AxisMon.Label}"
@@ -538,7 +537,7 @@
         BasedOn="{StaticResource Ignite.Dot.Base}"
         TargetType="Ellipse" />
 
-    <!--  门卡片：默认关闭态为绿边、白底、圆角 8、内边距 14 -->
+    <!--  门卡片：默认关闭态为绿边、白底、圆角 8、内边距 14  -->
     <Style
         x:Key="SafeDoor.DoorClosed"
         BasedOn="{StaticResource Ignite.Card.Base}"
@@ -682,9 +681,7 @@
     </Style>
 
     <!--  启用勾选框文本  -->
-    <Style
-        x:Key="MaterialLedger.EnableCheck"
-        TargetType="CheckBox">
+    <Style x:Key="MaterialLedger.EnableCheck" TargetType="CheckBox">
         <Setter Property="Foreground" Value="{StaticResource Ignite.Foreground}" />
         <Setter Property="FontSize" Value="13" />
         <Setter Property="VerticalAlignment" Value="Center" />

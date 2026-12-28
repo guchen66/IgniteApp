@@ -1,7 +1,9 @@
 ﻿using IgniteApp.Shell.Peripheral.Models;
 using IT.Tangdao.Framework.Abstractions.Navigation;
-using IT.Tangdao.Framework.Commands;using IT.Tangdao.Commands;
-using IT.Tangdao.Framework.Extensions;using IT.Tangdao.Extensions;
+using IT.Tangdao.Framework.Commands;
+using IT.Tangdao.Commands;
+using IT.Tangdao.Framework.Extensions;
+using IT.Tangdao.Extensions;
 using Stylet;
 using System;
 using System.ComponentModel;

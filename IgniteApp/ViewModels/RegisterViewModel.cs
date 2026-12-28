@@ -7,8 +7,10 @@ using IgniteApp.Shell.Peripheral.Views;
 using IgniteShared.Delegates;
 using IgniteShared.Dtos;
 using IgniteShared.Enums;
-using IT.Tangdao.Framework.Abstractions;using IT.Tangdao.Abstractions;
-using IT.Tangdao.Framework.Commands;using IT.Tangdao.Commands;
+using IT.Tangdao.Framework.Abstractions;
+using IT.Tangdao.Abstractions;
+using IT.Tangdao.Framework.Commands;
+using IT.Tangdao.Commands;
 using Stylet;
 using System;
 using System.Collections.Concurrent;
@@ -21,7 +23,7 @@ using System.Windows.Input;
 
 namespace IgniteApp.ViewModels
 {
-    public class RegisterViewModel : ViewModelBase
+    public class RegisterViewModel : Screen
     {
         private INavigationService _navigationService;
 

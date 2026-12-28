@@ -2,7 +2,8 @@
 using IgniteApp.Interfaces;
 using IT.Tangdao.Abstractions.Loggers;
 using IT.Tangdao.Abstractions.Messaging;
-using IT.Tangdao.Framework.Extensions;using IT.Tangdao.Extensions;
+using IT.Tangdao.Framework.Extensions;
+using IT.Tangdao.Extensions;
 using System;
 using System.Threading;
 using System.Threading.Tasks;

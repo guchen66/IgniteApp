@@ -2,11 +2,13 @@
 using IgniteApp.Bases;
 using IgniteApp.Shell.Peripheral.Args;
 using IgniteApp.Shell.Peripheral.Models;
-using IT.Tangdao.Framework.Abstractions;using IT.Tangdao.Abstractions;
+using IT.Tangdao.Framework.Abstractions;
+using IT.Tangdao.Abstractions;
 using IT.Tangdao.Abstractions.FileAccessor;
 using IT.Tangdao.Abstractions.Messaging;
 using IT.Tangdao.Framework.Abstractions.Navigation;
-using IT.Tangdao.Framework.Commands;using IT.Tangdao.Commands;
+using IT.Tangdao.Framework.Commands;
+using IT.Tangdao.Commands;
 using IT.Tangdao.DaoTasks;
 using IT.Tangdao.Enums;
 using Stylet;
@@ -18,7 +20,7 @@ using MessageBox = HandyControl.Controls.MessageBox;
 
 namespace IgniteApp.Shell.Peripheral.ViewModels
 {
-    public class ElectViewModel : Screen,ITangdaoPage
+    public class ElectViewModel : RouteViewModelBase
     {
         private UsualArgs _usualArgs;
 
@@ -205,21 +207,6 @@ namespace IgniteApp.Shell.Peripheral.ViewModels
         public void EditValue2(ElectricityModel model)
         {
             model.IElectService.CurrentValue = -1;
-        }
-
-        public void OnNavigatedTo(ITangdaoParameter parameter = null)
-        {
-            
-        }
-
-        public void OnNavigatedFrom()
-        {
-            
-        }
-
-        public bool CanNavigateAway()
-        {
-            return true;
         }
     }
 }

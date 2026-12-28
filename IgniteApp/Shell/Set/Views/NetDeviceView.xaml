@@ -1,0 +1,243 @@
+﻿<UserControl
+    x:Class="IgniteApp.Shell.Set.Views.NetDeviceView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:IgniteApp.Shell.Set.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="20" />
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect
+                        BlurRadius="8"
+                        Opacity="0.08"
+                        ShadowDepth="1"
+                        Color="Black" />
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Foreground" Value="#555" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Margin" Value="0,0,12,0" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="24,16,0,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!--  顶部设备概览条  -->
+        <Border
+            Grid.Row="0"
+            Margin="0,0,0,16"
+            Padding="18,14"
+            Style="{StaticResource CardStyle}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                    <Ellipse
+                        Width="10"
+                        Height="10"
+                        Margin="0,0,10,0"
+                        VerticalAlignment="Center"
+                        Fill="#1A73E8" />
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        FontSize="15"
+                        FontWeight="SemiBold"
+                        Foreground="#333"
+                        Text="网络设备：未连接" />
+                </StackPanel>
+                <TextBlock
+                    Grid.Column="1"
+                    Margin="16,0,0,0"
+                    VerticalAlignment="Center"
+                    FontSize="13"
+                    Foreground="#999"
+                    Text="192.168.1.100 : 502" />
+                <Button
+                    Grid.Column="2"
+                    Width="90"
+                    Height="30"
+                    Content="扫描设备" />
+            </Grid>
+        </Border>
+
+        <!--  左右分栏  -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="320" />
+            </Grid.ColumnDefinitions>
+
+            <!--  左：网络参数表单  -->
+            <Border
+                Grid.Column="0"
+                Margin="0,0,16,0"
+                Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock
+                        Margin="0,0,0,14"
+                        FontSize="15"
+                        FontWeight="SemiBold"
+                        Foreground="#333"
+                        Text="网络参数" />
+
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="通信方式" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <RadioButton
+                                Margin="0,0,16,0"
+                                VerticalAlignment="Center"
+                                Content="TCP 客户端"
+                                IsChecked="True" />
+                            <RadioButton
+                                Margin="0,0,16,0"
+                                VerticalAlignment="Center"
+                                Content="TCP 服务端" />
+                            <RadioButton VerticalAlignment="Center" Content="UDP" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="IP 地址" />
+                        <TextBox
+                            Grid.Column="1"
+                            Height="28"
+                            VerticalContentAlignment="Center"
+                            Text="192.168.1.100" />
+                    </Grid>
+
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="端口" />
+                        <TextBox
+                            Grid.Column="1"
+                            Width="120"
+                            Height="28"
+                            HorizontalAlignment="Left"
+                            VerticalContentAlignment="Center"
+                            Text="502" />
+                    </Grid>
+
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="本地端口" />
+                        <TextBox
+                            Grid.Column="1"
+                            Width="120"
+                            Height="28"
+                            HorizontalAlignment="Left"
+                            VerticalContentAlignment="Center"
+                            Text="0" />
+                    </Grid>
+
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="超时 (ms)" />
+                        <TextBox
+                            Grid.Column="1"
+                            Width="120"
+                            Height="28"
+                            HorizontalAlignment="Left"
+                            VerticalContentAlignment="Center"
+                            Text="3000" />
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="心跳周期 (s)" />
+                        <TextBox
+                            Grid.Column="1"
+                            Width="120"
+                            Height="28"
+                            HorizontalAlignment="Left"
+                            VerticalContentAlignment="Center"
+                            Text="30" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!--  右：连接测试 + 设备列表  -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!--  连通性测试  -->
+                <Border
+                    Grid.Row="0"
+                    Margin="0,0,0,16"
+                    Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock
+                            Margin="0,0,0,12"
+                            FontSize="15"
+                            FontWeight="SemiBold"
+                            Foreground="#333"
+                            Text="连通性测试" />
+                        <Button
+                            Height="32"
+                            Margin="0,0,0,10"
+                            Content="Ping 设备" />
+                        <Button Height="32" Content="测试连接" />
+                    </StackPanel>
+                </Border>
+
+                <!--  已发现设备列表  -->
+                <Border Grid.Row="1" Style="{StaticResource CardStyle}">
+                    <DockPanel>
+                        <TextBlock
+                            Margin="0,0,0,12"
+                            DockPanel.Dock="Top"
+                            FontSize="15"
+                            FontWeight="SemiBold"
+                            Foreground="#333"
+                            Text="已发现设备" />
+                        <ListBox Background="Transparent" BorderThickness="0">
+                            <ListBoxItem Content="192.168.1.100  ·  TCP 502" />
+                            <ListBoxItem Content="192.168.1.101  ·  TCP 502" />
+                            <ListBoxItem Content="192.168.1.102  ·  UDP 4001" />
+                        </ListBox>
+                    </DockPanel>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

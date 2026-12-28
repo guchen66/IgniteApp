@@ -1,4 +1,6 @@
-﻿using IT.Tangdao.Framework.Abstractions;using IT.Tangdao.Abstractions;
+﻿using IgniteApp.Bases;
+using IT.Tangdao.Abstractions;
+using IT.Tangdao.Framework.Abstractions;
 using IT.Tangdao.Framework.Abstractions.Navigation;
 using Stylet;
 using System;
@@ -9,23 +11,9 @@ using System.Threading.Tasks;
 
 namespace IgniteApp.Shell.Peripheral.ViewModels
 {
-    public class VoltageViewModel : Screen,ITangdaoPage
+    public class VoltageViewModel : RouteViewModelBase
     {
-        public string PageTitle => DisplayName;
+        public new string PageTitle => DisplayName;
 
-        public bool CanNavigateAway()
-        {
-            return true;
-        }
-
-        public void OnNavigatedFrom()
-        {
-            
-        }
-
-        public void OnNavigatedTo(ITangdaoParameter parameter = null)
-        {
-            
-        }
     }
 }
