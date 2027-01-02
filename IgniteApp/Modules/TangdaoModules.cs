@@ -7,7 +7,6 @@ using IgniteApp.Shell.Peripheral.ViewModels;
 using IgniteApp.Shell.ProcessParame.ViewModels;
 using IgniteApp.ViewModels;
 using IgniteShared.Globals.Local;
-using IT.Tangdao.Bridge.Sockets;
 using IT.Tangdao.Framework;
 using IT.Tangdao.Framework.Abstractions;
 using IT.Tangdao.Abstractions;
@@ -43,10 +42,10 @@ namespace IgniteApp.Modules
             Bind<IActionTable>().To<ActionTable>().InSingletonScope();
             Bind<ITangdaoPublisher>().To<TangdaoPublisher>().InSingletonScope();
             Bind<ITangdaoNotifier>().To<TangdaoNotifier>().InSingletonScope();
-            Bind<ISingleRouterDemo>().To<SingleRouterDemo>();
 
             Bind<ObserverBuilder>().ToFactory(GetNoticeMediator);
-            //注册导航，有拦截器功能
+
+            //Tangdao分页导航器
             Bind<ITangdaoRouterResolver>().ToFactory(container =>
             {
                 return new TangdaoRouterResolver(register => container.Get(register.RegisterType) as ITangdaoPage);
@@ -56,10 +55,9 @@ namespace IgniteApp.Modules
             {
                 return new TangdaoRouterFactory(container.Get<ITangdaoRouterResolver>());
             });
+            
             Bind<ITangdaoRouter>().To<TangdaoRouter>().InSingletonScope();
 
-            //注册转换器
-            //  Bind<ITypeConvertService>().To<TypeConvertService>().InSingletonScope();
             Bind<FileMonitorConfig>().ToFactory(container =>
             {
                 return new FileMonitorConfig
@@ -75,14 +73,12 @@ namespace IgniteApp.Modules
                 };
             }).InSingletonScope();
 
-            // 注册Tangdao监控服务
+            // Tangdao监控服务
             Bind<IFileMonitor>().To<FileMonitor>().InSingletonScope();
-
+            //Tangdao文件查询器
             Bind<IFileLocator>().To<FileLocator>().InSingletonScope();
 
-            Bind<IPlcProvider>().To<PlcProvider>();
-            //  Bind<IDeviceProvider>().To<DeviceProvider>().InSingletonScope();
-            //注册Tangdao事件聚合器
+            //Tangdao事件聚合器
             Bind<IEventAggregator>().To<EventAggregator>().InSingletonScope();
             Bind<ITangdaoProvider>().To<TangdaoProvider>().InSingletonScope();
             // Bind<INavigateService>().To<NavigateService>().InSingletonScope();
@@ -92,30 +88,23 @@ namespace IgniteApp.Modules
             //  Bind<ITangdaoHandler>().To<TangdaoHandler>().InSingletonScope();
             //  Bind<ITangdaoMessage>().ToFactory(Builder);   //只执行一次
             Bind<TangdaoEventDispatcher>().ToSelf().InSingletonScope();//注册事件分发器是单例
-                                                                       // 获取事件分发器和所有事件处理器
-                                                                       // var dispatcher = ServerLocator.Current.Resolve<TangdaoEventDispatcher>();
-                                                                       // var handlers = ServerLocator.Current.Resolve<ITangdaoHandler>();
-
-            Bind<ITangdaoSocket>().To<TcpTangdaoSocket>().InSingletonScope();
-
+                                                              
+            //Tangdao日志管理器
             LogEntry logEntry = new LogEntry()
             {
                 SaveDir = IgniteInfoLocation.Logger,
                 LogFormat = LogFormat.Txt,
-                NickName="Ignite",
-                
-            };
-
+                NickName="Ignite",               
+            };          
             LogEnsureConfig.Load(logEntry);
+
+
+            Bind<IPlcProvider>().To<PlcProvider>();
         }
 
         private ObserverBuilder GetNoticeMediator(IRegistrationContext context)
         {
             TangdaoMessenger.Instance.SetResolver(reg => context.Get(reg.RegisterType) as IMessageObserver);
-
-            // 框架的 ObserverBuilder.Add 内置运行时防呆：类型未实现 IMessageObserver 就直接抛异常。
-            // 当前只有 LightViewModel（继承 MsgObserverViewModel）实现了该接口，其余三个页面并不消费设备消息，
-            // 直接注册会让首页导航在创建视图模型时崩溃，因此按框架契约过滤，只注册真正的观察者。
             var builder = TangdaoMessenger.Instance.ChainRegister();
             var candidateTypes = new[]
             {
@@ -142,20 +131,6 @@ namespace IgniteApp.Modules
         {
             var s1 = context.GetAll<ITangdaoMessage>();
             return default;
-        }
-    }
-
-    public class Test
-    {
-        public static MultiKeyDictionary<string> keyValuePairs = new MultiKeyDictionary<string>();
-
-        public static MultiKeyDictionary<string> Print()
-        {
-            //keyValuePairs["Sample"] = "Test";
-            keyValuePairs["SampleView"] = "Test";
-            // keyValuePairs["SampleViewModel"] = "Test";
-
-            return keyValuePairs;
         }
     }
 }

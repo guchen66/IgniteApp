@@ -5,6 +5,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="clr-namespace:IgniteApp.Shell.Set.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:markup="clr-namespace:IT.Tangdao.Framework.Markup;assembly=IT.Tangdao.Framework"
     d:DesignHeight="450"
     d:DesignWidth="800"
     mc:Ignorable="d">
@@ -102,7 +103,7 @@
                         <TextBlock Style="{StaticResource FieldLabel}" Text="端口" />
                         <ComboBox
                             Grid.Column="1"
-                            ItemsSource="{Binding PortNames}"
+                            ItemsSource="{markup:OptionItemsSource Key=COMS}"
                             SelectedIndex="0" />
                         <Button
                             Grid.Column="2"
@@ -122,7 +123,7 @@
                         <TextBlock Style="{StaticResource FieldLabel}" Text="波特率" />
                         <ComboBox
                             Grid.Column="1"
-                            ItemsSource="{Binding BaudRates}"
+                            ItemsSource="{markup:OptionItemsSource Key=BaudRates}"
                             SelectedIndex="3" />
                     </Grid>
 
@@ -135,22 +136,13 @@
                             <ColumnDefinition Width="150" />
                         </Grid.ColumnDefinitions>
                         <TextBlock Style="{StaticResource FieldLabel}" Text="数据位" />
-                        <ComboBox Grid.Column="1" SelectedIndex="3">
-                            <ComboBoxItem Content="5" />
-                            <ComboBoxItem Content="6" />
-                            <ComboBoxItem Content="7" />
-                            <ComboBoxItem Content="8" />
-                        </ComboBox>
+                        <ComboBox Grid.Column="1" SelectedIndex="3" ItemsSource="{markup:OptionItemsSource Key=DataBits}"/>
                         <TextBlock
                             Grid.Column="2"
                             Margin="20,0,0,0"
                             Style="{StaticResource FieldLabel}"
                             Text="停止位" />
-                        <ComboBox Grid.Column="3" SelectedIndex="0">
-                            <ComboBoxItem Content="1" />
-                            <ComboBoxItem Content="1.5" />
-                            <ComboBoxItem Content="2" />
-                        </ComboBox>
+                        <ComboBox Grid.Column="3" SelectedIndex="0" ItemsSource="{markup:OptionItemsSource Key=StopBits}"/>
                     </Grid>
 
                     <Grid Margin="0,0,0,4">
@@ -159,13 +151,7 @@
                             <ColumnDefinition Width="220" />
                         </Grid.ColumnDefinitions>
                         <TextBlock Style="{StaticResource FieldLabel}" Text="校验位" />
-                        <ComboBox Grid.Column="1" SelectedIndex="0">
-                            <ComboBoxItem Content="None" />
-                            <ComboBoxItem Content="Even" />
-                            <ComboBoxItem Content="Odd" />
-                            <ComboBoxItem Content="Mark" />
-                            <ComboBoxItem Content="Space" />
-                        </ComboBox>
+                        <ComboBox Grid.Column="1" SelectedIndex="0"  ItemsSource="{markup:OptionItemsSource Key=Parity}"/>
                     </Grid>
                 </StackPanel>
             </Border>

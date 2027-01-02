@@ -1,199 +1,254 @@
-﻿<UserControl x:Class="IgniteApp.Shell.Set.Views.CaptureCardView"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:IgniteApp.Shell.Set.Views"
-             mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+﻿<UserControl
+    x:Class="IgniteApp.Shell.Set.Views.CaptureCardView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:IgniteApp.Shell.Set.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
     <UserControl.Resources>
         <Style x:Key="CardStyle" TargetType="Border">
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="CornerRadius" Value="6"/>
-            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Background" Value="White" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="20" />
             <Setter Property="Effect">
                 <Setter.Value>
-                    <DropShadowEffect BlurRadius="8" ShadowDepth="1"
-                                      Opacity="0.08" Color="Black"/>
+                    <DropShadowEffect
+                        BlurRadius="8"
+                        Opacity="0.08"
+                        ShadowDepth="1"
+                        Color="Black" />
                 </Setter.Value>
             </Setter>
         </Style>
         <Style x:Key="FieldLabel" TargetType="TextBlock">
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="Foreground" Value="#555"/>
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="Margin" Value="0,0,12,0"/>
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Foreground" Value="#555" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Margin" Value="0,0,12,0" />
         </Style>
     </UserControl.Resources>
 
     <Grid Margin="24,16,0,16">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!-- 顶部通道卡片条 -->
+        <!--  顶部通道卡片条  -->
         <ItemsControl Grid.Row="0" Margin="0,0,0,16">
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
-                    <UniformGrid Rows="1" Columns="4"/>
+                    <UniformGrid Columns="4" Rows="1" />
                 </ItemsPanelTemplate>
             </ItemsControl.ItemsPanel>
-            <Border Style="{StaticResource CardStyle}"
-                    Padding="14,12" Margin="0,0,12,0">
+            <Border
+                Margin="0,0,12,0"
+                Padding="14,12"
+                Style="{StaticResource CardStyle}">
                 <StackPanel>
-                    <TextBlock Text="CH0" FontWeight="SemiBold"
-                               Foreground="#333" Margin="0,0,0,8"/>
+                    <TextBlock
+                        Margin="0,0,0,8"
+                        FontWeight="SemiBold"
+                        Foreground="#333"
+                        Text="CH0" />
                     <StackPanel Orientation="Horizontal">
-                        <Ellipse Width="8" Height="8" Fill="#1A73E8"
-                                 VerticalAlignment="Center" Margin="0,0,6,0"/>
-                        <CheckBox Content="启用" IsChecked="True"/>
+                        <Ellipse
+                            Width="8"
+                            Height="8"
+                            Margin="0,0,6,0"
+                            VerticalAlignment="Center"
+                            Fill="#1A73E8" />
+                        <CheckBox Content="启用" IsChecked="True" />
                     </StackPanel>
                 </StackPanel>
             </Border>
-            <Border Style="{StaticResource CardStyle}"
-                    Padding="14,12" Margin="0,0,12,0">
+            <Border
+                Margin="0,0,12,0"
+                Padding="14,12"
+                Style="{StaticResource CardStyle}">
                 <StackPanel>
-                    <TextBlock Text="CH1" FontWeight="SemiBold"
-                               Foreground="#333" Margin="0,0,0,8"/>
+                    <TextBlock
+                        Margin="0,0,0,8"
+                        FontWeight="SemiBold"
+                        Foreground="#333"
+                        Text="CH1" />
                     <StackPanel Orientation="Horizontal">
-                        <Ellipse Width="8" Height="8" Fill="#999"
-                                 VerticalAlignment="Center" Margin="0,0,6,0"/>
-                        <CheckBox Content="启用"/>
+                        <Ellipse
+                            Width="8"
+                            Height="8"
+                            Margin="0,0,6,0"
+                            VerticalAlignment="Center"
+                            Fill="#999" />
+                        <CheckBox Content="启用" />
                     </StackPanel>
                 </StackPanel>
             </Border>
-            <Border Style="{StaticResource CardStyle}"
-                    Padding="14,12" Margin="0,0,12,0">
+            <Border
+                Margin="0,0,12,0"
+                Padding="14,12"
+                Style="{StaticResource CardStyle}">
                 <StackPanel>
-                    <TextBlock Text="CH2" FontWeight="SemiBold"
-                               Foreground="#333" Margin="0,0,0,8"/>
+                    <TextBlock
+                        Margin="0,0,0,8"
+                        FontWeight="SemiBold"
+                        Foreground="#333"
+                        Text="CH2" />
                     <StackPanel Orientation="Horizontal">
-                        <Ellipse Width="8" Height="8" Fill="#999"
-                                 VerticalAlignment="Center" Margin="0,0,6,0"/>
-                        <CheckBox Content="启用"/>
+                        <Ellipse
+                            Width="8"
+                            Height="8"
+                            Margin="0,0,6,0"
+                            VerticalAlignment="Center"
+                            Fill="#999" />
+                        <CheckBox Content="启用" />
                     </StackPanel>
                 </StackPanel>
             </Border>
-            <Border Style="{StaticResource CardStyle}" Padding="14,12">
+            <Border Padding="14,12" Style="{StaticResource CardStyle}">
                 <StackPanel>
-                    <TextBlock Text="CH3" FontWeight="SemiBold"
-                               Foreground="#333" Margin="0,0,0,8"/>
+                    <TextBlock
+                        Margin="0,0,0,8"
+                        FontWeight="SemiBold"
+                        Foreground="#333"
+                        Text="CH3" />
                     <StackPanel Orientation="Horizontal">
-                        <Ellipse Width="8" Height="8" Fill="#999"
-                                 VerticalAlignment="Center" Margin="0,0,6,0"/>
-                        <CheckBox Content="启用"/>
+                        <Ellipse
+                            Width="8"
+                            Height="8"
+                            Margin="0,0,6,0"
+                            VerticalAlignment="Center"
+                            Fill="#999" />
+                        <CheckBox Content="启用" />
                     </StackPanel>
                 </StackPanel>
             </Border>
         </ItemsControl>
 
-        <!-- 下方左右两栏 -->
+        <!--  下方左右两栏  -->
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="260"/>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="260" />
             </Grid.ColumnDefinitions>
 
-            <!-- 左：采样与触发参数 -->
-            <Border Grid.Column="0" Style="{StaticResource CardStyle}"
-                    Margin="0,0,16,0">
+            <!--  左：采样与触发参数  -->
+            <Border
+                Grid.Column="0"
+                Margin="0,0,16,0"
+                Style="{StaticResource CardStyle}">
                 <StackPanel>
-                    <TextBlock Text="采样与触发" FontSize="15"
-                               FontWeight="SemiBold" Foreground="#333"
-                               Margin="0,0,0,14"/>
+                    <TextBlock
+                        Margin="0,0,0,14"
+                        FontSize="15"
+                        FontWeight="SemiBold"
+                        Foreground="#333"
+                        Text="采样与触发" />
 
                     <Grid Margin="0,0,0,12">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="120"/>
-                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="200" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="采样率 (Hz)"
-                                   Style="{StaticResource FieldLabel}"/>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="采样率 (Hz)" />
                         <ComboBox Grid.Column="1" SelectedIndex="2">
-                            <ComboBoxItem Content="1000"/>
-                            <ComboBoxItem Content="10000"/>
-                            <ComboBoxItem Content="50000"/>
-                            <ComboBoxItem Content="100000"/>
+                            <ComboBoxItem Content="1000" />
+                            <ComboBoxItem Content="10000" />
+                            <ComboBoxItem Content="50000" />
+                            <ComboBoxItem Content="100000" />
                         </ComboBox>
                     </Grid>
 
                     <Grid Margin="0,0,0,12">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="120"/>
-                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="200" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="触发方式"
-                                   Style="{StaticResource FieldLabel}"/>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="触发方式" />
                         <StackPanel Grid.Column="1" Orientation="Horizontal">
-                            <RadioButton Content="软件" IsChecked="True"
-                                         Margin="0,0,16,0"
-                                         VerticalAlignment="Center"/>
-                            <RadioButton Content="外部边沿"
-                                         Margin="0,0,16,0"
-                                         VerticalAlignment="Center"/>
-                            <RadioButton Content="定时"
-                                         VerticalAlignment="Center"/>
+                            <RadioButton
+                                Margin="0,0,16,0"
+                                VerticalAlignment="Center"
+                                Content="软件"
+                                IsChecked="True" />
+                            <RadioButton
+                                Margin="0,0,16,0"
+                                VerticalAlignment="Center"
+                                Content="外部边沿" />
+                            <RadioButton VerticalAlignment="Center" Content="定时" />
                         </StackPanel>
                     </Grid>
 
                     <Grid Margin="0,0,0,12">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="120"/>
-                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="200" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="触发边沿"
-                                   Style="{StaticResource FieldLabel}"/>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="触发边沿" />
                         <StackPanel Grid.Column="1" Orientation="Horizontal">
-                            <RadioButton Content="上升沿" IsChecked="True"
-                                         Margin="0,0,16,0"
-                                         VerticalAlignment="Center"/>
-                            <RadioButton Content="下降沿"
-                                         VerticalAlignment="Center"/>
+                            <RadioButton
+                                Margin="0,0,16,0"
+                                VerticalAlignment="Center"
+                                Content="上升沿"
+                                IsChecked="True" />
+                            <RadioButton VerticalAlignment="Center" Content="下降沿" />
                         </StackPanel>
                     </Grid>
 
                     <Grid Margin="0,0,0,12">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="120"/>
-                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="200" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="采集长度 (点)"
-                                   Style="{StaticResource FieldLabel}"/>
-                        <TextBox Grid.Column="1" Text="4096"
-                                 Height="28" VerticalContentAlignment="Center"/>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="采集长度 (点)" />
+                        <TextBox
+                            Grid.Column="1"
+                            Height="28"
+                            VerticalContentAlignment="Center"
+                            Text="4096" />
                     </Grid>
 
-                    <CheckBox Content="启用抗混叠滤波" IsChecked="True"
-                              Margin="120,0,0,8"/>
-                    <CheckBox Content="采集完成后自动保存"
-                              Margin="120,0,0,0"/>
+                    <CheckBox
+                        Margin="120,0,0,8"
+                        Content="启用抗混叠滤波"
+                        IsChecked="True" />
+                    <CheckBox Margin="120,0,0,0" Content="采集完成后自动保存" />
                 </StackPanel>
             </Border>
 
-            <!-- 右：通道增益明细表 -->
+            <!--  右：通道增益明细表  -->
             <Border Grid.Column="1" Style="{StaticResource CardStyle}">
                 <DockPanel>
-                    <TextBlock DockPanel.Dock="Top" Text="通道增益与量程"
-                               FontSize="15" FontWeight="SemiBold"
-                               Foreground="#333" Margin="0,0,0,12"/>
-                    <DataGrid AutoGenerateColumns="False"
-                              HeadersVisibility="Column"
-                              GridLinesVisibility="Horizontal"
-                              RowHeaderWidth="0"
-                              BorderThickness="0"
-                              Background="Transparent"
-                              CanUserAddRows="False">
+                    <TextBlock
+                        Margin="0,0,0,12"
+                        DockPanel.Dock="Top"
+                        FontSize="15"
+                        FontWeight="SemiBold"
+                        Foreground="#333"
+                        Text="通道增益与量程" />
+                    <DataGrid
+                        AutoGenerateColumns="False"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        CanUserAddRows="False"
+                        GridLinesVisibility="Horizontal"
+                        HeadersVisibility="Column"
+                        RowHeaderWidth="0">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="通道"
-                                                Binding="{Binding Channel}"
-                                                Width="60"/>
-                            <DataGridTextColumn Header="增益"
-                                                Binding="{Binding Gain}"
-                                                Width="70"/>
-                            <DataGridTextColumn Header="量程 (V)"
-                                                Binding="{Binding Range}"
-                                                Width="*"/>
+                            <DataGridTextColumn
+                                Width="60"
+                                Binding="{Binding Channel}"
+                                Header="通道" />
+                            <DataGridTextColumn
+                                Width="70"
+                                Binding="{Binding Gain}"
+                                Header="增益" />
+                            <DataGridTextColumn
+                                Width="*"
+                                Binding="{Binding Range}"
+                                Header="量程 (V)" />
                         </DataGrid.Columns>
                     </DataGrid>
                 </DockPanel>

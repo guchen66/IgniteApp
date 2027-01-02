@@ -4,7 +4,7 @@ using IgniteShared.Globals.System;
 
 namespace IgniteApp.Shell.Set.ViewModels
 {
-    public class AccountSetViewModel : ViewModelBase
+    public class AccountSetViewModel : RouteViewModelBase
     {
         private AccountSetItem _accountSetItem;
 

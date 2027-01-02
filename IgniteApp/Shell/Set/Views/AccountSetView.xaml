@@ -10,68 +10,196 @@
     d:DesignHeight="450"
     d:DesignWidth="800"
     mc:Ignorable="d">
+    <!--  视图样式统一收敛到 Assets/Styles/IgniteCardThemeStyle.xaml 的 AccountSet 分区，本文件不定义局部样式  -->
     <UserControl.DataContext>
         <vm:AccountSetViewModel />
     </UserControl.DataContext>
-    <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-        </Grid.RowDefinitions>
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition />
-                <RowDefinition />
-            </Grid.RowDefinitions>
-            <TextBlock
-                Margin="5"
-                FontFamily="微软雅黑"
-                FontSize="16"
-                FontWeight="Bold"
-                Text="当前用户" />
-            <Grid Grid.Row="1" Width="400">
-                <Grid.RowDefinitions>
-                    <RowDefinition />
-                    <RowDefinition />
-                </Grid.RowDefinitions>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition />
-                    <ColumnDefinition />
-                </Grid.ColumnDefinitions>
-                <TextBlock
-                    Grid.Row="0"
-                    Grid.Column="0"
-                    Margin="5"
-                    VerticalAlignment="Center"
-                    Text="账户" />
-                <TextBox
-                    Grid.Row="0"
-                    Grid.Column="1"
-                    Width="180"
-                    Margin="5"
-                    IsEnabled="{Binding AccountSetItem.IsEnabled}"
-                    Text="{Binding AccountSetItem.Account}" />
-                <TextBlock
-                    Grid.Row="1"
-                    Grid.Column="0"
-                    Margin="5"
-                    VerticalAlignment="Center"
-                    Text="密码" />
-                <hc:PasswordBox
-                    Grid.Row="1"
-                    Grid.Column="1"
-                    Width="180"
-                    Margin="5"
-                    hc:UnsafePassword="{Binding AccountSetItem.Password}"
-                    IsEnabled="{Binding AccountSetItem.IsEnabled}"
-                    IsSafeEnabled="False"
-                    ShowEyeButton="True" />
-            </Grid>
-        </Grid>
-        <Separator Grid.Row="1" />
+    <ScrollViewer Padding="16" VerticalScrollBarVisibility="Auto">
+        <StackPanel HorizontalAlignment="Stretch">
+            <!--  账户信息  -->
+            <hc:Card Style="{StaticResource AccountSet.Card}">
+                <StackPanel Style="{StaticResource AccountSet.CardContent}">
+                    <TextBlock Style="{StaticResource AccountSet.GroupTitle}" Text="账户信息" />
 
-    </Grid>
+            <Grid Style="{StaticResource CommonSet.TwoColumn}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="170" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="24" />
+                    <ColumnDefinition Width="170" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Style="{StaticResource AccountSet.Label}" Text="当前用户" />
+                <TextBlock Grid.Column="1" Style="{StaticResource AccountSet.ReadOnlyValue}" Text="Administrator" />
+                <TextBlock Grid.Column="3" Style="{StaticResource AccountSet.Label}" Text="账号" />
+                <TextBlock Grid.Column="4" Style="{StaticResource AccountSet.ReadOnlyValue}" Text="administrator" />
+            </Grid>
+
+            <Grid Style="{StaticResource CommonSet.TwoColumn}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="170" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="24" />
+                    <ColumnDefinition Width="170" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Style="{StaticResource AccountSet.Label}" Text="显示名" />
+                <TextBlock Grid.Column="1" Style="{StaticResource AccountSet.ReadOnlyValue}" Text="系统管理员" />
+                <TextBlock Grid.Column="3" Style="{StaticResource AccountSet.Label}" Text="角色" />
+                <TextBlock Grid.Column="4" Style="{StaticResource AccountSet.ReadOnlyValue}" Text="超级管理员" />
+            </Grid>
+
+            <Grid Style="{StaticResource CommonSet.FormRow}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="170" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Style="{StaticResource AccountSet.Label}" Text="最近登录时间" />
+                <TextBlock Grid.Column="1" Style="{StaticResource AccountSet.ReadOnlyValue}" Text="2026-12-30 08:15:00" />
+            </Grid>
+
+            <Grid Style="{StaticResource CommonSet.FormRow}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="170" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Style="{StaticResource AccountSet.Label}" Text="修改密码" />
+                <hc:PasswordBox Grid.Column="1" Style="{StaticResource AccountSet.PasswordBox}" />
+                <Button Grid.Column="2" Content="修改密码" Style="{StaticResource AccountSet.PrimaryButton}" />
+            </Grid>
+                </StackPanel>
+            </hc:Card>
+
+            <!--  安全策略  -->
+            <hc:Card Style="{StaticResource AccountSet.Card}">
+                <StackPanel Style="{StaticResource AccountSet.CardContent}">
+                    <TextBlock Style="{StaticResource AccountSet.GroupTitle}" Text="安全策略" />
+
+            <Grid Style="{StaticResource CommonSet.TwoColumn}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="170" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="24" />
+                    <ColumnDefinition Width="170" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Style="{StaticResource AccountSet.Label}" Text="密码最小长度（位）" />
+                <TextBox Grid.Column="1" Style="{StaticResource AccountSet.NumericBox}" Text="8" />
+                <TextBlock Grid.Column="3" Style="{StaticResource AccountSet.Label}" Text="密码有效期（天）" />
+                <TextBox Grid.Column="4" Style="{StaticResource AccountSet.NumericBox}" Text="90" />
+            </Grid>
+
+            <Grid Style="{StaticResource CommonSet.TwoColumn}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="170" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="24" />
+                    <ColumnDefinition Width="170" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Style="{StaticResource AccountSet.Label}" Text="错误锁定次数（次）" />
+                <TextBox Grid.Column="1" Style="{StaticResource AccountSet.NumericBox}" Text="5" />
+                <TextBlock Grid.Column="3" Style="{StaticResource AccountSet.Label}" Text="锁定时长（分钟）" />
+                <TextBox Grid.Column="4" Style="{StaticResource AccountSet.NumericBox}" Text="15" />
+            </Grid>
+
+            <Grid Style="{StaticResource CommonSet.FormRow}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="170" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Style="{StaticResource AccountSet.Label}" Text="首次登录强制改密" />
+                <ToggleButton Grid.Column="1" IsChecked="True" Style="{StaticResource AccountSet.SwitchRight}" />
+            </Grid>
+                </StackPanel>
+            </hc:Card>
+
+            <!--  会话与锁屏  -->
+            <hc:Card Style="{StaticResource AccountSet.Card}">
+                <StackPanel Style="{StaticResource AccountSet.CardContent}">
+                    <TextBlock Style="{StaticResource AccountSet.GroupTitle}" Text="会话与锁屏" />
+
+            <Grid Style="{StaticResource CommonSet.FormRow}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="170" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Style="{StaticResource AccountSet.Label}" Text="空闲自动锁屏（分钟）" />
+                <ComboBox Grid.Column="1" SelectedIndex="2" Style="{StaticResource AccountSet.ComboBox}">
+                    <ComboBoxItem Content="5 分钟" />
+                    <ComboBoxItem Content="10 分钟" />
+                    <ComboBoxItem Content="15 分钟" />
+                    <ComboBoxItem Content="30 分钟" />
+                    <ComboBoxItem Content="60 分钟" />
+                    <ComboBoxItem Content="不锁屏" />
+                </ComboBox>
+            </Grid>
+
+                <Border Style="{StaticResource CommonSet.Divider}" />
+
+            <Grid Style="{StaticResource CommonSet.FormRow}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="170" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Style="{StaticResource AccountSet.Label}" Text="登出当前账户" />
+                <Button Grid.Column="1" Content="立即登出" Style="{StaticResource AccountSet.DangerButton}" />
+            </Grid>
+
+            <Grid Style="{StaticResource CommonSet.FormRow}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="170" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Style="{StaticResource AccountSet.Label}" Text="切换账户" />
+                <Button Grid.Column="1" Content="切换用户" Style="{StaticResource AccountSet.NormalButton}" />
+            </Grid>
+                </StackPanel>
+            </hc:Card>
+
+            <!--  审计  -->
+            <hc:Card Style="{StaticResource AccountSet.Card}">
+                <StackPanel Style="{StaticResource AccountSet.CardContent}">
+                    <TextBlock Style="{StaticResource AccountSet.GroupTitle}" Text="审计" />
+
+            <Grid Style="{StaticResource CommonSet.FormRow}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="170" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Style="{StaticResource AccountSet.Label}" Text="启用操作审计" />
+                <ToggleButton Grid.Column="1" IsChecked="True" Style="{StaticResource AccountSet.SwitchRight}" />
+            </Grid>
+
+            <Grid Style="{StaticResource CommonSet.TwoColumn}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="170" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="24" />
+                    <ColumnDefinition Width="170" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Style="{StaticResource AccountSet.Label}" Text="审计级别" />
+                <ComboBox Grid.Column="1" SelectedIndex="1" Style="{StaticResource AccountSet.ComboBox}">
+                    <ComboBoxItem Content="精简" />
+                    <ComboBoxItem Content="标准" />
+                    <ComboBoxItem Content="详细" />
+                </ComboBox>
+                <TextBlock Grid.Column="3" Style="{StaticResource AccountSet.Label}" Text="日志保留天数（天）" />
+                <TextBox Grid.Column="4" Style="{StaticResource AccountSet.NumericBox}" Text="180" />
+            </Grid>
+
+            <Grid Style="{StaticResource CommonSet.FormRow}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="170" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Style="{StaticResource AccountSet.Label}" Text="审计日志" />
+                <Button Grid.Column="1" Content="查看审计日志" Style="{StaticResource AccountSet.NormalButton}" />
+            </Grid>
+                </StackPanel>
+            </hc:Card>
+        </StackPanel>
+    </ScrollViewer>
 </UserControl>

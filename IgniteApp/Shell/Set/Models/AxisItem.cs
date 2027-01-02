@@ -135,7 +135,7 @@ namespace IgniteApp.Shell.Set.Models
         public AxisProvider()
         {
             InitializalData();
-            TestReadFirstAxisItem();
+            //TestReadFirstAxisItem();
         }
 
         public void InitializalData()

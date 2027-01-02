@@ -1,11 +1,12 @@
 ﻿using IgniteApp.Assets.Themes;
 using IgniteApp.Bases;
-using IT.Tangdao.Framework.Commands;using IT.Tangdao.Commands;
+using IT.Tangdao.Framework.Commands;
+using IT.Tangdao.Commands;
 using System.Windows.Input;
 
 namespace IgniteApp.Shell.Set.ViewModels
 {
-    public class CommonSetViewModel : ViewModelBase
+    public class CommonSetViewModel : RouteViewModelBase
     {
         private string[] _languages;
 

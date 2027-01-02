@@ -319,7 +319,6 @@
     <Compile Include="Interfaces\IAppConfigProvider.cs" />
     <Compile Include="Interfaces\INavigationService.cs" />
     <Compile Include="Interfaces\IViewFactory.cs" />
-    <Compile Include="Interfaces\SystemSetViewFactory.cs" />
     <Compile Include="Modules\AutoModules.cs" />
     <Compile Include="Modules\HomeModules.cs" />
     <Compile Include="Modules\SqliteModules.cs" />
@@ -488,6 +487,7 @@
     <Compile Include="Shell\Set\Models\AxisItem.cs" />
     <Compile Include="Shell\Set\Models\NetSetItem.cs" />
     <Compile Include="Shell\Set\Models\ProcessItem.cs" />
+    <Compile Include="Shell\Set\Models\SerialPortItem.cs" />
     <Compile Include="Shell\Set\Models\SystemMenuItem.cs" />
     <Compile Include="Shell\Set\ViewModels\AccountSetViewModel.cs" />
     <Compile Include="Shell\Set\ViewModels\AssistSetViewModel.cs" />

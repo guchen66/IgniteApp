@@ -5,8 +5,8 @@ using IgniteDevices.PLC;
 using IgniteDevices.PLC.Services;
 using IgniteShared.Enums;
 using IgniteShared.Globals.Local;
-using IT.Tangdao.Bridge.Sockets;
-using IT.Tangdao.Framework.Extensions;using IT.Tangdao.Extensions;
+using IT.Tangdao.Framework.Extensions;
+using IT.Tangdao.Extensions;
 using IT.Tangdao.Paths;
 using Stylet;
 using System;
@@ -118,11 +118,10 @@ namespace IgniteApp.Shell.Monitor.ViewModels
         private IEventAggregator _eventAggregator;
         private IWindowManager _windowManager;
         private AlarmPopupManager _alarmPopupManager;
-        private ITangdaoSocket _tangdaoSocket;
-        public PlcMonViewModel(IEventAggregator eventAggregator, ITangdaoSocket tangdaoSocket,  AlarmPopupManager alarmPopupManager)
+
+        public PlcMonViewModel(IEventAggregator eventAggregator,  AlarmPopupManager alarmPopupManager)
         {
             _eventAggregator = eventAggregator;
-            _tangdaoSocket = tangdaoSocket;
             _alarmPopupManager = alarmPopupManager;
             // this.BindAndInvoke(viewModel => viewModel.SelectedIndex, (obj, sender) => SelectOpenPlcList());
 
@@ -235,11 +234,11 @@ namespace IgniteApp.Shell.Monitor.ViewModels
         {
             try
             {
-                await _tangdaoSocket.SendAsync("123");
+                //await _tangdaoSocket.SendAsync("123");
                
                 PlcMonItems = new BindableCollection<PlcMonItem>()
                 {
-                    new PlcMonItem(){ Id=1,Name=$"{ _tangdaoSocket.IsConnected}",},
+                    //new PlcMonItem(){ Id=1,Name=$"{ _tangdaoSocket.IsConnected}",},
                    
                 };
 

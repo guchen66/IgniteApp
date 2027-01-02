@@ -24,13 +24,7 @@ namespace IgniteApp.Shell.Set.ViewModels
             set => SetAndNotify(ref _isChecked, value);
         }
 
-        private NetSetItem _netSetItem;
-
-        public NetSetItem NetSetItem
-        {
-            get => _netSetItem;
-            set => SetAndNotify(ref _netSetItem, value);
-        }
+       
         public ITangdaoRouter Router { get; set; }
         public ITangdaoRouterGroup Group => _group;
         private readonly ITangdaoRouterGroup _group;

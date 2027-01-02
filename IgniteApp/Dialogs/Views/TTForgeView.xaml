@@ -10,22 +10,6 @@
     Height="750"
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
-    <Window.Resources>
-        <!--  卡片  -->
-
-
-        <!--  平按钮  -->
-
-        <!--  状态点  -->
-
-        <!--  状态胶囊  -->
-
-        <!--  TT 行（正常）  -->
-
-        <!--  TT 行（瓶颈/超标：红边）  -->
-
-        <!--  列表表头  -->
-    </Window.Resources>
 
     <Grid Margin="14">
         <Grid.RowDefinitions>

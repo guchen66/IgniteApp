@@ -155,6 +155,11 @@
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
+	<None Include="Database\demo.db">
+     <Link>Database\demo.db</Link>
+     <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\IgniteShared\IgniteShared.csproj">

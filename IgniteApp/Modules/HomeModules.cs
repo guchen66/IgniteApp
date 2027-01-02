@@ -18,7 +18,8 @@ using IgniteDevices.Connections.Interfaces;
 using IgniteDevices.PLC.Services;
 using IgniteDevices.TempAndHum;
 using IT.Tangdao.Abstractions.Loggers;
-using IT.Tangdao.Framework.Extensions;using IT.Tangdao.Extensions;
+using IT.Tangdao.Framework.Extensions;
+using IT.Tangdao.Extensions;
 using Stylet;
 using StyletIoC;
 using System;
@@ -46,6 +47,9 @@ namespace IgniteApp.Modules
             Bind<TempAndHumViewModel>().ToSelf().InSingletonScope();
             Bind<SetViewModel>().ToSelf().InSingletonScope();
             Bind<CoolingWaterViewModel>().ToSelf().InSingletonScope();
+            Bind<CommonSetViewModel>().ToSelf().InSingletonScope();
+            Bind<AccountSetViewModel>().ToSelf().InSingletonScope();
+            Bind<AssistSetViewModel>().ToSelf().InSingletonScope();
             //HardawreSetViewModel
             #endregion
 

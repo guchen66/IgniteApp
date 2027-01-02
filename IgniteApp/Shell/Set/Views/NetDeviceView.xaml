@@ -69,12 +69,12 @@
                     VerticalAlignment="Center"
                     FontSize="13"
                     Foreground="#999"
-                    Text="192.168.1.100 : 502" />
+                    Text="{Binding Host}" />
                 <Button
                     Grid.Column="2"
                     Width="90"
                     Height="30"
-                    Content="扫描设备" />
+                    Content="扫描设备" Command="{Binding ScanCommand}"/>
             </Grid>
         </Border>
 
@@ -82,7 +82,7 @@
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="320" />
+                <ColumnDefinition Width="220" />
             </Grid.ColumnDefinitions>
 
             <!--  左：网络参数表单  -->
@@ -215,8 +215,8 @@
                         <Button
                             Height="32"
                             Margin="0,0,0,10"
-                            Content="Ping 设备" />
-                        <Button Height="32" Content="测试连接" />
+                            Content="Ping 设备" Command="{Binding PingCommand}"/>
+                        <Button Height="32" Content="测试连接" Command="{Binding TestCommand}"/>
                     </StackPanel>
                 </Border>
 

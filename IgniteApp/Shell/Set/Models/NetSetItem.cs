@@ -1,23 +1,35 @@
-﻿using IT.Tangdao.Framework.Mvvm;
+﻿
+using IgniteApp.Bases;
+using IT.Tangdao.Bridge.Infrastructure;
 
 namespace IgniteApp.Shell.Set.Models
 {
     public class NetSetItem : ViewModelBase
     {
-        private string _account;
+        private string _host;
 
-        public string Account
+        public string Host
         {
-            get => _account;
-            set => SetProperty(ref _account, value);
+            get => _host;
+            set
+            {
+                if (!SetAndNotify(ref _host, value)) return;
+
+                var uri = TangdaoUri.Create(value);
+                if (!uri.IsValid) return;         
+
+                IP = uri.Host;
+                if (uri.Port > 0) Port = uri.Port.ToString();   
+            }
+
         }
 
-        private string _type;
+        private string _ip;
 
-        public string Type
+        public string IP
         {
-            get => _type;
-            set => SetProperty(ref _type, value);
+            get => _ip;
+            set => SetAndNotify(ref _ip, value);
         }
 
         private string _port;
@@ -25,16 +37,31 @@ namespace IgniteApp.Shell.Set.Models
         public string Port
         {
             get => _port;
-            set => SetProperty(ref _port, value);
+            set => SetAndNotify(ref _port, value);
         }
 
-        private string _address;
+        private string _localPort;
 
-        public string Address
+        public string LocalPort
         {
-            get => _address;
-            set => SetProperty(ref _address, value);
+            get => _localPort;
+            set => SetAndNotify(ref _localPort, value);
         }
 
+        private string _timeOut;
+
+        public string TimeOut
+        {
+            get => _timeOut;
+            set => SetAndNotify(ref _timeOut, value);
+        }
+
+        private string _heartbeat;
+
+        public string Heartbeat
+        {
+            get => _heartbeat;
+            set => SetAndNotify(ref _heartbeat, value);
+        }
     }
 }

@@ -270,10 +270,6 @@ namespace IgniteApp.Infrastructure
                 // 文件为空或 XML 结构不合法时视为没有导航配置
                 return pairs;
             }
-
-            // unity.config 的 add 节点把 title/value 写成 XML 属性；真实层级是
-            // <configuration><节名><menus><add .../></menus></节名></configuration>，
-            // 也存在把 add 直接写在节下的配置，中间层不固定，故从节节点向下递归取全部 add
             var sections = content.Data.Nodes("configuration." + section);
             if (!sections.IsSuccess || sections.Data == null)
             {

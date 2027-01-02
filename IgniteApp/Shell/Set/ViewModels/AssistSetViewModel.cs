@@ -2,7 +2,7 @@
 
 namespace IgniteApp.Shell.Set.ViewModels
 {
-    public class AssistSetViewModel : ViewModelBase
+    public class AssistSetViewModel : RouteViewModelBase
     {
         /// <summary>
         /// 高对比度

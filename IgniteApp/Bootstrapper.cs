@@ -12,14 +12,15 @@ using IgniteApp.Views;
 using IgniteShared.Globals.Local;
 using IT.Tangdao.Bridge.Enums;
 using IT.Tangdao.Bridge.Infrastructure;
-using IT.Tangdao.Bridge.Sockets;
 using IT.Tangdao.Abstractions.FileAccessor;
 using IT.Tangdao.Abstractions.Loggers;
 using IT.Tangdao.Abstractions.Messaging;
 using IT.Tangdao.Configurations;
 using IT.Tangdao.Enums;
-using IT.Tangdao.Framework.Events;using IT.Tangdao.Events;
-using IT.Tangdao.Framework.Extensions;using IT.Tangdao.Extensions;
+using IT.Tangdao.Framework.Events;
+using IT.Tangdao.Events;
+using IT.Tangdao.Framework.Extensions;
+using IT.Tangdao.Extensions;
 using Stylet;
 using StyletIoC;
 using System;
@@ -29,16 +30,14 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using Yitter.IdGenerator;
+using Newtonsoft.Json.Linq;
 
 namespace IgniteApp
 {
     public class Bootstrapper : Bootstrapper<MainViewModel>
     {
         private static readonly ITangdaoLogger Logger = TangdaoLogger.Get(typeof(Bootstrapper));
-
-        private TcpTangdaoSocket TCP;
         
-
         protected override void OnStart()
         {
             base.OnStart();
@@ -46,7 +45,7 @@ namespace IgniteApp
             RegisterWCFEvent();                   //注册WCF事件
             RegisterAutoMapper();
             LoggerRecord.RegisterHandler();
-            ComboboxOptions.SetTheme();
+            //ComboboxOptions.SetTheme();
            
         }
 
@@ -62,13 +61,7 @@ namespace IgniteApp
             // 控件状态管理器：全局唯一，消息广播与订阅关系都依赖这一份实例
             builder.Bind<IControlManager>().To<ControlManagerService>().InSingletonScope();
 
-            TangdaoConnectService.AddConnect(new ConnectionConfig()
-            {
-                IP = "127.0.0.1",
-                Port = 502,
-                ConnectionType = ConnectionType.Tcp,
-                NetMode=NetMode.Client
-            });
+           
             Logger.Info($"程序启动成功");
         }
 
@@ -86,6 +79,7 @@ namespace IgniteApp
             //monitorService.FileChanged += OnFileChanged;
             //monitorService.StartMonitoring();
             DataConfig.InitializeFromExcel();
+            ComboboxOptions.SetTheme();
             NavigationKernal.Run(typeof(Bootstrapper).Assembly);
 
         }

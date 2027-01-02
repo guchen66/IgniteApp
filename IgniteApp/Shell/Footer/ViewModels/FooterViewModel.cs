@@ -6,16 +6,20 @@ using IgniteApp.Shell.Set.Models;
 using IgniteShared.Dtos;
 using IgniteShared.Globals.Common;
 using IgniteShared.Globals.Local;
-using IT.Tangdao.Bridge.Sockets;
-using IT.Tangdao.Framework.Abstractions;using IT.Tangdao.Abstractions;
+using IT.Tangdao.Framework.Abstractions;
+using IT.Tangdao.Abstractions;
 using IT.Tangdao.Abstractions.FileAccessor;
 using IT.Tangdao.Abstractions.Loggers;
 using IT.Tangdao.Abstractions.Messaging;
-using IT.Tangdao.Framework.Commands;using IT.Tangdao.Commands;
+using IT.Tangdao.Framework.Commands;
+using IT.Tangdao.Commands;
 using IT.Tangdao.Enums;
-using IT.Tangdao.Framework.Events;using IT.Tangdao.Events;
-using IT.Tangdao.Framework.Extensions;using IT.Tangdao.Extensions;
-using IT.Tangdao.Framework.Infrastructure;using IT.Tangdao.Infrastructure;
+using IT.Tangdao.Framework.Events;
+using IT.Tangdao.Events;
+using IT.Tangdao.Framework.Extensions;
+using IT.Tangdao.Extensions;
+using IT.Tangdao.Framework.Infrastructure;
+using IT.Tangdao.Infrastructure;
 using Stylet;
 using StyletIoC;
 using System;
@@ -66,7 +70,6 @@ namespace IgniteApp.Shell.Footer.ViewModels
         #region--ctor--
         private IWindowManager _windowManager;
         private readonly System.Timers.Timer _statusTimer;
-        private readonly ITangdaoSocket _tangdaoSocket;
         private readonly IActionTable _actionTable;
         private readonly ITangdaoPublisher _tangdaoPublisher;
 
@@ -121,19 +124,19 @@ namespace IgniteApp.Shell.Footer.ViewModels
 
         public async void QueryServerStatus()
         {
-            await _tangdaoSocket.ConnectAsync();
-            IsConnServer = _tangdaoSocket.IsConnected;
-            if (IsConnServer)
-            {
-                //await _tangdaoSocket.SendAsync("Hello");
-                //Logger.WriteLocal($"客户端发送Hello");
-                var rely = await _tangdaoSocket.ReceiveAsync();
-                Logger.WriteLocal($"打印：{rely}");
-            }
-            else
-            {
-                Logger.WriteLocal($"通信失败");
-            }
+            //await _tangdaoSocket.ConnectAsync();
+            //IsConnServer = _tangdaoSocket.IsConnected;
+            //if (IsConnServer)
+            //{
+            //    //await _tangdaoSocket.SendAsync("Hello");
+            //    //Logger.WriteLocal($"客户端发送Hello");
+            //    var rely = await _tangdaoSocket.ReceiveAsync();
+            //    Logger.WriteLocal($"打印：{rely}");
+            //}
+            //else
+            //{
+            //    Logger.WriteLocal($"通信失败");
+            //}
         }
 
         private string _bgColor;

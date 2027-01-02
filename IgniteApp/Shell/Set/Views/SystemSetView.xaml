@@ -4,32 +4,55 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:hc="https://handyorg.github.io/handycontrol"
-    xmlns:local="clr-namespace:IgniteApp.Shell.Set.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="clr-namespace:IgniteApp.Shell.Set.Models"
     d:DesignHeight="450"
+    xmlns:s="https://github.com/canton7/Stylet"
     d:DesignWidth="800"
     mc:Ignorable="d">
-    <UserControl.Resources>
-        <DataTemplate x:Key="SysDetail" DataType="hc:TabItem">
-            <StackPanel>
-                <ContentControl Content="{Binding CurrentView}" />
-            </StackPanel>
-        </DataTemplate>
-    </UserControl.Resources>
     <Grid>
-        <hc:TabControl
-            Name="tab"
-            ItemsSource="{Binding SystemLists}"
-            SelectedItem="{Binding SystemItem, Mode=OneWay}">
-            <hc:TabControl.ItemTemplate>
-                <DataTemplate>
-                    <TextBlock Text="{Binding Name}" />
-                </DataTemplate>
-            </hc:TabControl.ItemTemplate>
-            <TabControl.ContentTemplate>
-                <!--  直接使用资源中的DataTemplate  -->
-                <StaticResource ResourceKey="SysDetail" />
-            </TabControl.ContentTemplate>
-        </hc:TabControl>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid>
+            <hc:TabControl
+                Name="tab"
+                HorizontalContentAlignment="Stretch"
+                VerticalContentAlignment="Stretch"
+                ItemsSource="{Binding SystemLists}"
+                SelectedItem="{Binding SystemItem, Mode=TwoWay}">
+                <hc:TabControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Name}" />
+                    </DataTemplate>
+                </hc:TabControl.ItemTemplate>
+                <hc:TabControl.ContentTemplate>
+                    <DataTemplate DataType="{x:Type models:SystemMenuItem}">
+                        <ContentControl
+                            HorizontalContentAlignment="Stretch"
+                            VerticalContentAlignment="Stretch"
+                            Content="{Binding DataContext.Group.CurrentView, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+                    </DataTemplate>
+                </hc:TabControl.ContentTemplate>
+            </hc:TabControl>
+        </Grid>
+
+        <!---保留注释，为以后学习做参考-->
+        <!--<Grid Grid.Row="1">
+            <hc:TabControl ItemsSource="{Binding Items}" SelectedItem="{Binding ActiveItem, Mode=TwoWay}">
+                <hc:TabControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding DisplayName}" />
+                    </DataTemplate>
+                </hc:TabControl.ItemTemplate>
+                <hc:TabControl.ContentTemplate>
+                    <DataTemplate>
+                        <ContentControl s:View.Model="{Binding}" />
+                    </DataTemplate>
+                </hc:TabControl.ContentTemplate>
+            </hc:TabControl>
+        </Grid>-->
     </Grid>
+
 </UserControl>
